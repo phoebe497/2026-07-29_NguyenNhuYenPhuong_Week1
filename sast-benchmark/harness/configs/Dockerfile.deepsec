@@ -1,0 +1,24 @@
+FROM node:22-bookworm-slim
+
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+    PI_OFFLINE=1 \
+    NO_PROXY=host.docker.internal,127.0.0.1,localhost \
+    no_proxy=host.docker.internal,127.0.0.1,localhost
+
+WORKDIR /opt/deepsec
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends iptables \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY scanner-src/deepsec/package.json scanner-src/deepsec/pnpm-lock.yaml scanner-src/deepsec/pnpm-workspace.yaml scanner-src/deepsec/tsconfig.base.json ./
+COPY scanner-src/deepsec/packages ./packages
+RUN corepack enable \
+    && corepack prepare pnpm@8.15.9 --activate \
+    && pnpm install --frozen-lockfile \
+    && pnpm -r build
+
+COPY harness/configs/locked-entrypoint.sh /usr/local/bin/locked-entrypoint
+RUN chmod 0555 /usr/local/bin/locked-entrypoint
+
+WORKDIR /work
+ENTRYPOINT ["/usr/local/bin/locked-entrypoint"]

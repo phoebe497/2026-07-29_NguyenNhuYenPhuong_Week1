@@ -1,0 +1,19 @@
+# Third-party cloned repos & public source code
+webgoat-src/
+sast-benchmark/benchmark-src/
+sast-benchmark/scanner-src/
+sast-benchmark/_bmad-output/
+
+# Python & Environment
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+
+# OS & Temp artifacts
+.idea/
+.vscode/
+.DS_Store
+*.tmp
+*.zip

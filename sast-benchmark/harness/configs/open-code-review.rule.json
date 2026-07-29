@@ -1,0 +1,13 @@
+{
+  "include": [
+    "src/main/java/org/owasp/benchmark/testcode/*.java"
+  ],
+  "exclude": [],
+  "rules": [
+    {
+      "path": "**/*.java",
+      "merge_system_rule": true,
+      "rule": "Perform defensive SAST on this Java source. Report only concrete, exploitable data flows from attacker-controlled input to a security-sensitive sink. Do not infer vulnerability from the filename, BenchmarkTest number, URL, package name, or benchmark context. Require exact source lines and actionable remediation. Classify supported findings using these precise names and CWEs: path-traversal/CWE-22, weak-hash/CWE-328, trust-boundary/CWE-501, weak-crypto/CWE-327, command-injection/CWE-78, sql-injection/CWE-89, ldap-injection/CWE-90, xss/CWE-79, weak-random/CWE-330, insecure-cookie/CWE-614, xpath-injection/CWE-643. If no concrete vulnerability is present, return no comment for the file."
+    }
+  ]
+}

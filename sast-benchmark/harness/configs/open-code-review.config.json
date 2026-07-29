@@ -1,0 +1,21 @@
+{
+  "provider": "nine-router",
+  "model": "gc/gemini-2.5-flash",
+  "custom_providers": {
+    "nine-router": {
+      "api_key": "local-router-no-auth",
+      "url": "http://host.docker.internal:20128/v1",
+      "protocol": "openai",
+      "model": "gc/gemini-2.5-flash",
+      "models": [
+        "gc/gemini-2.5-flash"
+      ],
+      "timeout_sec": 900
+    }
+  },
+  "language": "en",
+  "telemetry": {
+    "enabled": false,
+    "content_logging": false
+  }
+}

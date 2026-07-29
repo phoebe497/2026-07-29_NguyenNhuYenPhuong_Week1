@@ -1,0 +1,37 @@
+services:
+  deepsec:
+    image: sast-benchmark-deepsec:f75a168
+    build:
+      context: ../..
+      dockerfile: harness/configs/Dockerfile.deepsec
+    working_dir: /work
+    environment:
+      HOME: /tmp/deepsec-home
+      COREPACK_HOME: /root/.cache/node/corepack
+      PI_CODING_AGENT_DIR: /tmp/deepsec-home/.pi/agent
+      PI_OFFLINE: "1"
+      DEEPSEC_DATA_ROOT: /run/deepsec-data
+      NINE_ROUTER_API_KEY: ${NINE_ROUTER_API_KEY:-local-router-no-auth}
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      NO_PROXY: host.docker.internal,127.0.0.1,localhost
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ../../benchmark-src/src/main/java/org/owasp/benchmark/testcode:/benchmark/src/main/java/org/owasp/benchmark/testcode:ro
+      - ${SAST_BENCHMARK_RUN_DIR:?set SAST_BENCHMARK_RUN_DIR}:/run
+      - ./deepsec.config.mjs:/work/deepsec.config.mjs:ro
+      - ./pi-models.json:/tmp/deepsec-home/.pi/agent/models.json:ro
+    networks:
+      - router_only
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+
+networks:
+  router_only:
+    driver: bridge
