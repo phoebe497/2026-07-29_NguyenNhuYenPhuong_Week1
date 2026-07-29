@@ -1,3 +1,6 @@
 /benchmark-src/
+/scanner-src/
+/runs/*/raw/targets/
+/runs/*/deepsec-data/
 __pycache__/
 *.pyc

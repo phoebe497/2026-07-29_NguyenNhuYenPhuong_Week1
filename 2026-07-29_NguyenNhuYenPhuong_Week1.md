@@ -124,7 +124,7 @@ Semgrep được chạy sau đó như baseline non-LLM và configuration study.
 Lệnh chạy chính:
 
 ```powershell
-cd D:\VinSOC\sentinel-week1\sast-benchmark
+cd ..\sentinel-week1\sast-benchmark
 rtk python -u -B .\harness\dual_scan.py --count 100
 rtk python -u -B .\harness\semgrep_baseline.py --count 100
 ```
@@ -132,6 +132,10 @@ rtk python -u -B .\harness\semgrep_baseline.py --count 100
 Output được in trực tiếp trên terminal. Log LLM được lưu trong
 `runs/<run-id>/logs/`; log Semgrep được lưu trong
 `runs/<run-id>/variants/<variant>/terminal.log`.
+
+Report giữ các lệnh tối thiểu để tái lập run; hướng dẫn đầy đủ về cấu trúc
+repo, biến thể, recovery và đóng gói artifact nằm trong
+`sast-benchmark/README.md`.
 
 ---
 
