@@ -3,7 +3,11 @@
 `semgrep_baseline.py` chạy Semgrep trên đúng dải
 `BenchmarkTest00001.java` đến `BenchmarkTest00100.java`.
 
-Các biến thể:
+Quy ước tên: `O0–O3` dành cho ablation của OpenCodeReview (chưa chạy trong
+run này). `S0–S3` dành cho các biến thể Semgrep dưới đây; `S0` là baseline
+non-LLM chính.
+
+Các biến thể Semgrep:
 
 - `java`: `p/java`, baseline non-LLM chính.
 - `security-audit`: `p/security-audit`, ruleset rộng hơn.

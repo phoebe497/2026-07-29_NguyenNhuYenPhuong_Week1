@@ -15,6 +15,16 @@ Trong tuần vừa rồi, em đã chạy bổ sung thử nghiệm trên repo có
 - **Công cụ đối chiếu (External Baseline):** Vercel DeepSec với Pi backend (commit `f75a168`).
 - **Cơ chế đánh giá:** Khởi chạy hai scanner qua Docker container, thu thập kết quả và đối chiếu trực tiếp với file `expectedresults-1.2.csv` của OWASP dựa trên mã CWE. Không sử dụng LLM để chấm điểm (chống thiên vị), ground truth chỉ được join sau khi kết thúc quá trình quét (chống rò rỉ đáp án vào prompt).
 
+#### Phân biệt scanner và harness
+
+- **Candidate cần đánh giá:** Alibaba OpenCodeReview.
+- **External LLM baseline:** Vercel DeepSec chạy qua Pi backend. Đây là scanner được chọn làm mốc so sánh LLM bên ngoài.
+- **Harness điều phối:** `sast-benchmark/harness/dual_scan.py`. File này không tự phát hiện lỗ hổng và không phải baseline; nó chỉ khóa manifest 100 file, gọi hai scanner độc lập, chuẩn hóa kết quả, rồi tính TP/FP/FN/TN.
+- **Runner/adaptor DeepSec:** `harness/deepsec_benchmark.py`; `resume_dual_scan.py` chỉ dùng để retry/recovery khi một file lỗi.
+- Hai scanner chạy độc lập và tuần tự trên cùng input. Kết quả không được truyền từ scanner này sang scanner kia.
+
+Do đó, khi báo cáo nói “so sánh với external LLM baseline”, ý là so sánh **OpenCodeReview với DeepSec/Pi**, còn `dual_scan.py` chỉ là lớp chạy và chấm điểm chung.
+
 ---
 
 ### 2. Mô tả Mô hình và Vai trò của 9Router
@@ -61,10 +71,10 @@ Quá trình quét 100 file đã hoàn thành với độ bao phủ **100/100 fil
 ### 4. Bổ sung baseline và kế hoạch ablation
 
 1. **Ablation Study trên OpenCodeReview:**
-   - **Biến thể A0:** Cấu hình đầy đủ hiện tại (Baseline nội bộ).
-   - **Biến thể A1:** Bỏ bớt custom security rules/prompts.
-   - **Biến thể A2:** Giảm lượng ngữ cảnh (context) gửi kèm trong prompt.
-   - **Biến thể A3:** Thay đổi cơ chế gom nhóm (batching/chunking) và deduplicate findings.
+   - **Biến thể O0:** Cấu hình đầy đủ hiện tại (baseline nội bộ).
+   - **Biến thể O1:** Bỏ bớt custom security rules/prompts.
+   - **Biến thể O2:** Giảm lượng ngữ cảnh (context) gửi kèm trong prompt.
+   - **Biến thể O3:** Thay đổi cơ chế gom nhóm (batching/chunking) và deduplicate findings.
    - Các biến thể này chưa được chạy trong run hiện tại; cần chạy độc lập trên cùng manifest trước khi kết luận nguyên nhân.
 2. **Non-LLM Baseline bằng Semgrep:**
    - Semgrep 1.172.0 được chạy trực tiếp trên cùng 100 file Java, không dùng 9Router và không có token LLM.
@@ -83,3 +93,5 @@ Kết quả được lưu tại:
 `sast-benchmark/runs/20260729T040126Z-semgrep-first100/`.
 
 Mỗi biến thể có `raw.json`, `terminal.log`, `findings.jsonl`, `predictions.jsonl` và `metrics.json`. Bảng tổng hợp nằm trong `results.json` và `comparison.md`.
+
+Bảng đối chiếu chung giữa OpenCodeReview, DeepSec/Pi và các biến thể Semgrep nằm trong `sast-benchmark/runs/20260729T040126Z-semgrep-first100/comparison-all-scanners.md`.
