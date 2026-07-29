@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00015.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.523Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "24286877c4ae1934baef0f29b092d49f79d2e111b9447373d52bf48a0ec504b6",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via HttpServletRequest header",
+      "description": "The application constructs a system command using user-controlled input directly from an HTTP request header ('BenchmarkTest00015') without proper sanitization or escaping. This allows an attacker to inject and execute arbitrary commands on the server.",
+      "lineNumbers": [
+        50,
+        59,
+        65
+      ],
+      "recommendation": "Sanitize or escape user-controlled input before using it in system commands. A safer approach would be to use a fixed command and pass arguments separately, or strictly validate input against an allowlist of expected values. Consider using `Runtime.exec(String[] cmdarray)` to avoid shell interpretation, although in this specific case, since 'sh -c' or 'cmd.exe /c' is explicitly used, the issue lies in the construction of the string passed to the shell.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_2933bf32732a67c4"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:17:05.277Z",
+      "durationMs": 9049,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa727-9210-78f1-8304-d6054bfac195",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6276,
+        "outputTokens": 969,
+        "cacheReadInputTokens": 4650,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:17:05.281Z"
+  }
+}

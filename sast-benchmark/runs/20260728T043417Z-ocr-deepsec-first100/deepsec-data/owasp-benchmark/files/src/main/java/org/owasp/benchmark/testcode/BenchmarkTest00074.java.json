@@ -1,0 +1,78 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00074.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.177Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "2c53cd922ef957a4e6a6d515a599da91c34078419a3101918b8ffc688d402054",
+  "findings": [
+    {
+      "severity": "HIGH_BUG",
+      "vulnSlug": "other-dos-memory-exhaustion",
+      "title": "Denial of Service via Memory Exhaustion from Large Cookie Value",
+      "description": "The `doPost` method reads the value of the 'BenchmarkTest00074' cookie from the HTTP request. This user-controlled cookie value is then URL-decoded and converted into a byte array (`input = ((String) inputParam).getBytes();`) without any size validation. An attacker can send repeated POST requests with an excessively large cookie value, causing the server to allocate a large amount of memory for each request. This can lead to memory exhaustion (`OutOfMemoryError`) and a Denial of Service for the application, making it unavailable to legitimate users. The endpoint is also unauthenticated, allowing any unauthenticated user to trigger this resource exhaustion easily.",
+      "lineNumbers": [
+        57,
+        66,
+        73
+      ],
+      "recommendation": "Implement strict size limits for incoming cookie values. Before processing, check the length of the 'BenchmarkTest00074' cookie value and reject requests with overly long values. Additionally, consider adding authentication and authorization to this endpoint if its functionality is not intended for public access.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_d73f834159536fdd"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "missing-auth",
+      "title": "Unauthenticated access to hashing and file-writing endpoint",
+      "description": "The `doPost` method of the `BenchmarkTest00074` servlet performs a hashing operation on user-controlled input and appends the fixed-size hashed value to a file named 'passwordFile.txt'. This endpoint is accessible without any authentication or authorization checks. The ability for any unauthenticated user to trigger server-side operations and modify a file on the file system (even by appending fixed-size hashes) is a security concern, as it allows unconstrained access to a resource-consuming operation and a file modification capability.",
+      "lineNumbers": [
+        44,
+        91
+      ],
+      "recommendation": "If the functionality provided by this `doPost` endpoint is intended only for authenticated or authorized users, implement appropriate authentication and authorization mechanisms. This would prevent unauthenticated attackers from triggering potentially resource-intensive operations or modifying server-side files.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_3bd9ed159b4ce836"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:35:41.635Z",
+      "durationMs": 30589,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa738-44c4-75cd-a82b-99578fda3227",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9785,
+        "outputTokens": 4521,
+        "cacheReadInputTokens": 1837,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:35:41.642Z"
+  }
+}

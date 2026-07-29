@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00038.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.602Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "cefc086af3dfc9af08f3f0aa6a5dcfeb4edafc3062930539910cfd756250c5e3",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection via Request Parameter Name",
+      "description": "The application constructs an SQL query by directly concatenating the name of a request parameter into the `PASSWORD` field. An attacker can manipulate the parameter name to inject arbitrary SQL, bypassing authentication or retrieving sensitive data. The code iterates through request parameters, identifies one whose value is 'BenchmarkTest00038', and then uses the *name* of that parameter to build the SQL query. For example, if an attacker sends a request like `?foo%27%20OR%20%271%27%3D%271%27--=BenchmarkTest00038`, the `param` variable will become `foo' OR '1'='1'--`, leading to an exploitable SQL injection.",
+      "lineNumbers": [
+        62,
+        64
+      ],
+      "recommendation": "Use parameterized queries or prepared statements for all database interactions. Never concatenate user-controlled input, including request parameter names or values, directly into SQL queries. Frameworks like Spring JDBC (which is being used here with `JDBCtemplate.query`) provide mechanisms for parameterized queries.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_8ab6c146e7fd0ee4"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:22:40.562Z",
+      "durationMs": 9349,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72c-a5d1-7a4c-92ae-f77df7917092",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6477,
+        "outputTokens": 1321,
+        "cacheReadInputTokens": 4671,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:22:40.573Z"
+  }
+}

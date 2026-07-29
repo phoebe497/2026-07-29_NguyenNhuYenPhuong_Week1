@@ -1,0 +1,77 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00083.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.530Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "2f79db9f9d78f0a83d523ed311682e27bb9d538dde62039572c19337bf2c82b7",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto-weak-random-remember-me",
+      "title": "Insecure 'Remember Me' Implementation with Weak Randomness and Key Exposure",
+      "description": "The application uses `java.util.Random().nextInt(99)` to generate the `rememberMeKey` for its 'Remember Me' functionality. `java.util.Random` is a cryptographically weak pseudo-random number generator and should not be used for security-sensitive purposes like generating session tokens or authentication keys. The range `nextInt(99)` is also extremely small, making the key easily guessable (0-98). Furthermore, if a new 'remember me' cookie is issued (`foundUser` is false), the weakly generated `rememberMeKey` is printed directly in the HTTP response (`response.getWriter().println(...whose value is: \" + rememberMe.getValue() + \"<br/>\");`). This combination of weak randomness and direct key exposure makes the 'Remember Me' cookie completely insecure, allowing an attacker to easily obtain and use another user's 'remember me' token for session hijacking or impersonation.",
+      "lineNumbers": [
+        66,
+        104,
+        108
+      ],
+      "recommendation": "Use `java.security.SecureRandom` instead of `java.util.Random` for generating any security-sensitive values. Increase the entropy of the `rememberMeKey` significantly (e.g., a long, random string). Never expose security-sensitive tokens like the `rememberMeKey` in HTTP responses or logs. The 'Remember Me' token should be opaque and stored securely on the client side (e.g., an encrypted, signed token).",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_ae3aa8fff1064150"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-cookie-domain-manipulation",
+      "title": "Potential Cookie Domain Manipulation via Host Header Injection",
+      "description": "In the `doGet` method, the domain for the 'BenchmarkTest00083' cookie is set using `new java.net.URL(request.getRequestURL().toString()).getHost()`. The `request.getRequestURL()` method reconstructs the URL from the request, including the 'Host' header. If the application server or any front-end proxy does not strictly validate the 'Host' header against a predefined allowlist, an attacker could potentially manipulate the 'Host' header in their request. This could cause the application to set a cookie for a domain controlled by the attacker, leading to cookie injection, session fixation, or a denial of service for the cookie on the legitimate domain.",
+      "lineNumbers": [
+        34
+      ],
+      "recommendation": "Ensure that the 'Host' header is validated against a strict allowlist of legitimate domains at the web server, proxy, or application level. Avoid dynamically setting cookie domains based solely on the 'Host' header from user requests. If dynamic domain setting is required, implement a robust allowlist validation for the hostname.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a655ba9a79dd5564"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:38:57.557Z",
+      "durationMs": 23488,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73b-46e7-7ffc-8a0e-b88e86d642c8",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6762,
+        "outputTokens": 2626,
+        "cacheReadInputTokens": 4706,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:38:57.564Z"
+  }
+}

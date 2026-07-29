@@ -1,0 +1,79 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00078.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.336Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "818ef08fe6260ca55f3f772ffac35bf43ba470b44e2d2cdcc7444c437e22f25c",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak Randomness and Information Disclosure of Session/RememberMe Key",
+      "description": "The `rememberMeKey` is generated using `java.util.Random().nextFloat()`, which is a cryptographically weak pseudo-random number generator. This makes the generated keys predictable. Furthermore, the application directly discloses this weakly generated `rememberMeKey` in the HTTP response when a user is first 'remembered' (e.g., 'Floyd00078 has been remembered with cookie: rememberMe00078 whose value is: [weakly random key]'). An attacker could predict or easily obtain this key and forge a valid 'rememberMe' cookie to bypass authentication for the 'Floyd00078' user, leading to impersonation.",
+      "lineNumbers": [
+        58,
+        61,
+        94,
+        99
+      ],
+      "recommendation": "Use a cryptographically secure random number generator (CSPRNG) for generating session identifiers, tokens, or any security-sensitive keys. For Java, this means using `java.security.SecureRandom` instead of `java.util.Random`. Additionally, never expose sensitive session or authentication keys in the response body. If a remember-me token needs to be issued, it should be sent only in the `Set-Cookie` header.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_c246097284feffc2"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-host-header-vulnerability",
+      "title": "Reliance on Unvalidated Host Header for Cookie Domain",
+      "description": "In both `doGet` and `doPost` methods, the `setDomain` method of `javax.servlet.http.Cookie` is populated using `new java.net.URL(request.getRequestURL().toString()).getHost()`. If the `Host` header is not properly validated by an upstream proxy or the application server, an attacker could potentially inject a malicious `Host` header. While `setDomain` has built-in protections to prevent arbitrary domain setting, an attacker might be able to set the cookie for a subdomain they control if they can spoof the `Host` header to reflect a value like `attacker.example.com` when the legitimate domain is `example.com`. This could assist in cookie fixation or other session management attacks.",
+      "lineNumbers": [
+        38,
+        86
+      ],
+      "recommendation": "Always validate the `Host` header against an allowlist of expected hostnames or ensure that `request.getRequestURL()` is not susceptible to `Host` header manipulation when used for security-sensitive operations like setting cookie domains. Alternatively, explicitly set the cookie domain to a hardcoded, trusted value or `null` (to default to the current host).",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_72674d41846ce056"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:37:03.943Z",
+      "durationMs": 18382,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa739-b911-71f2-98b2-4ee7fc9d8141",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6817,
+        "outputTokens": 2523,
+        "cacheReadInputTokens": 4710,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:37:03.949Z"
+  }
+}

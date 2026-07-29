@@ -1,0 +1,77 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00030.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.252Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "40f43eb901d09793728038844b4cff95a946b5e1fd79d3632aa1637f95019a8d",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "xss",
+      "title": "Reflected Cross-Site Scripting (XSS) via printf format string",
+      "description": "The application directly uses user-controlled input from the 'BenchmarkTest00030' request parameter as the format string for `response.getWriter().printf()`. This allows an attacker to inject arbitrary HTML and JavaScript, leading to reflected Cross-Site Scripting (XSS). Furthermore, the `X-XSS-Protection` header is explicitly set to `0`, disabling the browser's built-in XSS filter, making the vulnerability easier to exploit.",
+      "lineNumbers": [
+        38,
+        40,
+        42
+      ],
+      "recommendation": "Never use user-controlled input directly as the format string for functions like `printf`. To fix the XSS, ensure that all user-controlled data rendered in HTML is properly encoded. Use HTML entity encoding for textual content. If the intent was simply to print the parameter value, use `response.getWriter().print(param)` instead of `printf`. Additionally, remove or set the `X-XSS-Protection` header to `1` (or preferably use Content Security Policy) to enable browser XSS protections.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_293f480de3292219"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-format-string-vulnerability",
+      "title": "Format String Vulnerability in printf",
+      "description": "The `response.getWriter().printf(param, obj)` call uses a user-controlled string (`param`) as the format argument for `printf`. While XSS is the primary concern due to the HTML context, using an attacker-controlled string as a format string can lead to a format string vulnerability. In Java, this might be less severe than in C/C++, but it could still lead to unexpected behavior, information disclosure (e.g., printing arbitrary values from the stack if specific format specifiers like `%s` or `%x` are allowed by the JVM's `Formatter` implementation), or denial of service if malformed format strings cause exceptions. The fixed `obj` arguments (\"a\", \"b\") partially mitigate some format string exploits, but the risk remains.",
+      "lineNumbers": [
+        42
+      ],
+      "recommendation": "Do not use user-controlled input as the format string for `printf`. If dynamic string formatting is required, ensure the format string is constructed from trusted, non-user-controlled components. If the goal is simply to output user input, use methods that treat the input as a literal string (e.g., `response.getWriter().print(param)`).",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_59867582c5b87706"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:20:50.305Z",
+      "durationMs": 11493,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72a-eedb-7a1f-b544-a70a07b80521",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6993,
+        "outputTokens": 1822,
+        "cacheReadInputTokens": 3688,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:20:50.329Z"
+  }
+}

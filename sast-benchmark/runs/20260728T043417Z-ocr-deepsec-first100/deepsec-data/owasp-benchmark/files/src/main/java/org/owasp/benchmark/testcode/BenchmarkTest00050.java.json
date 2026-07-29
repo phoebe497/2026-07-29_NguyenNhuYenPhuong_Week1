@@ -1,0 +1,91 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00050.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.129Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "7a7dbfd9859b8072170c0a864e5d66477b613f313aa468ce868d160f8aa551d1",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of DES, a cryptographically weak algorithm",
+      "description": "The application uses the Data Encryption Standard (DES) algorithm in CBC mode with PKCS5Padding to encrypt user-supplied input. DES is a symmetric-key algorithm that has been cryptographically broken due to its small key size (56 bits), making it vulnerable to brute-force attacks. NIST deprecated DES in 2004, and modern systems should use stronger algorithms like AES (Advanced Encryption Standard).",
+      "lineNumbers": [
+        38,
+        42,
+        44
+      ],
+      "recommendation": "Replace DES with a modern, strong cryptographic algorithm such as AES-256. Ensure proper key management practices, including securely storing and rotating encryption keys.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_2486f1c8dd3cdc14"
+    },
+    {
+      "severity": "HIGH_BUG",
+      "vulnSlug": "other-logic-bug",
+      "title": "Cryptographic key generated ephemerally, making stored encrypted data non-recoverable",
+      "description": "For each encryption operation, a new DES key is generated using `KeyGenerator.getInstance(\"DES\").generateKey()`. This key is never stored or associated with the encrypted data. Consequently, each entry written to `passwordFile.txt` is encrypted with a unique, unrecoverable key. This means that the 'secret_value' stored in the file cannot be decrypted later, rendering the encryption operation effectively useless for any purpose requiring data recovery, especially given the file name suggests storing passwords or secrets.",
+      "lineNumbers": [
+        44
+      ],
+      "recommendation": "Implement a proper key management strategy. If the intent is to store sensitive data for later decryption, a persistent key must be securely generated, stored, and retrieved. This might involve using a Key Management System (KMS) or a secure key store. If the goal is one-way hashing of passwords, a proper password hashing function (like bcrypt, scrypt, or Argon2) should be used instead of encryption.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_806589957a1d434d"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "public-endpoint",
+      "title": "Storage of weakly encrypted user input in potentially web-accessible file",
+      "description": "The application writes base64-encoded, DES-encrypted user input to `passwordFile.txt` within the `TESTFILES_DIR`. While the data is encrypted, the DES algorithm is weak. If `TESTFILES_DIR` (whose exact path and web accessibility are unknown from this file alone) is located in a web-accessible directory, an attacker could potentially download `passwordFile.txt`. With enough entries or if the user inputs are short/predictable, these weakly encrypted values might be susceptible to offline brute-force attacks, leading to disclosure of the original 'sensitive value'.",
+      "lineNumbers": [
+        68,
+        75
+      ],
+      "recommendation": "1. Ensure that `TESTFILES_DIR` is *not* web-accessible and has appropriate file system permissions to prevent unauthorized access.\n2. Avoid storing user-controlled data, even if encrypted, in files that could be inadvertently exposed.\n3. As noted in other findings, reconsider the purpose of storing these 'secret_values' and implement robust key management and stronger encryption if decryption is required, or proper password hashing if not.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_d005495aa5112770"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:26:18.268Z",
+      "durationMs": 22804,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72f-c54f-7b09-bac0-463a19d81bc2",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5333,
+        "outputTokens": 3506,
+        "cacheReadInputTokens": 6678,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:26:18.292Z"
+  }
+}

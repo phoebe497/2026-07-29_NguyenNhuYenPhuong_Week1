@@ -1,0 +1,5 @@
+[00.16][ERROR]: executing pysemgrep failed: run ["pysemgrep" "--metrics" "off" "--disable-version-check" "scan"
+     "--config" "p/security-audit" "--json" "--json-output"
+     "D:\VinSOC\sentinel-week1\sast-benchmark\runs\20260729T035303Z-semgrep-first100\variants\security-audit\raw.json"
+     "--no-git-ignore" "--no-secrets-validation" "--jobs" "1" "--time"
+     "D:\VinSOC\sentinel-week1\sast-benchmark\runs\20260729T035303Z-semgrep-first100\raw\targets"]: No such file or directory

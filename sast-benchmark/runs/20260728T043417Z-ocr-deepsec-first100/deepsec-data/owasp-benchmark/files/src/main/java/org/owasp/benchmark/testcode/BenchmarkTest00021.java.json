@@ -1,0 +1,62 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00021.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.830Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "b76c9196e3f16eb89f2c81c7070da9da5d1820e0e710229afc21b0df2bbfd77f",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "ldap-injection",
+      "title": "LDAP Injection via Unsanitized User Input in Search Filter",
+      "description": "The application constructs an LDAP search filter by directly concatenating user-supplied input from the 'BenchmarkTest00021' request parameter into the filter string. This allows an attacker to inject arbitrary LDAP filter syntax, potentially leading to information disclosure, authentication bypass, or denial of service. While ESAPI encoding is used when displaying results, it does not prevent the injection during the LDAP search operation itself.",
+      "lineNumbers": [
+        51
+      ],
+      "recommendation": "To prevent LDAP injection, use parameterized LDAP filters where user input is passed as arguments to the filter rather than being directly concatenated. Most LDAP APIs support this mechanism, similar to prepared statements in SQL. Ensure that all user-controlled data used in LDAP queries is properly sanitized or parameterized.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_e336a1096c9877d2"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:18:38.364Z",
+      "durationMs": 8382,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa728-f6c5-7fde-b4d5-2adcc9e55061",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6613,
+        "outputTokens": 1172,
+        "cacheReadInputTokens": 4682,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:18:38.372Z"
+  }
+}

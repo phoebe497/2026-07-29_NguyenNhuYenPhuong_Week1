@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00018.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.695Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "f050b4ae7057c0e3a8271eae86cdb92a0337fe7b61f05f4b9d8015ca9d707da7",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection via HTTP Header",
+      "description": "The application constructs a SQL INSERT query by directly concatenating a user-controlled value from the 'BenchmarkTest00018' HTTP header. The 'param' variable, which comes from `request.getHeaders(\"BenchmarkTest00018\")`, is URL decoded and then directly inserted into the SQL statement without any sanitization or parameterized query usage. An attacker can inject arbitrary SQL commands by manipulating the value of this HTTP header, leading to SQL Injection.",
+      "lineNumbers": [
+        42,
+        45
+      ],
+      "recommendation": "Use parameterized queries (PreparedStatements) instead of string concatenation to build SQL queries. This ensures that user input is treated as data, not executable code. For example, instead of `statement.executeUpdate(sql)`, prepare the statement with placeholders and set parameters.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_0467c17015867d9f"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:17:52.645Z",
+      "durationMs": 8567,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa728-4283-70ba-b65c-97a55c720988",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5289,
+        "outputTokens": 722,
+        "cacheReadInputTokens": 5554,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:17:52.655Z"
+  }
+}

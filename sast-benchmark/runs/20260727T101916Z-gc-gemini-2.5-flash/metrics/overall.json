@@ -1,0 +1,63 @@
+{
+  "coverage": {
+    "selected_cases": 2,
+    "successful_cases": 2,
+    "failed_cases": 0,
+    "scoring_complete": true
+  },
+  "timing": {
+    "wall_clock_seconds": 24.760708,
+    "sum_case_seconds": 24.738938
+  },
+  "tokens": {
+    "accounting": "API-reported usage only",
+    "requests_with_usage": 2,
+    "requests_without_usage": 0,
+    "prompt_tokens_reported": 8855,
+    "completion_tokens_reported": 619,
+    "total_tokens_reported": 9474,
+    "total_tokens_exact": 9474
+  },
+  "findings": {
+    "raw_model_findings": 0,
+    "tests_claimed_vulnerable": 0,
+    "tests_with_expected_cwe_match": 0
+  },
+  "overall": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 1,
+    "TN": 1,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null,
+    "false_positive_rate": 0.0,
+    "scored_cases": 2
+  },
+  "by_category": {
+    "cmdi": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "scored_cases": 2
+    }
+  },
+  "by_cwe": {
+    "CWE-78": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "scored_cases": 2
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00068.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.843Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "bac051874d6dfee3503b499165b2e205b350bc793c8594b8606f580be4a39f98",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak Random Number Generation for Remember Me Key",
+      "description": "The `rememberMeKey` used for the 'remember me' functionality is generated using `java.lang.Math.random()`. This method provides cryptographically weak random numbers and should not be used for security-sensitive purposes like generating session tokens or 'remember me' keys. An attacker could potentially predict or brute-force these keys, allowing them to impersonate users and bypass authentication.",
+      "lineNumbers": [
+        76
+      ],
+      "recommendation": "Replace `java.lang.Math.random()` with `java.security.SecureRandom` for generating any security-sensitive values, such as 'remember me' tokens, session IDs, or password reset tokens. `SecureRandom` provides cryptographically strong random numbers.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a61ea2401f326359"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "secret-in-response",
+      "title": "Sensitive Information Disclosure: Remember Me Key in Response Body",
+      "description": "The `rememberMeKey`, which is a sensitive token used for authentication persistence, is directly echoed into the HTTP response body when a new 'remember me' cookie is set. This sensitive information is exposed to anyone who can intercept or view the HTTP response. While `setSecure(true)` and `setHttpOnly(true)` mitigate some risks, directly printing the key to the response makes it easier for an attacker to obtain if the response is logged, viewed in browser developer tools, or intercepted.",
+      "lineNumbers": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "recommendation": "Do not include sensitive tokens like `rememberMeKey` directly in the HTTP response body. If the user needs to acknowledge the 'remember me' functionality, a generic message should be displayed without exposing the key itself.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_bfcb2b0c7a3ae0b8"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:32:55.502Z",
+      "durationMs": 15191,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa735-f1b6-7d29-bf87-efa0b2fda0b7",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6870,
+        "outputTokens": 2270,
+        "cacheReadInputTokens": 4712,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:32:55.506Z"
+  }
+}

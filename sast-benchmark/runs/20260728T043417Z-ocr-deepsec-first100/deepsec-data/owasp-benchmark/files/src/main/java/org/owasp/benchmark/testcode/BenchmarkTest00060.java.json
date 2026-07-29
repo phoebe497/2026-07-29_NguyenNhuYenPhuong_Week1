@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00060.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.438Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "be62b5b41111c4e672183a34d4b0f431b3499d0f677ec0f1e6f1022549d6285a",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal via Cookie Value",
+      "description": "The application constructs a file path using a value directly retrieved from a user-controlled cookie without proper validation or sanitization. The 'BenchmarkTest00060' cookie's value is URL-decoded and then used as a subpath within 'TESTFILES_DIR' to create a `java.io.File` object. An attacker can manipulate this cookie to include directory traversal sequences (e.g., `../../`) to check the existence of arbitrary files outside the intended directory. This leads to information disclosure about the server's file system structure and file presence.",
+      "lineNumbers": [
+        60,
+        61
+      ],
+      "recommendation": "Before using user-controlled input to construct file paths, validate and sanitize the input. Ensure that the resolved path does not escape the intended base directory. One way to do this is to resolve the canonical path of both the base directory and the constructed file path, then verify that the constructed path starts with the base directory's canonical path. Alternatively, use a file API that inherently prevents path traversal, or strictly whitelist allowed characters/patterns for the filename portion.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_21754b1c6bf27275"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:30:05.223Z",
+      "durationMs": 12719,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa733-6b13-7e34-bbb7-4689d067eeb2",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5543,
+        "outputTokens": 1454,
+        "cacheReadInputTokens": 5587,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:30:05.230Z"
+  }
+}

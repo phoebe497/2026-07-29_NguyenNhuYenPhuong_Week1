@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00042.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.734Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "38dad0f0ebbd699e65c9cb23bfb2bbe37149000d1b5b978bc4d8ad5f00de08d0",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak 'remember me' token generation allows session hijacking",
+      "description": "The application generates a 'remember me' token (`rememberMeKey`) using `java.security.SecureRandom.getInstance(\"SHA1PRNG\").nextInt()`. This method produces a 32-bit integer, which is then converted to a string and used as the cookie value and stored in the user's session. The limited range of a 32-bit integer (approximately 2^31 possible positive values) makes this token easily brute-forceable by an attacker. By guessing valid `rememberMeKey` values, an attacker could hijack active user sessions.",
+      "lineNumbers": [
+        38,
+        56
+      ],
+      "recommendation": "Instead of `nextInt()`, generate a cryptographically strong, sufficiently long random byte array (e.g., 16-32 bytes) using `SecureRandom.nextBytes()`. Then, encode this byte array into a string (e.g., Base64Url encoding) to be used as the session token. This ensures a much larger keyspace, making brute-force attacks infeasible. Example: `byte[] tokenBytes = new byte[32]; SecureRandom.getInstance(\"SHA1PRNG\").nextBytes(tokenBytes); String rememberMeKey = Base64.getUrlEncoder().withoutPadding().encodeToString(tokenBytes);`",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_c816f8e9ac1eb33f"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:23:55.158Z",
+      "durationMs": 16151,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72d-acde-7738-997b-e92676dff2fd",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7487,
+        "outputTokens": 1687,
+        "cacheReadInputTokens": 3733,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:23:55.162Z"
+  }
+}

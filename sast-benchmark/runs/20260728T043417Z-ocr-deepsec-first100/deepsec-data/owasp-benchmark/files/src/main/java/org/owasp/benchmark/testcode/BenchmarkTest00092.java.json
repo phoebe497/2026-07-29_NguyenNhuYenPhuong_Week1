@@ -1,0 +1,66 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00092.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.890Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "ff75e264a9bcbb684273aa4468d38697e4981019d1f14bf616b0defc62b01cdd",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via insecure environment variable in Runtime.exec",
+      "description": "The application retrieves a user-controlled value from a cookie named 'BenchmarkTest00092', URL-decodes it, and then assigns it to the 'param' variable. This 'param' variable is subsequently used as the value for an environment variable ('bar') passed to `Runtime.getRuntime().exec(String[] args, String[] envp)`. \n\nSpecifically, the `doPost` method extracts the 'BenchmarkTest00092' cookie value. This value is assigned to `param`, which then becomes the `bar` variable (lines 62, 67, 85). The `bar` variable is then used as an element in the `argsEnv` array, which is supplied as environment variables to the `exec` call (lines 90, 93). Although `cmd` itself is obtained from `org.owasp.benchmark.helpers.Utils.getInsecureOSCommandString()`, if `cmd` is a shell (e.g., `/bin/sh`, `/bin/bash`) or a script that insecurely processes environment variables (e.g., using `eval`, or if a vulnerable environment variable like `LD_PRELOAD`, `PS1`, or `PATH` is manipulated), an attacker could inject arbitrary commands leading to Remote Code Execution. For instance, if an attacker crafts the cookie value to set an environment variable like `PS1='`id`'`, it could lead to the execution of `id` when the shell starts up. This is a common pattern for Command Injection (CMDI) vulnerabilities in benchmarks.",
+      "lineNumbers": [
+        62,
+        67,
+        85,
+        90,
+        93
+      ],
+      "recommendation": "Do not allow user-controlled input to directly influence system commands or environment variables used in command execution. If user input is strictly necessary, it must be rigorously validated and sanitized to ensure it contains only expected, safe values and no shell metacharacters. Prefer `ProcessBuilder` with arguments provided as separate strings to avoid shell interpretation. Additionally, ensure that system commands and scripts executed do not insecurely process environment variables.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_1c50e4bd80bc8c03"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:41:58.540Z",
+      "durationMs": 32842,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73d-f444-7e85-9742-8d16b9d1a383",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7528,
+        "outputTokens": 4952,
+        "cacheReadInputTokens": 3735,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:41:58.560Z"
+  }
+}

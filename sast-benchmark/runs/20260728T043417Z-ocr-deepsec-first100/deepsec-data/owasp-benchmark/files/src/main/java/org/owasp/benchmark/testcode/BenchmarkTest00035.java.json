@@ -1,0 +1,78 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00035.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.484Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "66b7205688c29cf897ab0d0629a70f85226dca15206d6aa4b7ea6cd50b88566c",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of Weak Cryptographic Algorithm and Mode (DES/ECB)",
+      "description": "The application uses DES (Data Encryption Standard) for key generation (`KeyGenerator.getInstance(\"DES\")`) and potentially DESede/ECB/PKCS5Padding as the default cipher algorithm. DES is a deprecated and cryptographically weak algorithm due to its small key size (56 bits), making it vulnerable to brute-force attacks. Additionally, ECB (Electronic Codebook) mode is insecure for most applications because it encrypts identical plaintext blocks into identical ciphertext blocks, leaking patterns in the data. This can allow an attacker to infer information about the encrypted data, especially if they can control portions of the input.",
+      "lineNumbers": [
+        67,
+        63
+      ],
+      "recommendation": "Replace DES with a strong, modern cryptographic algorithm like AES-256. Use a secure mode of operation such as GCM (Galois/Counter Mode) or CTR (Counter Mode) instead of ECB. Ensure keys are generated securely and are of sufficient length. For example, use `KeyGenerator.getInstance(\"AES\")` and a cipher instance like `AES/GCM/NoPadding`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a6b05b393ce44672"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "missing-auth",
+      "title": "Unauthenticated File Appending Operation",
+      "description": "The `BenchmarkTest00035` servlet allows any unauthenticated user to trigger a file write operation. Specifically, it appends encrypted data to `passwordFile.txt` without any authentication or authorization checks. While the encrypted data itself is derived from a parameter name (which might not be sensitive), the ability for an attacker to arbitrarily append data to a file on the server is problematic. This could lead to a denial-of-service by filling up disk space, or simply cluttering the server with unwanted data, making it harder to manage or audit.",
+      "lineNumbers": [
+        30,
+        82,
+        83
+      ],
+      "recommendation": "Implement robust authentication and authorization mechanisms before allowing critical operations like file writing. Only authenticated and authorized users should be able to interact with endpoints that modify server-side files. Ensure that such operations are logged and rate-limited to prevent abuse.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_9a40e94734223975"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:22:05.302Z",
+      "durationMs": 22456,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72b-e5de-7918-b503-6735d84455c5",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5813,
+        "outputTokens": 2986,
+        "cacheReadInputTokens": 5622,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:22:05.308Z"
+  }
+}

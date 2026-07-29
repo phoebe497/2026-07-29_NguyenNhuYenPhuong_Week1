@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00037.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.564Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "59f1b32206fa1271ea66c6ce850bcd9337ce0fb82ac62de1da93fb4eaad1a914",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection via parameter name in WHERE clause",
+      "description": "The application constructs an SQL query by concatenating a user-controlled parameter name directly into the `PASSWORD` clause of the SQL statement. Specifically, the `param` variable, derived from the name of a request parameter whose value matches 'BenchmarkTest00037', is embedded into the SQL string without proper sanitization or parameterization. This allows an attacker to inject arbitrary SQL into the `PASSWORD` field, leading to authentication bypass or information disclosure.\n\nExample attack:\nA request like `?attacker_sql_injection_payload%27+OR+1%3D1--=BenchmarkTest00037` would cause the `param` variable to become `attacker_sql_injection_payload' OR 1=1--`. The resulting SQL query would be `SELECT * from USERS where USERNAME=? and PASSWORD='attacker_sql_injection_payload' OR 1=1--'`, effectively bypassing the password check for the hardcoded username 'foo'.",
+      "lineNumbers": [
+        50,
+        56
+      ],
+      "recommendation": "Always use parameterized queries (PreparedStatement with `setString`, `setInt`, etc.) for all user-controlled input, including parameter names if they are ever used in constructing SQL queries. In this specific case, if the parameter name itself is intended to be part of the query, it must be validated against a strict allowlist or parameterized correctly. It's highly unusual to use a parameter name directly in this fashion; typically, parameter values are used. If the intent was to use a *value*, then the logic for assigning to `param` needs to be reconsidered and the resulting `param` should be bound as a prepared statement parameter.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_86533fdaad56ec4f"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:22:28.879Z",
+      "durationMs": 11753,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72c-6e91-76b4-8133-b1de974d8693",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6330,
+        "outputTokens": 1497,
+        "cacheReadInputTokens": 4652,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:22:28.892Z"
+  }
+}

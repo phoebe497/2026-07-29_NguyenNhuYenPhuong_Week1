@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00088.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.734Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "b67b5117aefa88b1fabcc941ec02970aeb16a1cf5b9ca63bbde6afbdc1ed78a6",
+  "findings": [
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-dead-code",
+      "title": "Unreachable Input Stream Handling in doPost",
+      "description": "In the `doPost` method, the variable `inputParam` is initialized with `param`, which is always a `String` (decoded from a cookie value). However, there is a conditional block `if (inputParam instanceof java.io.InputStream)` that attempts to read from `inputParam` as an `InputStream`. This code path is unreachable because `inputParam` will never be an instance of `java.io.InputStream`. This indicates dead code and a potential logical error or remnant from a previous implementation.",
+      "lineNumbers": [
+        64,
+        71
+      ],
+      "recommendation": "Remove the unreachable `if (inputParam instanceof java.io.InputStream)` block and the related `input` array declaration, as it serves no purpose in the current implementation.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_150fe178144bf933"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:40:28.540Z",
+      "durationMs": 15914,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73c-d891-771d-a31d-748f3766d460",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6567,
+        "outputTokens": 2485,
+        "cacheReadInputTokens": 4678,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:40:28.545Z"
+  }
+}

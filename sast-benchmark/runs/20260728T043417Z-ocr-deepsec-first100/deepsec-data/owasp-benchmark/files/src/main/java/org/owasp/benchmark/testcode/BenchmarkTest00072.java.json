@@ -1,0 +1,90 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00072.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.080Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "7b4583f65aab0e79c6cea22985add670959fa18919e3cf8e5b9c77c60bf2f2a9",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "rate-limit-bypass",
+      "title": "Denial of Service via Disk Space Exhaustion",
+      "description": "The application allows an unauthenticated or authenticated attacker to continuously write to a server-side file, 'passwordFile.txt', without any rate limiting or size controls. In the `doPost` method, the value of the `BenchmarkTest00072` cookie, which is attacker-controlled, is hashed and appended to 'passwordFile.txt'. An attacker can send repeated requests with varying (and potentially large) cookie values, causing the file to grow indefinitely and potentially exhaust the server's disk space, leading to a Denial of Service (DoS) for the application or the entire server. The `FileWriter` is initialized with `true` for appending, exacerbating this issue.",
+      "lineNumbers": [
+        75,
+        80,
+        94
+      ],
+      "recommendation": "Implement strict rate limiting on the `/hash-00/BenchmarkTest00072` endpoint to prevent an attacker from sending a high volume of requests. Additionally, implement mechanisms to limit the size of `passwordFile.txt` (e.g., log rotation, maximum file size check before writing) or remove user-controlled input from being written to persistent storage in an unbounded fashion. Review the necessity of logging hashed, user-controlled cookie values to a file named `passwordFile.txt`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_9cffd9d96d95f6ac"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-misleading-storage",
+      "title": "Misleading File Naming for User-Controlled Data Storage",
+      "description": "The application stores hashed user-controlled data (derived from the `BenchmarkTest00072` cookie) into a file named `passwordFile.txt`. While the data is hashed and the original cookie value is attacker-controlled, the file name `passwordFile.txt` strongly implies that sensitive password data is being stored. This is misleading and could cause confusion for system administrators during incident response or security audits. It also implies a potential trust boundary violation if this file were ever to contain actual sensitive data in the future.",
+      "lineNumbers": [
+        80
+      ],
+      "recommendation": "Rename `passwordFile.txt` to a more appropriate name that accurately reflects its content, such as `hashed_cookie_inputs.log`, to avoid confusion and misinterpretation regarding the sensitivity of the stored data.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_620542a76fb784ec"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-weak-cookie-domain",
+      "title": "Cookie Domain Set Dynamically from Request URL",
+      "description": "In the `doGet` method, the cookie's domain is set dynamically using `new java.net.URL(request.getRequestURL().toString()).getHost()`. In certain configurations (e.g., misconfigured reverse proxies), an attacker might be able to manipulate the `Host` header to reflect an arbitrary domain. If the cookie contained sensitive session identifiers (though not the case here, as the value is static 'someSecret'), this could potentially lead to cookie leakage to an attacker-controlled subdomain. While the current cookie value is not sensitive, this pattern is generally insecure for sensitive cookies.",
+      "lineNumbers": [
+        30
+      ],
+      "recommendation": "For sensitive cookies, always explicitly set the cookie domain to a trusted, static value or ensure robust validation of the `Host` header if it must be derived dynamically. Relying solely on `request.getRequestURL().getHost()` without upstream validation can be risky in certain deployment scenarios.",
+      "confidence": "low",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_b9a64e6785f5d89c"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:34:54.424Z",
+      "durationMs": 34042,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa737-7456-73c8-be53-5a90425e5e53",
+      "findingCount": 3,
+      "numTurns": 4,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 12586,
+        "outputTokens": 4582,
+        "cacheReadInputTokens": 12149,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:34:54.445Z"
+  }
+}

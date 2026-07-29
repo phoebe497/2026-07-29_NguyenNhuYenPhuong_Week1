@@ -1,0 +1,91 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00081.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.452Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "1241ee58844c917cbb797663cff9aedd48dfc4ed83c862105c12ff18e21ffed0",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Predictable 'remember me' token generation using java.util.Random",
+      "description": "The `rememberMeKey`, which serves as a session-related token in the 'remember me' functionality, is generated using `java.util.Random().nextGaussian()`. `java.util.Random` is a pseudo-random number generator and is not cryptographically secure. Its output is predictable if the seed is known or if enough samples are observed. An attacker could potentially predict valid `rememberMeKey` values, leading to session prediction or fixation attacks. For security-sensitive tokens, `java.security.SecureRandom` should be used instead.",
+      "lineNumbers": [
+        55,
+        56
+      ],
+      "recommendation": "Replace `java.util.Random` with `java.security.SecureRandom` for generating security-sensitive tokens like the `rememberMeKey` to ensure cryptographic strength and unpredictability.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_f5e4ed39cd919234"
+    },
+    {
+      "severity": "HIGH",
+      "vulnSlug": "secret-in-response",
+      "title": "'Remember me' cookie value disclosed in HTTP response",
+      "description": "The value of the generated 'remember me' cookie (`rememberMeKey`) is explicitly printed back into the HTTP response body. This means an attacker can easily observe valid session-related tokens generated for other users simply by inspecting the response. This significantly lowers the bar for session prediction or hijacking attacks, especially when combined with the predictable nature of the token (as identified in another finding). Session tokens should never be directly outputted to the client in the response body.",
+      "lineNumbers": [
+        87,
+        92
+      ],
+      "recommendation": "Remove the line that prints the `rememberMe.getValue()` to the response. Sensitive session tokens should only be transmitted via secure cookies with `HttpOnly` and `Secure` flags set, or securely in headers, and never exposed in the response body.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_0c3d0b10c1bb1e34"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-logic-bug",
+      "title": "'Remember me' functionality incorrectly tied to active session",
+      "description": "The 'remember me' cookie's value is validated against an attribute stored in the *current* HTTP session (`request.getSession().getAttribute(cookieName)`). This design flaw means the 'remember me' functionality only works as long as the user's session remains active. This defeats the primary purpose of a 'remember me' cookie, which is typically to re-authenticate users after their original session has expired, allowing them to remain logged in across browser restarts or over longer periods. While not a direct security exploit, it's a significant functional bug in the authentication design.",
+      "lineNumbers": [
+        75,
+        77
+      ],
+      "recommendation": "Implement 'remember me' functionality by generating a unique, cryptographically secure, and long-lived token. Store this token (or its hash) in a persistent data store (like a database) associated with the user. When a user returns without an active session but presents a 'remember me' cookie, validate it against the persistent store to re-establish a session. Ensure proper token rotation, expiration, and invalidation mechanisms are in place.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_0e879a77566cd0a6"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:38:02.581Z",
+      "durationMs": 21496,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73a-8997-7f76-ac3e-7532ff41e77a",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5813,
+        "outputTokens": 3309,
+        "cacheReadInputTokens": 5620,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:38:02.589Z"
+  }
+}

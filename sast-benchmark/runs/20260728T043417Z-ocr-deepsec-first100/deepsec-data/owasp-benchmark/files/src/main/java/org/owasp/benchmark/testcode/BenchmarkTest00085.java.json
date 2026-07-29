@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00085.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.608Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "0cab32d8aaff78ce17ca44ffe06fc812d08849256cc72ac793b0a9193809273d",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Predictable 'remember me' token due to weak random number generation",
+      "description": "The application uses `java.util.Random().nextLong()` to generate a `rememberMeKey` (line 69). This key is subsequently used to create a 'remember me' cookie and stored in the user's session. On subsequent requests, the application validates the user by comparing the received 'remember me' cookie value against the session attribute. `java.util.Random` is a cryptographically weak pseudorandom number generator. Its output can be predicted by an attacker, particularly if they can observe a few generated values. This predictability allows an attacker to potentially forge a valid 'remember me' cookie for another user, leading to session hijacking or an authentication bypass.",
+      "lineNumbers": [
+        69,
+        70,
+        95,
+        96
+      ],
+      "recommendation": "Replace `java.util.Random` with `java.security.SecureRandom` for all security-sensitive random number generation, especially for session tokens, authentication keys, or any other data that requires strong unpredictability.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_4d45f6ebb788e01e"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:39:38.039Z",
+      "durationMs": 13260,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73c-1d2e-7202-8878-953d9cd0407c",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6843,
+        "outputTokens": 2160,
+        "cacheReadInputTokens": 4710,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:39:38.049Z"
+  }
+}

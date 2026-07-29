@@ -1,0 +1,77 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00095.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:01.001Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "a4bb18a6da589748121c25f008938864b42edd0bb6b90d5b9d889d6a12b35989",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak randomness for 'remember me' key generation",
+      "description": "The 'remember me' key (`rememberMeKey`) is generated using `java.security.SecureRandom.getInstance(\"SHA1PRNG\").nextGaussian()`. While `SecureRandom` is a cryptographically strong random number generator, `nextGaussian()` produces numbers following a Gaussian (normal) distribution. This means certain values are statistically more likely than others. Converting this biased double to a string and taking a substring (`Double.toString(stuff).substring(2)`) further reduces its entropy and makes the resulting `rememberMeKey` predictable. Session identifiers or tokens, especially those used for 'remember me' functionality, must be cryptographically strong and uniformly random to prevent guessing or brute-force attacks.",
+      "lineNumbers": [
+        69,
+        70
+      ],
+      "recommendation": "Use `SecureRandom.nextBytes()` to generate a uniformly random byte array of sufficient length, then encode it (e.g., using Base64Url) to produce a strong, unpredictable 'remember me' key. Alternatively, use a UUID generator if uniqueness and reasonable randomness are sufficient, but for security tokens, `SecureRandom` with appropriate usage is preferred.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_75684de0f05a305a"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "secret-in-log",
+      "title": "Sensitive 'remember me' token disclosed in HTTP response",
+      "description": "When a new 'remember me' cookie is created and added to the response, its actual value (`rememberMeKey`) is printed directly into the HTTP response body. Although the cookie is marked `HttpOnly` and `Secure`, exposing the token value in the server's HTML output bypasses the protection of `HttpOnly` (which prevents client-side JavaScript access) and makes the token accessible to anyone who can inspect the client's HTTP response (e.g., through browser developer tools, proxy interception, or even XSS if the site had such vulnerabilities elsewhere). This is a significant information disclosure that could allow an attacker to obtain a user's 'remember me' token and hijack their session.",
+      "lineNumbers": [
+        108,
+        112
+      ],
+      "recommendation": "Never print sensitive tokens, session IDs, or cryptographic keys directly into HTTP responses. If confirmation is needed that a 'remember me' cookie was set, provide a generic message without disclosing the actual token value. For example, simply 'You have been remembered' would suffice.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_167199b20264101a"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:43:16.906Z",
+      "durationMs": 19527,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73f-5a0c-7fdf-bb48-4915f7009aec",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8786,
+        "outputTokens": 3101,
+        "cacheReadInputTokens": 2880,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:43:16.912Z"
+  }
+}

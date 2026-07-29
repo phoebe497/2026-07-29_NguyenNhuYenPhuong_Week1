@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00100.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:01.182Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "fde990901118f3dfd6fcd36bc409bcd2c1150152dd38c83af28bff248ad0f035",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection via cookie value in doPost method",
+      "description": "The `doPost` method retrieves a user-controlled cookie named 'BenchmarkTest00100'. The value of this cookie is URL-decoded and then directly concatenated into an SQL query for the `PASSWORD` field. Although a `PreparedStatement` is used, only the `USERNAME` parameter is correctly parameterized. The `PASSWORD` part is vulnerable to SQL injection, allowing an attacker to manipulate the cookie value to execute arbitrary SQL commands.",
+      "lineNumbers": [
+        64,
+        69
+      ],
+      "recommendation": "All user-controlled input, including cookie values, must be parameterized when used in SQL queries. Modify the SQL query to use a placeholder for the `PASSWORD` field and set its value using `statement.setString()`. For example:\n`String sql = \"SELECT * from USERS where USERNAME=? and PASSWORD=?\";`\nThen, after `statement.setString(1, \"foo\");`, add `statement.setString(2, bar);`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_832728a048921864"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:44:41.111Z",
+      "durationMs": 8948,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa740-cd49-7ac7-8fcc-cc537dc6b8c5",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6656,
+        "outputTokens": 1058,
+        "cacheReadInputTokens": 4680,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:44:41.116Z"
+  }
+}

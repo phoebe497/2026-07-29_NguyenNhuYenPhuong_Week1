@@ -1,0 +1,102 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00055.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.280Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "2f744e543dc87f993372ef4525f815c17635a5bd5529d9f44fb47d265eeace8f",
+  "findings": [
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-host-header-spoofing",
+      "title": "Cookie Domain Set Based on Unvalidated Host Header",
+      "description": "In the `doGet` method, the domain for the 'BenchmarkTest00055' cookie is set using `new java.net.URL(request.getRequestURL().toString()).getHost()`. The `request.getRequestURL()` method relies on the `Host` header. If the application is behind a proxy or load balancer that doesn't validate or sanitize the `Host` header, an attacker could potentially spoof the `Host` header to set the cookie's domain to an arbitrary malicious domain. While the specific 'BenchmarkTest00055' cookie with a hardcoded value 'someSecret' does not immediately pose a severe security risk, this pattern is a dangerous practice that could lead to session fixation, cookie injection, or other attacks if applied to more sensitive cookies (e.g., session tokens) or if the cookie value were user-controlled. It represents a trust boundary violation.",
+      "lineNumbers": [
+        31
+      ],
+      "recommendation": "Always validate the `Host` header at the edge (proxy/load balancer) or explicitly configure allowed hostnames within the application. For cookies, specify a fixed, trusted domain or ensure the domain is correctly derived from a known and validated configuration value, not directly from `request.getRequestURL()` or the `Host` header.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_c072d1adfc94cb43"
+    },
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of Weak Cryptographic Algorithm (DES)",
+      "description": "In the `doPost` method, the application uses `DES/CBC/PKCS5Padding` for cryptographic operations. DES (Data Encryption Standard) is a deprecated and cryptographically weak algorithm due to its small 56-bit key size. It is highly susceptible to brute-force attacks and should not be used for new applications or to protect sensitive data. Modern applications should use stronger, industry-standard algorithms such as AES (Advanced Encryption Standard).",
+      "lineNumbers": [
+        62
+      ],
+      "recommendation": "Replace DES with a strong, modern cryptographic algorithm like AES-256 in CBC or GCM mode. Ensure that appropriate key management and initialization vector (IV) practices are followed.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_942567397d067818"
+    },
+    {
+      "severity": "HIGH_BUG",
+      "vulnSlug": "other-cryptographic-logic-flaw",
+      "title": "Cryptographic Logic Flaw: Random Key Generated Per Encryption",
+      "description": "In the `doPost` method, a new, random DES key is generated for every encryption operation using `javax.crypto.KeyGenerator.getInstance('DES').generateKey()`. This means that each piece of encrypted data is unique to its encryption session, and the key used for encryption is immediately discarded. Consequently, there is no way to decrypt the data later, rendering the encryption process completely ineffective for confidentiality. This is a severe functional flaw, as it defeats the primary purpose of encryption.",
+      "lineNumbers": [
+        64
+      ],
+      "recommendation": "For encryption where decryption is intended, a stable key must be used and securely managed. This typically involves generating a strong key once, storing it securely (e.g., in a Hardware Security Module or a secure keystore), and retrieving it for each encryption and decryption operation. If the intent was not decryption but a one-way transformation, a cryptographically secure hash function should be used instead.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_bc45e656886176b2"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-resource-exhaustion",
+      "title": "User-Controlled Data Appended to File Without Size Limit or Rate Limiting",
+      "description": "In the `doPost` method, user-controlled data obtained from the 'BenchmarkTest00055' cookie (`param`) is 'encrypted' (using a weak algorithm and a flawed key management strategy) and then appended to `passwordFile.txt`. The code does not implement any size checks on the cookie value or rate limiting on how frequently this file write operation can occur. An attacker could send large and frequent requests with oversized cookie values, leading to rapid disk space consumption on the server (resource exhaustion) or potentially filling the file system, causing a denial of service. While the data is 'encrypted,' it still occupies disk space and could overwrite or interfere with legitimate data in the file.",
+      "lineNumbers": [
+        84,
+        85
+      ],
+      "recommendation": "Implement strict input validation for the size of user-controlled data. Apply rate limiting to endpoints that perform file write operations to prevent abuse. Consider a robust logging solution that does not write raw user input directly to sensitive files or logs, especially after pseudo-encryption.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_41db0d91678b3372"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:28:05.929Z",
+      "durationMs": 22093,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa731-6a9e-7c50-8589-8968ff78a98a",
+      "findingCount": 4,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8514,
+        "outputTokens": 3066,
+        "cacheReadInputTokens": 3787,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:28:05.937Z"
+  }
+}

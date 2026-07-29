@@ -1,0 +1,66 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00062.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.496Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "c44197ff092d91e57aad6e70b913ef1216b59af9d562f5c7ada9e3294e59b9f7",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal via Cookie Value",
+      "description": "The `doPost` method retrieves a file name component from a user-controlled cookie named 'BenchmarkTest00062'. The value of this cookie, after URL decoding, is directly concatenated with `org.owasp.benchmark.helpers.Utils.TESTFILES_DIR` to form a file path. This constructed path is then used to instantiate a `FileInputStream`, allowing the application to read the content of the specified file. An attacker can manipulate the 'BenchmarkTest00062' cookie by injecting path traversal sequences (e.g., `../../../../etc/passwd`) to read arbitrary files outside the intended directory on the server. Although the file content is HTML-encoded before being written to the response, preventing direct XSS, the ability to disclose arbitrary files is a significant information disclosure vulnerability.",
+      "lineNumbers": [
+        49,
+        56,
+        61,
+        66,
+        67
+      ],
+      "recommendation": "Implement strict validation and sanitization of all user-supplied input used in file path construction. Instead of directly concatenating user input, maintain a whitelist of allowed file names or use a secure file access mechanism that enforces access within a predefined base directory. Before using any user-controlled path component, normalize the path and verify that the normalized path remains within the expected base directory. For instance, `java.nio.file.Paths.get(baseDir, userControlledFileName).normalize()` followed by a check to ensure the normalized path starts with `baseDir` can mitigate this.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_70e1c8dccd6aded9"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:30:36.879Z",
+      "durationMs": 15573,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa733-d25a-708b-be9c-047b67e7e8e7",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6741,
+        "outputTokens": 2131,
+        "cacheReadInputTokens": 4696,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:30:36.887Z"
+  }
+}

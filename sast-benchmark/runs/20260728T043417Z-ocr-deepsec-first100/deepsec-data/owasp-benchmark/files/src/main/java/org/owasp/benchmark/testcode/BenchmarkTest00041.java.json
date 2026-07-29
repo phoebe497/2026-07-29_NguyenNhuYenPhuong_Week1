@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00041.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.701Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "7253ee0ee2bdf91829412aa8843371cda45a0471ef6a0289eb77aea4c9bc458f",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "xss",
+      "title": "Reflected Cross-Site Scripting (XSS)",
+      "description": "The application directly writes user-controlled input from the 'BenchmarkTest00041' request parameter into the HTTP response as HTML content without any encoding or sanitization. This allows an attacker to inject arbitrary HTML and script code into the victim's browser. Furthermore, the 'X-XSS-Protection' header is explicitly set to '0', disabling the browser's built-in XSS filter, making the vulnerability more exploitable.",
+      "lineNumbers": [
+        42,
+        46
+      ],
+      "recommendation": "All user-controlled input rendered as HTML should be properly escaped using an HTML entity encoder (e.g., `URLEncoder.encode` if sending URL parameters, or a proper HTML sanitizer/encoder like OWASP ESAPI or Apache Commons Text `StringEscapeUtils.escapeHtml4` when embedding in HTML). Do not disable browser-side XSS protection mechanisms.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_e6f73fb4c33e298e"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:23:36.215Z",
+      "durationMs": 8802,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72d-8652-70aa-b742-a803462dc8ee",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7020,
+        "outputTokens": 866,
+        "cacheReadInputTokens": 3690,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:23:36.223Z"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "coverage": {
+    "selected_cases": 4,
+    "successful_cases": 1,
+    "failed_cases": 3,
+    "scoring_complete": false
+  },
+  "timing": {
+    "wall_clock_seconds": 94.643801,
+    "sum_case_seconds": 94.582025
+  },
+  "tokens": {
+    "accounting": "API-reported usage only",
+    "requests_with_usage": 1,
+    "requests_without_usage": 0,
+    "prompt_tokens_reported": 3543,
+    "completion_tokens_reported": 22,
+    "total_tokens_reported": 3565,
+    "total_tokens_exact": 3565
+  },
+  "findings": {
+    "raw_model_findings": 0,
+    "tests_claimed_vulnerable": 0,
+    "tests_with_expected_cwe_match": 0
+  },
+  "overall": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 0,
+    "TN": 1,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "false_positive_rate": 0.0,
+    "scored_cases": 1
+  },
+  "by_category": {
+    "cmdi": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "scored_cases": 1
+    },
+    "crypto": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_positive_rate": null,
+      "scored_cases": 0
+    }
+  }
+}

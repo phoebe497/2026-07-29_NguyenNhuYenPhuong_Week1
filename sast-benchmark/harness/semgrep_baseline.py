@@ -149,22 +149,22 @@ def confusion(predictions: list[dict[str, Any]]) -> dict[str, Any]:
 
 VARIANTS = {
     "java": {
-        "label": "A0-semgrep-java",
+        "label": "S0-semgrep-java",
         "configs": ["p/java"],
         "description": "Semgrep Java ruleset; non-LLM baseline.",
     },
     "security-audit": {
-        "label": "A1-semgrep-security-audit",
+        "label": "S1-semgrep-security-audit",
         "configs": ["p/security-audit"],
         "description": "Semgrep security-audit ruleset; broader non-LLM baseline.",
     },
     "java-plus-audit": {
-        "label": "A2-semgrep-java-plus-audit",
+        "label": "S2-semgrep-java-plus-audit",
         "configs": ["p/java", "p/security-audit"],
         "description": "Configuration ablation: union of Java and security-audit rules.",
     },
     "java-error": {
-        "label": "A3-semgrep-java-error-only",
+        "label": "S3-semgrep-java-error-only",
         "configs": ["p/java"],
         "severity": "ERROR",
         "description": "Configuration ablation: Java rules filtered to ERROR severity.",
@@ -210,6 +210,8 @@ def run_variant(
     env["SEMGREP_SEND_METRICS"] = "off"
     env["SEMGREP_ENABLE_VERSION_CHECK"] = "0"
     env["PATH"] = str(semgrep.parent) + os.pathsep + env.get("PATH", "")
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     with log_path.open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
             command,
@@ -224,8 +226,14 @@ def run_variant(
         )
         assert process.stdout is not None
         for line in process.stdout:
-            print(f"[{variant_name}] {line}", end="")
             log.write(line)
+            if len(line) > 1200:
+                print(
+                    f"[{variant_name}] {line[:300].rstrip()} "
+                    f"... <long JSON line suppressed; full output is in {log_path}>"
+                )
+            else:
+                print(f"[{variant_name}] {line}", end="")
         return_code = process.wait()
     elapsed = time.perf_counter() - started
     payload: dict[str, Any] = {}
@@ -235,6 +243,9 @@ def run_variant(
     by_file: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for finding in findings:
         relative = str(finding.get("path", "")).replace("\\", "/")
+        marker = "src/main/java/org/owasp/benchmark/testcode/"
+        if marker in relative:
+            relative = marker + relative.split(marker, 1)[1]
         by_file[relative].append(finding)
     predictions: list[dict[str, Any]] = []
     normalized_findings: list[dict[str, Any]] = []
@@ -333,6 +344,10 @@ def run_variant(
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     parsed = args()
     parsed.benchmark_dir = parsed.benchmark_dir.resolve()
     parsed.output_root = parsed.output_root.resolve()
@@ -466,10 +481,10 @@ def main() -> int:
             "",
             "## Interpretation",
             "",
-            "- A0 is the primary Semgrep Java baseline.",
-            "- A1 broadens the ruleset to `p/security-audit`.",
-            "- A2 unions both rulesets to measure coverage versus noise.",
-            "- A3 keeps `p/java` but reports only ERROR severity as a precision-oriented ablation.",
+            "- S0 is the primary Semgrep Java baseline.",
+            "- S1 broadens the ruleset to `p/security-audit`.",
+            "- S2 unions both rulesets to measure coverage versus noise.",
+            "- S3 keeps `p/java` but reports only ERROR severity as a precision-oriented ablation.",
         ]
     )
     (run_dir / "comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

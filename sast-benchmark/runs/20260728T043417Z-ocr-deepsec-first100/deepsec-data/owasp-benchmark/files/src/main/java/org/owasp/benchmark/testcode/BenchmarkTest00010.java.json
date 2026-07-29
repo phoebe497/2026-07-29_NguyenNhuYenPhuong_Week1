@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00010.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.260Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "3546ba4ceb6d8bb45e2c305e863c7335fd909eec5083f557b10b00088b6a55fe",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "auth-bypass",
+      "title": "Weak 'Remember Me' Key Generation Leading to Session Impersonation",
+      "description": "The application generates a 'remember me' key (`rememberMeKey`) using `java.security.SecureRandom.getInstance(\"SHA1PRNG\").nextInt(99)`. This limits the possible values for the key to a very small and predictable range (0-98). The `cookieName` is also predictable (`rememberMe` + test case number). An attacker can easily brute-force all 99 possible key values for a given `cookieName`. By setting a cookie with the correct (guessed) `rememberMeKey`, an attacker can bypass the 'remember me' check and be recognized as the pseudo-user 'SafeInga' associated with that test case instance, thereby impersonating the remembered session.",
+      "lineNumbers": [
+        46,
+        58
+      ],
+      "recommendation": "To prevent session impersonation, generate `rememberMeKey` values that are cryptographically strong, unique, and sufficiently long (e.g., at least 128 bits of randomness) to resist brute-force attacks. Options include using `UUID.randomUUID().toString()` or generating a sequence of random bytes from `SecureRandom` and encoding them (e.g., Base64). Additionally, consider invalidating 'remember me' tokens after a certain period or if a user's credentials change.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_33d40a2505ea3ec2"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:16:04.987Z",
+      "durationMs": 20725,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa726-7017-7968-9db4-7426c30b86b0",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8499,
+        "outputTokens": 2788,
+        "cacheReadInputTokens": 2860,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:16:04.990Z"
+  }
+}

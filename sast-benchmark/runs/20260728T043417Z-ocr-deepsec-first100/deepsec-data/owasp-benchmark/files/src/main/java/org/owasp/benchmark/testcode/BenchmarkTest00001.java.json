@@ -1,0 +1,70 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00001.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:56.738Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "a83e78f8e9dd7b941c19eb2709429a2b7bec32b8921c193f3d02c4a04097a4b7",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal via User-Controlled Cookie Value in FileInputStream",
+      "description": "The application is vulnerable to path traversal in the `doPost` method. The value of the `BenchmarkTest00001` cookie, which is controlled by the user, is URL-decoded and directly concatenated with `org.owasp.benchmark.helpers.Utils.TESTFILES_DIR` to form a `fileName`. This `fileName` is then used to create a `FileInputStream` without proper validation against path traversal sequences (e.g., `../`). An attacker can manipulate the cookie value to read arbitrary files from the server's file system, potentially leading to sensitive information disclosure.\n\nAttack Scenario:\n1. An attacker sends a POST request to `/pathtraver-00/BenchmarkTest00001`.\n2. The attacker sets the `BenchmarkTest00001` cookie to a value like `../etc/passwd` (URL-encoded).\n3. The server concatenates this value, URL-decodes it, and attempts to open a `FileInputStream` to `/path/to/TESTFILES_DIR/../etc/passwd`, allowing the contents of `/etc/passwd` to be read and returned in the response.\n\nWhile the output is HTML-encoded, this only prevents XSS and does not mitigate the information disclosure inherent in reading arbitrary files.",
+      "lineNumbers": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        55,
+        56
+      ],
+      "recommendation": "Implement robust input validation for the `BenchmarkTest00001` cookie value in the `doPost` method. Sanitize or reject any input containing path traversal sequences (e.g., `../`, `..\\`, `/`, `\\` used out of context, or absolute paths). A recommended approach is to resolve the user-supplied path combined with the base directory (`TESTFILES_DIR`) to its canonical form and then verify that the resulting canonical path remains strictly within the allowed base directory. For example, `new File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR, param).getCanonicalFile()` should be checked to ensure it starts with `new File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR).getCanonicalFile()`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_706c7b398b7d90d7"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:13:22.930Z",
+      "durationMs": 17993,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa724-0a84-7b35-a83c-c35e51d0d025",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8398,
+        "outputTokens": 1830,
+        "cacheReadInputTokens": 2845,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:13:22.936Z"
+  }
+}

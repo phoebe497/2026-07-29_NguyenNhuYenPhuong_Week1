@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00008.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.103Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "9bc49dbe491a39162c97b0c43b8ce5e42a4de5c0552c52117b1a51b0a541dfbe",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection via HTTP Header",
+      "description": "The `BenchmarkTest00008` servlet retrieves an attacker-controlled value from the `BenchmarkTest00008` HTTP header. This value is then URL-decoded and directly concatenated into a SQL `CALL` statement without proper sanitization or parameterization. This allows for SQL injection, where an attacker can execute arbitrary SQL commands by manipulating the header value.",
+      "lineNumbers": [
+        42,
+        45,
+        47
+      ],
+      "recommendation": "Use parameterized queries or properly escape user input when constructing SQL statements. For stored procedure calls, pass parameters using `CallableStatement.set*` methods instead of concatenating them into the procedure call string.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_be5abaabaefa3d88"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:15:27.365Z",
+      "durationMs": 9708,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa726-095e-7500-9aa5-f7f7bf268aab",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9034,
+        "outputTokens": 993,
+        "cacheReadInputTokens": 1837,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:15:27.399Z"
+  }
+}

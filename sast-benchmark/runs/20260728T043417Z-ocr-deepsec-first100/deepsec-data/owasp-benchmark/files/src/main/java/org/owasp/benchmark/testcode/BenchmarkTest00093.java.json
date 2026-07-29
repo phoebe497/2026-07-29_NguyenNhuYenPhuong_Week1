@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00093.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.927Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "0e8d1caa5d3f5aec6a84911ad7f06753df71277d05e576a82a6aa86bf0ec9c92",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via Cookie Value",
+      "description": "The application retrieves the value of the 'BenchmarkTest00093' cookie, URL-decodes it, and then uses this value directly in a `Runtime.getRuntime().exec()` call. An attacker can craft a malicious cookie value to inject and execute arbitrary operating system commands on the server. The `doGet` method also sets this cookie with a default value 'ls', indicating its intended use for command execution.",
+      "lineNumbers": [
+        42,
+        52,
+        62
+      ],
+      "recommendation": "Implement strict input validation and sanitization for all user-controlled data, especially when it's used in system calls. Never concatenate user input directly into commands for `Runtime.exec()`. If external command execution is absolutely necessary, use `ProcessBuilder` with individual command arguments to prevent injection, or use a allowlist of safe commands and arguments.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_e65d99155ca5de1b"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:42:17.835Z",
+      "durationMs": 15851,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73e-7ed4-7a35-848e-6358435cc9c0",
+      "findingCount": 1,
+      "numTurns": 3,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9979,
+        "outputTokens": 2379,
+        "cacheReadInputTokens": 7438,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:42:17.840Z"
+  }
+}

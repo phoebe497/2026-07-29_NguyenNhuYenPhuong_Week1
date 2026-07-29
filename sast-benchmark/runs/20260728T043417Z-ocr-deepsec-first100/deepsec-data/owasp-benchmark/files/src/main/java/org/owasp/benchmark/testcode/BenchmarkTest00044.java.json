@@ -1,0 +1,78 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00044.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.796Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "362af8c525f5fbaf1d29511eba5c23d939ca0e422e4e548886891422124f55d5",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "ldap-injection",
+      "title": "LDAP Injection via User-Controlled Parameter",
+      "description": "The `BenchmarkTest00044` servlet directly incorporates user-supplied input from the 'BenchmarkTest00044' request parameter into an LDAP search filter (`filter` variable) without proper sanitization or encoding. An attacker can inject LDAP special characters (e.g., `*`, `(`, `)`, `&`, `|`) to modify the search query, potentially bypassing authentication, enumerating directory contents, or exfiltrating sensitive information from the LDAP server. The `ESAPI.encoder().encodeForHTML()` is used only for output encoding, not for preventing injection into the LDAP query itself.",
+      "lineNumbers": [
+        42,
+        43,
+        49
+      ],
+      "recommendation": "Implement robust input validation and sanitization for all user-supplied data used in LDAP queries. The most secure approach is to use parameterized LDAP queries provided by the LDAP client library, if available, or to strictly escape all user-controlled input before constructing the filter string. Consult the OWASP LDAP Injection Prevention Cheat Sheet for detailed guidance.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_ba68af6011503e9b"
+    },
+    {
+      "severity": "HIGH",
+      "vulnSlug": "missing-auth",
+      "title": "Missing Authentication/Authorization for LDAP Search Endpoint",
+      "description": "The `BenchmarkTest00044` servlet performs an LDAP search without any explicit authentication or authorization checks. Any user, authenticated or unauthenticated, can access this endpoint and query the LDAP directory. This allows for unauthorized information disclosure (e.g., user IDs and addresses) and significantly increases the impact of the LDAP Injection vulnerability by making it publicly accessible.",
+      "lineNumbers": [
+        27,
+        28
+      ],
+      "recommendation": "Implement comprehensive authentication and authorization mechanisms to restrict access to this endpoint. Only authorized users with appropriate permissions should be allowed to perform LDAP searches. This can be achieved through servlet filters, security constraints defined in `web.xml`, or application-level access control checks.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_47493e2beae0f0e7"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:24:30.767Z",
+      "durationMs": 20817,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72e-2d69-73f7-bef3-4c3d4c433134",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6537,
+        "outputTokens": 2578,
+        "cacheReadInputTokens": 4679,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:24:30.773Z"
+  }
+}

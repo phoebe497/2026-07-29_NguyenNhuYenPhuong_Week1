@@ -1,0 +1,93 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00022.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.865Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "60961110dced11495d2a33bcc5f6f8c78342ccbeebf7432f875ae1f9b8988278",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak Password Hashing and Storage",
+      "description": "The application accepts user input (likely intended as a password or sensitive value) via the 'BenchmarkTest00022' parameter, hashes it using SHA-256, and then stores this hash in a plain text file named 'passwordFile.txt'. SHA-256 is a fast hashing algorithm and is not suitable for password storage because it is vulnerable to brute-force attacks, especially without salting. The code does not use any unique salt, further weakening the security. Storing these weakly hashed values in a plain text file makes them a high-value target for attackers if the file is compromised.",
+      "lineNumbers": [
+        43,
+        58,
+        61
+      ],
+      "recommendation": "Do not use SHA-256 for password hashing. Instead, use a modern, slow, and salted password-hashing algorithm such as bcrypt, scrypt, or Argon2. Ensure each password has a unique, randomly generated salt. Password hashes should be stored in a secure database, not in plain text files.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_96edb71ff11224a9"
+    },
+    {
+      "severity": "HIGH_BUG",
+      "vulnSlug": "other-dos-file-growth",
+      "title": "Denial of Service via Uncontrolled File Growth",
+      "description": "Each request to this endpoint results in appending a new hash value to the 'passwordFile.txt'. The file is opened in append mode (`true` in `new java.io.FileWriter(fileTarget, true)`), and there are no checks or limits on the file size. An attacker can repeatedly send requests to this endpoint, causing 'passwordFile.txt' to grow indefinitely, potentially filling up the disk space of the server and leading to a denial of service for the application or even the entire system.",
+      "lineNumbers": [
+        58,
+        61
+      ],
+      "recommendation": "Implement strict rate limiting on this endpoint to prevent abuse. Ensure that any persistent storage mechanism for user-supplied data has appropriate size limits, rotation policies, and proper error handling for disk space exhaustion. For logging, use a dedicated logging framework with file rotation features. For data storage, use a robust database system.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_fe23f61a7da10665"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "rate-limit-bypass",
+      "title": "Missing Rate Limiting on Resource-Intensive Endpoint",
+      "description": "The `/hash-00/BenchmarkTest00022` endpoint performs cryptographic hashing (CPU-intensive) and file I/O operations (disk-intensive). There is no rate limiting implemented, which allows an attacker to make an arbitrary number of requests in a short period. This can lead to resource exhaustion (CPU and disk), degrading server performance, increasing operational costs, and facilitating the denial of service attack related to uncontrolled file growth.",
+      "lineNumbers": [
+        27,
+        43,
+        58
+      ],
+      "recommendation": "Implement robust rate limiting for this endpoint to prevent abuse. This could involve limiting requests per IP address, per user session, or other criteria, within a defined time window.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_d08da5b51ceb7a11"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:18:59.795Z",
+      "durationMs": 19208,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa729-2147-7a17-ac0b-811e5fe75b2a",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6454,
+        "outputTokens": 3156,
+        "cacheReadInputTokens": 4671,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:18:59.808Z"
+  }
+}

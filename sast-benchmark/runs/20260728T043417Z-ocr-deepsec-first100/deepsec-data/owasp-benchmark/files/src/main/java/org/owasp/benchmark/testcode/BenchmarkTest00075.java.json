@@ -1,0 +1,83 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00075.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.214Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "40b2c9a52a21ca03b82f3b493c7407b20a5eb76b6bdefc4283ab5e2a49ee32cb",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "other-dos-disk-exhaustion",
+      "title": "Denial of Service via Unbounded File Growth with User-Controlled Input",
+      "description": "The application allows an attacker to control the content and length of data written to a file on the server, leading to potential denial of service (DoS) due to disk exhaustion.\n\nIn the `doPost` method, the value of the `BenchmarkTest00075` cookie is read (`param`). This value, after URL decoding, is used as input for a hashing operation. The resulting hash (Base64 encoded) is then appended to `passwordFile.txt` using `java.io.FileWriter` in append mode (`new java.io.FileWriter(fileTarget, true)`).\n\nAn attacker can repeatedly send requests with arbitrarily long cookie values. Each request will cause a new hash to be computed and appended to `passwordFile.txt`. Since there are no size limits or rotation mechanisms for this file, an attacker can continuously fill the server's disk space, leading to a denial of service.",
+      "lineNumbers": [
+        58,
+        69,
+        77,
+        78,
+        89,
+        90,
+        91,
+        92
+      ],
+      "recommendation": "Implement strict input validation and size limits for all user-controlled data, especially when it is used in file operations. Specifically:\n1.  **Limit cookie size:** Configure the web server or application to reject requests with excessively large cookies.\n2.  **Validate input length:** Before processing the cookie value, check its length and reject overly long inputs.\n3.  **Control file growth:** If writing user-controlled data (even hashed) to a file is necessary, implement mechanisms to prevent unbounded growth, such as:\n    *   Implementing a maximum file size.\n    *   Rotating log files or data files.\n    *   Implementing rate limiting on requests that trigger file writes to prevent abuse.\n4.  **Review the necessity:** Re-evaluate if storing hashed user-controlled cookie values to a file is a necessary and secure practice. If the purpose is related to session management or user authentication, consider using established secure practices like database-backed sessions or standard authentication tokens.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_8ef3f9f4f40c5b13"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto-algorithm",
+      "title": "Potential Use of Weak or Non-Standard Cryptographic Hash Algorithm",
+      "description": "The application attempts to use a cryptographic hash algorithm named 'SHA5' by default, which is not a standard algorithm recognized by `java.security.MessageDigest`. While the `benchmark.properties` file might specify a different algorithm, relying on a non-standard default or a potentially weak configured algorithm introduces security risks.\n\nIf `hashAlg2` from `benchmark.properties` is either not found or resolves to 'SHA5' (or another weak algorithm like MD5 or SHA-1), the hashing operation will either fail (if 'SHA5' is truly unrecognized) or proceed with a cryptographically weak algorithm. Using weak algorithms for hashing, especially for values that might be considered sensitive, can make them vulnerable to collision attacks or pre-image attacks.",
+      "lineNumbers": [
+        74,
+        75
+      ],
+      "recommendation": "Ensure that strong, industry-standard cryptographic hash algorithms are used. Specifically:\n1.  **Use well-known algorithms:** Only use algorithms recognized by `java.security.MessageDigest.getInstance()` such as SHA-256, SHA-512, or SHA3-256/512.\n2.  **Validate algorithm configuration:** If the algorithm is configurable, ensure that only strong algorithms are allowed and validated. Avoid custom or non-standard algorithm names.\n3.  **Use secure hashing functions for sensitive data:** For password hashing, use dedicated password-hashing functions like bcrypt, scrypt, or Argon2, which are designed to be slow and resistant to brute-force attacks, rather than general-purpose hash functions like SHA-256.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_be024188edcb9850"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:36:09.247Z",
+      "durationMs": 26863,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa738-bef4-7359-b37e-a4ad1c514f15",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6814,
+        "outputTokens": 3388,
+        "cacheReadInputTokens": 4711,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:36:09.252Z"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00051.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.163Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "edc6c2af0c174db15d58c95113dddd0080c80ea00dde63efa4fa700da0915b52",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via ProcessBuilder",
+      "description": "The application constructs a shell command using unsanitized user input from the request parameter 'BenchmarkTest00051'. This input is directly concatenated into the command string passed to `java.lang.ProcessBuilder`. An attacker can inject arbitrary shell commands, leading to Remote Code Execution (RCE). For example, providing `param` as `'; rm -rf /'` would execute `rm -rf /` on Linux/Unix systems.",
+      "lineNumbers": [
+        50,
+        52
+      ],
+      "recommendation": "Never directly concatenate user input into commands executed by `ProcessBuilder`. Instead, pass user input as separate arguments to the command, and ensure that the command itself is fixed and not user-controlled. Implement strict input validation and sanitization (e.g., allowlist) for any user-supplied data that must be part of a command.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_dfa74301ab0f5f84"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:26:28.897Z",
+      "durationMs": 7704,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa730-25e4-70db-bb33-159f9588f832",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6211,
+        "outputTokens": 925,
+        "cacheReadInputTokens": 4637,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:26:28.905Z"
+  }
+}

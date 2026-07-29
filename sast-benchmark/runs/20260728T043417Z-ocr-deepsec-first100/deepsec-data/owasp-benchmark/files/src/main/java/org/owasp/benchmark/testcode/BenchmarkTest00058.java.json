@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00058.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.378Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "1ed81151c2572f25e062ddf11f644dc261dc6fe6fb57e71316ee7e536a167da9",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-dos-resource-exhaustion",
+      "title": "Uncontrolled file growth leads to Denial of Service",
+      "description": "The `doPost` method processes a cookie value, encrypts it, Base64 encodes the result, and then appends this data to `passwordFile.txt` located in `org.owasp.benchmark.helpers.Utils.TESTFILES_DIR`. The `FileWriter` is initialized with `true` for appending, meaning new data is always added to the end of the file. There are no mechanisms such as rate limiting on the endpoint or size limits for the file. An attacker can repeatedly send POST requests with large cookie values, causing `passwordFile.txt` to grow indefinitely. This uncontrolled file growth can lead to disk space exhaustion on the server, resulting in a Denial of Service (DoS) for the application and potentially other services on the same host.",
+      "lineNumbers": [
+        75,
+        76
+      ],
+      "recommendation": "Implement robust rate limiting on the `/crypto-00/BenchmarkTest00058` endpoint to prevent an attacker from generating an excessive number of requests. Additionally, implement safeguards for `passwordFile.txt`, such as a maximum file size limit, file rotation, or a mechanism to purge old entries, to prevent unbounded disk usage. The current cryptographic implementation uses a randomly generated key for each encryption, which is never stored, making the encrypted data effectively unrecoverable. This design should be reviewed, and if recoverable secure storage is intended, a proper key management system is required.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a5a3c130ac16018e"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:29:20.745Z",
+      "durationMs": 18854,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa732-9b34-728b-9da6-a29f05793ea9",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6867,
+        "outputTokens": 2690,
+        "cacheReadInputTokens": 4715,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:29:20.750Z"
+  }
+}

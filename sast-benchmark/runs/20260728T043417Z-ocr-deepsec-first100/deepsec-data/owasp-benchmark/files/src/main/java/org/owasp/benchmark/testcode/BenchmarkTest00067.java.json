@@ -1,0 +1,61 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00067.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.808Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "e8fdf5df00803a9ed4b6b52bf865d64bc074ac1493ae45b6dde266afc1f1e00e",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak Pseudo-Random Number Generator Used for Remember Me Key",
+      "description": "The application uses `java.lang.Math.random()` to generate the `rememberMeKey` for the 'remember me' functionality. `java.lang.Math.random()` is a cryptographically weak pseudo-random number generator (PRNG) and should not be used for security-sensitive purposes like generating session tokens or 'remember me' keys. An attacker might be able to predict these keys, especially if they can observe several generated values or if the PRNG's seed is predictable (e.g., tied to system time or restarts). This could lead to session hijacking or user impersonation.",
+      "lineNumbers": [
+        78
+      ],
+      "recommendation": "Replace `java.lang.Math.random()` with a cryptographically strong random number generator like `java.security.SecureRandom`. For example:\n",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_cac25ec51087cfda"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:32:38.148Z",
+      "durationMs": 17108,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa735-a520-7e41-80d1-0eee307f223e",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8145,
+        "outputTokens": 2534,
+        "cacheReadInputTokens": 3767,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:32:38.157Z"
+  }
+}

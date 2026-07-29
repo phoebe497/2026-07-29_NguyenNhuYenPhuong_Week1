@@ -1,0 +1,79 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00099.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:01.151Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "a090489dde88ca3934d1afbe3a1017f05db4e2cec66dd3a414b43fc0ad0ac26e",
+  "findings": [
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-logic-bug",
+      "title": "User-controlled cookie value not stored in session due to logic error",
+      "description": "The `doPost` method attempts to retrieve a user-controlled value from the 'BenchmarkTest00099' cookie and store it in the session attribute 'userid'. However, due to a logic error in how `valuesList` is manipulated, the user-controlled value is never actually assigned to `bar` (and thus never stored in the session). Instead, the static string 'moresafe' is always used.\n\nCode flow:\n1. `java.util.List<String> valuesList = new java.util.ArrayList<String>();`\n2. `valuesList.add(\"safe\");` // valuesList = [\"safe\"]\n3. `valuesList.add(param);` // valuesList = [\"safe\", param]\n4. `valuesList.add(\"moresafe\");` // valuesList = [\"safe\", param, \"moresafe\"]\n5. `valuesList.remove(0);` // Removes \"safe\", valuesList = [param, \"moresafe\"]\n6. `bar = valuesList.get(1);` // Retrieves element at index 1, which is \"moresafe\".\n\nThis means the `param` value (from the cookie) is effectively ignored.",
+      "lineNumbers": [
+        64,
+        65,
+        66,
+        68,
+        70
+      ],
+      "recommendation": "If the intent is to store the user-controlled `param` value into the session, simplify the logic to `bar = param;` directly. Remove the unnecessary `valuesList` manipulation.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_6110ac4c98d893c1"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "unsafe-cookie-domain",
+      "title": "Cookie domain set from unvalidated Host header",
+      "description": "In the `doGet` method, the cookie's domain is set using `new java.net.URL(request.getRequestURL().toString()).getHost()`. If the `Host` header is not rigorously validated by the application server or a preceding proxy, an attacker could potentially manipulate the `Host` header to set the cookie's domain to an arbitrary value (e.g., `attacker.com`). While the cookie value ('my_userid') is hardcoded and not sensitive in this specific context, this pattern can lead to cookie fixation or other session management issues if the cookie were to contain sensitive data like session IDs or authentication tokens. This is a general pattern that should be avoided.",
+      "lineNumbers": [
+        36
+      ],
+      "recommendation": "Always validate the `Host` header against an allowlist of expected domain names. When setting cookie domains, explicitly define the domain or retrieve it from a trusted configuration source, rather than directly from user-controlled input like the `Host` header. If the cookie is intended to be for the current host, simply omit setting the domain, and the browser will scope it correctly to the originating host.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_146e040250a55d61"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:44:29.650Z",
+      "durationMs": 21120,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa740-75ab-76c6-acb5-ce82ed01d296",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6427,
+        "outputTokens": 2860,
+        "cacheReadInputTokens": 4664,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:44:29.667Z"
+  }
+}

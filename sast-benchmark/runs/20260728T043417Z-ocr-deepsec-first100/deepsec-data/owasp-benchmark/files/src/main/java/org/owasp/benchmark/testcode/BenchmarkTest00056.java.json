@@ -1,0 +1,108 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00056.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.307Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "b36fabe73f15eb6c1e38895b573c3189d377286e3ae0c132f708965b6c8c05cb",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of Data Encryption Standard (DES) for encryption",
+      "description": "The application uses the Data Encryption Standard (DES) algorithm with CBC mode and PKCS5Padding for encrypting data. DES is an outdated and weak cryptographic algorithm (56-bit key size) that is highly vulnerable to brute-force attacks and has been superseded by more secure alternatives. Modern applications should use stronger encryption algorithms to protect sensitive data.",
+      "lineNumbers": [
+        65,
+        67
+      ],
+      "recommendation": "Replace DES with a strong modern encryption algorithm such as AES-256 (e.g., `AES/GCM/NoPadding`) along with a robust key management strategy. Ensure that appropriate modes of operation and padding schemes are used, and that initialization vectors (IVs) are unique and unpredictable for each encryption.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_72a2b9d47854e005"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "information-disclosure",
+      "title": "Full stack traces exposed in error responses",
+      "description": "The `doPost` method catches several cryptographic exceptions (e.g., `NoSuchAlgorithmException`, `InvalidKeyException`, etc.) and prints their full stack traces directly to the `HttpServletResponse`'s `PrintWriter`. This practice can inadvertently reveal sensitive internal system details, class names, file paths, and potentially other environment information to an attacker, aiding in reconnaissance and further exploitation.",
+      "lineNumbers": [
+        96,
+        102,
+        108,
+        114,
+        120,
+        126,
+        132
+      ],
+      "recommendation": "In a production environment, avoid exposing raw stack traces to clients. Instead, detailed error information should be logged internally (e.g., to a secure log file or monitoring system), and a generic, user-friendly error message should be presented to the client. This prevents information leakage that could assist attackers.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_1cc160fdbbdd9594"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-logic-bug",
+      "title": "User-controlled cookie value not used in cryptographic input",
+      "description": "The code retrieves a user-controlled cookie value ('BenchmarkTest00056') and decodes it into the `param` variable. However, due to the specific sequence of list manipulations (`valuesList.remove(0);` and `bar = valuesList.get(1);`), the `bar` variable (which is ultimately encrypted) always resolves to the hardcoded string 'moresafe', regardless of the value provided in the cookie. This means user input from the cookie does not influence the data being encrypted, which is likely a functional bug if the intent was to encrypt user-controlled data.",
+      "lineNumbers": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "recommendation": "Review the logic for constructing the `bar` variable. If the intention is for the `param` value (derived from the user's cookie) to be the input for encryption, then `param` should be directly assigned to `inputParam` or correctly integrated into the `bar` variable's assignment without being inadvertently discarded.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_c97aef71aca77270"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:28:32.903Z",
+      "durationMs": 24316,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa731-caa3-78bf-8168-04b095648a4a",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7597,
+        "outputTokens": 3746,
+        "cacheReadInputTokens": 4770,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:28:32.918Z"
+  }
+}

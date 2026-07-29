@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00014.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.459Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "3eb62ab66e7481c72a6fc180d14dd2dcacf970299eae8c1631876be9a6301b9d",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "xss",
+      "title": "Reflected Cross-Site Scripting (XSS) via Referer header and PrintWriter.format",
+      "description": "The application retrieves the 'Referer' header, URL-decodes its value, and then directly uses this user-controlled input as the format string for `response.getWriter().format()`. This allows an attacker to inject arbitrary format specifiers and HTML/JavaScript code. Furthermore, the `X-XSS-Protection` header is explicitly set to `0` at line 40, effectively disabling browser-side XSS protection mechanisms. An attacker can craft a malicious Referer header (e.g., `Referer: http://attacker.com/%s<script>alert(document.domain)</script>`) which, when processed, will lead to the execution of arbitrary JavaScript in the victim's browser context.",
+      "lineNumbers": [
+        34,
+        37,
+        40,
+        42
+      ],
+      "recommendation": "1. All user-controlled input, including HTTP headers, must be properly HTML encoded before being embedded into an HTML response. Do not use user input directly as a format string in `PrintWriter.format()` or similar methods. Instead, use safe printing methods like `writer.print()` after encoding. 2. Remove the line `response.setHeader(\"X-XSS-Protection\", \"0\")` to allow browsers to provide their default XSS protection. Consider implementing a robust Content Security Policy (CSP) to mitigate XSS attacks more effectively.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_35dc7d14adc3756f"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:16:56.145Z",
+      "durationMs": 12368,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa727-5080-7bd0-b745-8ebe99602b7e",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7048,
+        "outputTokens": 1465,
+        "cacheReadInputTokens": 3693,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:16:56.160Z"
+  }
+}

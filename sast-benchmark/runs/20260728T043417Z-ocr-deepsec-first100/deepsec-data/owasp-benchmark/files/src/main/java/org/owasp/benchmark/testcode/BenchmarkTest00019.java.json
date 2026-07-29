@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00019.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.756Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "39ef449167a10c54914c3675b696975b3e8c41db3ecb9e5531568a831da4cffe",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of Weak Cryptographic Algorithms and Modes",
+      "description": "The application uses DES for key generation and defaults to 'DESede/ECB/PKCS5Padding' (3DES in ECB mode) for encryption. Both DES and 3DES are considered cryptographically weak due to their small key sizes and susceptibility to modern attacks. Furthermore, the Electronic Codebook (ECB) mode of operation is insecure because it encrypts identical plaintext blocks into identical ciphertext blocks, making patterns visible in the encrypted data. This can lead to information leakage and is highly susceptible to replay attacks or chosen-plaintext attacks.",
+      "lineNumbers": [
+        38,
+        41,
+        44
+      ],
+      "recommendation": "Replace DES and 3DES with a modern, strong cryptographic algorithm like AES (Advanced Encryption Standard) with an appropriate mode of operation, such as GCM (Galois/Counter Mode) or CTR (Counter Mode). Ensure proper key management practices, including using securely generated, sufficiently long keys and appropriate initialization vectors (IVs) for chosen modes.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_cb101f9e777954b7"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:18:05.569Z",
+      "durationMs": 10518,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa728-6eb5-737d-99e5-7babbd5f8d00",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6596,
+        "outputTokens": 1587,
+        "cacheReadInputTokens": 4686,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:18:05.579Z"
+  }
+}

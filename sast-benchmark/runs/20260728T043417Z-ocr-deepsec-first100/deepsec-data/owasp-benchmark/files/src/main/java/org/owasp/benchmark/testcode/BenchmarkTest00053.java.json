@@ -1,0 +1,93 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00053.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.221Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "d55056ec881243aa350877a35e4738b48baf2fc3107c3904f8f8aa4ed49086df",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of Weak Cryptographic Algorithm (DES)",
+      "description": "The application uses the Data Encryption Standard (DES) algorithm for encryption (`Cipher.getInstance(\"DES/CBC/PKCS5PADDING\")` and `KeyGenerator.getInstance(\"DES\")`). DES is an outdated symmetric-key algorithm with a 56-bit key size, which is vulnerable to brute-force attacks given modern computing capabilities. This significantly compromises the confidentiality and integrity of any data encrypted with it. In a real-world scenario, relying on DES would expose sensitive information to attackers.",
+      "lineNumbers": [
+        68,
+        79
+      ],
+      "recommendation": "Replace DES with a strong, modern encryption algorithm such as AES (Advanced Encryption Standard) with an appropriate key size (e.g., AES-256). Ensure the chosen mode of operation (e.g., GCM) provides both confidentiality and authenticity, and use a robust, cryptographically secure random number generator for IVs and keys.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a2ad4d443b54b9bd"
+    },
+    {
+      "severity": "HIGH",
+      "vulnSlug": "other-cryptographic-design-flaw",
+      "title": "Ephemeral Cryptographic Key Generation without Key Management for Stored 'Secrets'",
+      "description": "A new DES encryption key is generated randomly for each request (`KeyGenerator.getInstance(\"DES\").generateKey()`) and is not persisted, managed, or stored anywhere that would allow for subsequent decryption. While the input to encryption is a fixed string in this benchmark ('This_should_always_happen'), in a real application, if this pattern were used for actual 'secret_value' intended for later recovery, this design flaw would make the encrypted data permanently unrecoverable. This indicates a missing or flawed key management strategy for data that appears to be intended for secure storage and potential retrieval, as suggested by the 'passwordFile.txt' filename and 'secret_value' prefix.",
+      "lineNumbers": [
+        79
+      ],
+      "recommendation": "For any data that needs to be encrypted and subsequently decrypted, a robust key management system is essential. This includes secure generation, storage (e.g., in a Hardware Security Module (HSM) or a secure key vault), rotation, and retrieval mechanisms for cryptographic keys. If the intent is genuinely one-way (e.g., for password storage), then a proper, slow hashing function with salt (like Argon2, bcrypt, or scrypt) should be used instead of symmetric encryption.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_860f27801008f948"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-sensitive-data-storage",
+      "title": "Storage of Weakly Encrypted Data in Plaintext File",
+      "description": "The application writes a base64-encoded, DES-encrypted value to a plaintext file named `passwordFile.txt` on the server's file system (`new java.io.FileWriter(fileTarget, true)`). Although the data is encrypted, the use of the weak DES algorithm (as noted above) significantly reduces its protection. Storing 'secret_value' in a file, especially with a suggestive name like 'passwordFile.txt', introduces a risk of sensitive data exposure if an attacker gains local file system access, despite the encryption. In a production scenario, this file could become a target for attackers seeking sensitive information.",
+      "lineNumbers": [
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "recommendation": "Avoid storing sensitive information directly in files on the server's file system whenever possible. If sensitive data must be persisted, use robust, industry-standard encryption (like AES-256) and ensure secure key management. Additionally, enforce strict file system permissions to restrict access to such files. For password storage, use secure, one-way hashing algorithms (e.g., Argon2, bcrypt) instead of encryption.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_318292f4cdb68395"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:27:16.974Z",
+      "durationMs": 32790,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa730-7ae2-7ef4-9d27-0620bafe17c5",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7499,
+        "outputTokens": 4520,
+        "cacheReadInputTokens": 4763,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:27:16.986Z"
+  }
+}

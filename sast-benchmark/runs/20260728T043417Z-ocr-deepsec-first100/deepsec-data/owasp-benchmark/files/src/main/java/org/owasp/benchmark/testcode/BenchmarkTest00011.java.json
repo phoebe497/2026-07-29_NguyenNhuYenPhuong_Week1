@@ -1,0 +1,70 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00011.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.296Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "2f7d82f88b6c0d4f2220c1b4b3ae4108cb8d9d8c766393e2473ec7f78db9c116",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal and Information Disclosure via HTTP Header",
+      "description": "The application constructs a file path using an unvalidated, user-controlled value from the 'BenchmarkTest00011' HTTP header. The header value is used as the parent directory for a 'java.io.File' object. The subsequent call to 'fileTarget.exists()' then discloses whether a file or directory exists at the path constructed by the attacker. An attacker can use directory traversal sequences (e.g., '../') in the header to probe the file system for the existence of arbitrary files or directories.",
+      "lineNumbers": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "recommendation": "Do not construct file paths directly from user-controlled input. If file path construction is unavoidable, implement strict validation to ensure that the user-provided input does not contain directory traversal sequences (e.g., '../', '..\\'). Consider whitelisting allowed base directories or mapping symbolic names to internal file paths. In this specific case, if the intent is to only check for a file within a predefined, secure directory, ensure the input cannot escape that boundary.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_0c8969cae71e3e1e"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:16:15.242Z",
+      "durationMs": 7360,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa726-ca20-74a6-a878-4d2639ed9432",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6195,
+        "outputTokens": 1256,
+        "cacheReadInputTokens": 4636,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:16:15.249Z"
+  }
+}

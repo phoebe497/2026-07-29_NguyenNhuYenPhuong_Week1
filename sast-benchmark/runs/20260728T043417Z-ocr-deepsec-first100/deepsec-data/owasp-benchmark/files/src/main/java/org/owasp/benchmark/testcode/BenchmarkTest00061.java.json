@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00061.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.465Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "a1019d638e325b538b40463b54ee54daf1d503dea4628e88f41126d35ff821bd",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal via Cookie Value Leading to Information Disclosure",
+      "description": "The `doPost` method retrieves a user-controlled value from a cookie named 'BenchmarkTest00061'. This value, after some benign Base64 encoding/decoding, is directly used as the parent directory for constructing a `java.io.File` object: `java.io.File fileTarget = new java.io.File(bar, \"/Test.txt\");`. An attacker can manipulate the 'BenchmarkTest00061' cookie to include path traversal sequences (e.g., `../../`) to check for the existence of files and directories outside the intended application directory. While the code only checks `fileTarget.exists()` and does not perform read/write operations, the ability to confirm the existence of arbitrary files (e.g., `/etc/passwd`, application configuration files, log files) constitutes an information disclosure vulnerability. If this `fileTarget` object were later used in read/write operations, this would escalate to a critical RCE or arbitrary file access vulnerability.",
+      "lineNumbers": [
+        67,
+        69
+      ],
+      "recommendation": "Never construct file paths directly from user-controlled input. Instead, implement strict validation and sanitization for any user-provided path components. A robust solution involves resolving the canonical path of the user-provided input and then verifying that this canonical path starts with an expected, secure base directory. Alternatively, use an allowlist of permitted filenames or generate filenames internally to prevent arbitrary path construction.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_49f6a86ba1a5c73e"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:30:19.046Z",
+      "durationMs": 11806,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa733-9c68-73b0-940f-58df3563865b",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6440,
+        "outputTokens": 1357,
+        "cacheReadInputTokens": 4666,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:30:19.055Z"
+  }
+}

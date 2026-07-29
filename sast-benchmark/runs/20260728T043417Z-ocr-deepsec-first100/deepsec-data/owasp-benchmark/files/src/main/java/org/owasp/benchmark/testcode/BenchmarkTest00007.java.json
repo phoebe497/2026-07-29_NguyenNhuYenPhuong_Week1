@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00007.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.049Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "2fa47beaa6be3b3e9fa64841a0e80a0f7965517fd79b3f30eb1f10a20a3ed721",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via Environment Variable Manipulation",
+      "description": "The application retrieves a user-controlled string from the 'BenchmarkTest00007' HTTP header, URL-decodes it, and then passes this string directly as an environment variable (`argsEnv`) to `Runtime.getRuntime().exec()`. This allows an attacker to inject arbitrary environment variables, which can lead to remote code execution (RCE) if the executed command (`cmd`, obtained from `getInsecureOSCommandString`) is sensitive to specific environment variables (e.g., `PATH`, `LD_PRELOAD`, `DYLD_INSERT_LIBRARIES`).\n\nFor example, if the executed command is `ls` and an attacker provides `PATH=/evil/bin:/usr/bin` as an environment variable, and a malicious `ls` executable exists in `/evil/bin`, the malicious version would be executed instead of the legitimate one.",
+      "lineNumbers": [
+        42,
+        43,
+        46,
+        48
+      ],
+      "recommendation": "Never pass unsanitized, user-controlled input as environment variables to external processes. If external commands must be executed, use `ProcessBuilder` and ensure that all arguments and environment variables are strictly defined, whitelisted, and not derived from untrusted user input. Implement robust input validation and sanitization for any data passed to external command execution functions.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_dca46aa7a67ab13e"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:15:15.634Z",
+      "durationMs": 12927,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa725-ce95-7c83-afa6-3bcbaba9daf4",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9047,
+        "outputTokens": 2037,
+        "cacheReadInputTokens": 1870,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:15:15.641Z"
+  }
+}

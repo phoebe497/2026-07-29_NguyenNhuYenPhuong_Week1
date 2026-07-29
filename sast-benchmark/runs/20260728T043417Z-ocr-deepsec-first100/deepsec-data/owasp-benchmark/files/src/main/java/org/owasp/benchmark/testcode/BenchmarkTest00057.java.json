@@ -1,0 +1,105 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00057.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.337Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "1abcd381475a50381b2fd5e763d71c61d7424c2a9b0bf97a8d7e4a24e130d04e",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of Weak Encryption Algorithm (DES)",
+      "description": "The application uses the Data Encryption Standard (DES) algorithm for encrypting data retrieved from a cookie. DES is an outdated and cryptographically weak algorithm with a small 56-bit key, making it vulnerable to brute-force attacks. Modern applications should use stronger encryption algorithms such as AES-256.",
+      "lineNumbers": [
+        64,
+        69
+      ],
+      "recommendation": "Replace DES with a strong, modern encryption algorithm like AES-256. Ensure proper key management practices, including secure key generation, storage, and rotation. If an IV is used, ensure it is randomly generated and unique for each encryption operation, as is done here with `SecureRandom`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_f65eb8ace5e3988d"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "missing-auth",
+      "title": "Missing Authentication and Authorization on Sensitive Operations",
+      "description": "The `doGet` and `doPost` methods are publicly accessible without any authentication or authorization checks. This allows any unauthenticated user to trigger the cookie creation in `doGet` and, more critically, to provide arbitrary data for encryption and file writing in `doPost`. The sensitive operation of encrypting user-controlled data and writing it to a server-side file should be restricted to authenticated and authorized users.",
+      "lineNumbers": [
+        23,
+        36
+      ],
+      "recommendation": "Implement robust authentication and authorization mechanisms for these endpoints. Ensure that only authenticated and authorized users can access and interact with the crypto and file-writing functionality. For example, use a servlet filter or Spring Security to protect these servlets.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_76e3bd0ced0cd2ab"
+    },
+    {
+      "severity": "HIGH_BUG",
+      "vulnSlug": "other-dos-file-write",
+      "title": "Denial of Service via Uncontrolled File Appends",
+      "description": "The `doPost` method appends encrypted, user-controlled data (derived from the 'BenchmarkTest00057' cookie) to `passwordFile.txt` without any size limits or rate limiting. An attacker can repeatedly send POST requests with arbitrary cookie values, leading to continuous appending of data to `passwordFile.txt`. This can rapidly consume disk space on the server, potentially leading to a denial of service (DoS) condition by filling up the filesystem. Although the data is encrypted, its size contributes to disk usage.",
+      "lineNumbers": [
+        95,
+        96
+      ],
+      "recommendation": "Implement proper controls for server-side file writes. This includes: 1) Rate-limiting access to the `doPost` endpoint to prevent excessive writes. 2) Implementing file size limits for `passwordFile.txt` or a mechanism to rotate/archive files once a certain size is reached. 3) Ensuring data written to files is genuinely necessary and properly validated.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_1f5ba77c3a5831eb"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "secret-in-log",
+      "title": "Information Disclosure via Stack Traces in Error Responses",
+      "description": "In the event of an exception during cryptographic operations, the `catch` block prints the full stack trace directly to the `HttpServletResponse`. This exposes internal server details, file paths, and potentially other sensitive information about the application's structure and libraries. While not a direct security vulnerability, this information can be valuable to an attacker in understanding the system and planning further attacks.",
+      "lineNumbers": [
+        106,
+        107
+      ],
+      "recommendation": "Remove stack traces from error responses in production environments. Instead, log the detailed error information server-side (e.g., to a secure log file) and present a generic, user-friendly error message to the client. Configure appropriate logging levels for production vs. development.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_447b92e9db95bdc4"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:28:59.392Z",
+      "durationMs": 23846,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa732-33dd-7b53-bea0-7341ef8582c8",
+      "findingCount": 4,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7155,
+        "outputTokens": 3437,
+        "cacheReadInputTokens": 4735,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:28:59.403Z"
+  }
+}

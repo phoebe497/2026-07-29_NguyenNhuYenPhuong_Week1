@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00025.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.971Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "c136d4ea5dc4f7f5f210968d90c0803c575b7faeb5ab5e00511467ee6197812a",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection in 'PASSWORD' parameter",
+      "description": "The `param` variable, which is obtained directly from the `BenchmarkTest00025` request parameter, is unsafely concatenated into the SQL query string. This allows an attacker to inject arbitrary SQL syntax, potentially leading to authentication bypass, unauthorized data access, or other database manipulations.",
+      "lineNumbers": [
+        33,
+        36
+      ],
+      "recommendation": "To prevent SQL injection, use parameterized queries (e.g., `PreparedStatement` in Java) instead of string concatenation for building SQL statements. This ensures that user input is treated as data, not executable code.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_6fed8e14762f9c90"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:19:43.050Z",
+      "durationMs": 8607,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa729-f252-7734-b132-22996fda3e95",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6254,
+        "outputTokens": 929,
+        "cacheReadInputTokens": 4635,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:19:43.057Z"
+  }
+}

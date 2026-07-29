@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00017.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.635Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "dba3b5aa942ad54c973a2905d8abe8d6961a79917bb71b81aa7f0ba2dc692f3a",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via HTTP Header",
+      "description": "The application constructs a system command using unvalidated, user-controlled input from the 'BenchmarkTest00017' HTTP header. The 'param' variable, extracted from the header and URL-decoded, is directly concatenated with the 'cmd' variable (which includes an 'echo' command) and executed via `Runtime.getRuntime().exec()`. This allows an attacker to inject arbitrary operating system commands by sending a specially crafted 'BenchmarkTest00017' header. This vulnerability is specifically triggered when the server is running on a Windows operating system, as per the `osName.indexOf(\"Windows\") != -1` check.",
+      "lineNumbers": [
+        42,
+        48,
+        56,
+        59
+      ],
+      "recommendation": "Implement strict input validation and sanitization for all user-controlled input, especially when it is used in system commands. Avoid direct concatenation of user input into command strings. Instead, consider using APIs that execute commands with arguments passed as separate parameters, or use a strong allowlist to restrict allowed characters and command structures. For example, if only specific, fixed arguments are expected, validate against those. If possible, avoid executing external commands based on user input entirely.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_4c523ca07cd583b8"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:17:41.310Z",
+      "durationMs": 7259,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa728-1bcc-75f7-84cb-6b6169fa5016",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6231,
+        "outputTokens": 1009,
+        "cacheReadInputTokens": 4641,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:17:41.326Z"
+  }
+}

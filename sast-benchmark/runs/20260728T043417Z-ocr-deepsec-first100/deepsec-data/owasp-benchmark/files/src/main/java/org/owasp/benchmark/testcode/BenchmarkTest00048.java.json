@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00048.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.067Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "3f9ab71687ed90faad54a6d5e15ffdd7c5f7feb56e2fa579cfc102a9a6df332c",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "xss",
+      "title": "Reflected Cross-Site Scripting (XSS)",
+      "description": "The application retrieves the value of the 'BenchmarkTest00048' parameter from the query string, URL-decodes it, and then directly writes this unsanitized user input into the HTTP response body. There is no output encoding or sanitization performed, allowing an attacker to inject arbitrary HTML and JavaScript. Furthermore, the `X-XSS-Protection` header is explicitly set to `0`, disabling built-in browser XSS defenses, which amplifies the severity of this vulnerability. An attacker can craft a URL containing malicious script (e.g., `BenchmarkTest00048=<script>alert('XSS')</script>`) and trick a victim into visiting it, leading to client-side code execution in the victim's browser context.",
+      "lineNumbers": [
+        53,
+        56
+      ],
+      "recommendation": "Implement robust output encoding for all user-controlled data before it is rendered in the HTML response. Use an appropriate encoding library (e.g., OWASP ESAPI Encoder, Apache Commons Text's `StringEscapeUtils.escapeHtml4()`) to HTML-entity encode special characters. The `X-XSS-Protection` header should either be removed (as it's largely superseded by Content Security Policy) or set to `1; mode=block` to enable browser XSS filtering as a secondary defense layer.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_b56cc8cea1c8f665"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:25:40.575Z",
+      "durationMs": 11474,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72f-59f2-7423-94aa-85faf57ea69c",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6251,
+        "outputTokens": 1536,
+        "cacheReadInputTokens": 4642,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:25:40.582Z"
+  }
+}

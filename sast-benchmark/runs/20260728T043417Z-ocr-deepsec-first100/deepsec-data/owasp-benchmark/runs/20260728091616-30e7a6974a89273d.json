@@ -1,0 +1,34 @@
+{
+  "runId": "20260728091616-30e7a6974a89273d",
+  "projectId": "owasp-benchmark",
+  "rootPath": "/benchmark",
+  "createdAt": "2026-07-28T09:16:16.250Z",
+  "type": "process",
+  "phase": "done",
+  "pid": 28,
+  "hostname": "8f569321621c",
+  "processorConfig": {
+    "agentType": "pi",
+    "model": "openai/gc/gemini-2.5-flash",
+    "modelConfig": {
+      "model": "openai/gc/gemini-2.5-flash",
+      "maxTurns": 80,
+      "thinkingLevel": "medium",
+      "reasoningEffort": "medium",
+      "aiProvider": "openai",
+      "aiBaseUrl": "http://host.docker.internal:20128/v1",
+      "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+    },
+    "invocationMode": "direct",
+    "source": "files-from:/run/raw/deepsec-retry-files.txt"
+  },
+  "stats": {
+    "filesProcessed": 1,
+    "findingsCount": 0,
+    "totalCostUsd": 0,
+    "totalInputTokens": 5037,
+    "totalOutputTokens": 222,
+    "totalDurationMs": 4259
+  },
+  "completedAt": "2026-07-28T09:16:25.672Z"
+}

@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00039.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.642Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "71086e9de6bc200b16efd60add257a803d8019ae725b31a5df4773969d1ea783",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection via user-controlled parameter name",
+      "description": "The application constructs a SQL query by directly concatenating a variable `param` into the `PASSWORD` clause. The `param` variable's value is derived from the *name* of a user-controlled HTTP request parameter. An attacker can manipulate the parameter name (e.g., `x' OR '1'='1--=BenchmarkTest00039`) to inject arbitrary SQL code, bypassing authentication or enabling data exfiltration. The query is executed using `JdbcTemplate.queryForMap`, which does not inherently protect against injection when the query string is formed via concatenation.",
+      "lineNumbers": [
+        45,
+        46,
+        50
+      ],
+      "recommendation": "Use parameterized queries to prevent SQL injection. Instead of concatenating user input directly into the SQL string, pass parameters separately to the `JdbcTemplate` methods. For example, if `param` is intended to be a password value, the query should be `SELECT TOP 1 userid from USERS where USERNAME='foo' and PASSWORD=?` and `param` should be passed as an argument to `queryForMap` or `queryForObject`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_842f7ccb58ac6def"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:23:00.308Z",
+      "durationMs": 16840,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72c-d39e-756e-bea6-a9465be4d05b",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9154,
+        "outputTokens": 1732,
+        "cacheReadInputTokens": 1878,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:23:00.313Z"
+  }
+}

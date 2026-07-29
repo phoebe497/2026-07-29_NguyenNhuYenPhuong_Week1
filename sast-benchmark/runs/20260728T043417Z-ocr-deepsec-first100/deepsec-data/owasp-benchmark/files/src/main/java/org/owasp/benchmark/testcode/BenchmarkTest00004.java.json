@@ -1,0 +1,61 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00004.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:56.910Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "b73d2b9b44c0738fa2de8e5724ad48bf9f0871ed104a869429fb8b5b02d5d7c2",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-session-pollution",
+      "title": "Session Attribute Name Injection via Cookie Value",
+      "description": "The `doPost` method retrieves a cookie named 'BenchmarkTest00004', decodes its value, and then uses this user-controlled value directly as the attribute name when calling `request.getSession().setAttribute(param, '10340')`. An attacker can manipulate the cookie value to inject arbitrary strings as session attribute names. This can lead to:\n\n1.  **Session Pollution/Overwrite**: An attacker could potentially overwrite existing session attributes if they can guess their names, leading to unexpected application behavior or state manipulation.\n2.  **Denial of Service (DoS)**: By setting numerous unique cookie values, an attacker could create a large number of session attributes, potentially exhausting server memory or storage resources associated with sessions.\n3.  **Information Disclosure (Side Channel)**: An attacker might infer the existence of certain session attributes by observing how the application responds when specific attribute names are injected.",
+      "lineNumbers": [
+        63
+      ],
+      "recommendation": "Do not use user-controlled input directly as session attribute names. Instead, define a fixed, application-controlled attribute name and store the user-controlled value as the attribute's value. For example:\n\n",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_f6251572b3241341"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:14:23.873Z",
+      "durationMs": 9711,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa725-0882-76b0-9002-0f6846e463d0",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8212,
+        "outputTokens": 1380,
+        "cacheReadInputTokens": 2815,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:14:23.891Z"
+  }
+}

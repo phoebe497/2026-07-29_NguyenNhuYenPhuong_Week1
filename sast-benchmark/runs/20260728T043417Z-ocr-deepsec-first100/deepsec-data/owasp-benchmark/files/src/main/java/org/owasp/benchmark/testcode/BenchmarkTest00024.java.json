@@ -1,0 +1,62 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00024.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.927Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "6886ac19a08825f801e4222341f2ba26685abf710203ac2ee85f7e2b46216fd4",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection in WHERE clause via direct parameter concatenation",
+      "description": "The `doPost` method constructs a SQL query where the `PASSWORD` clause is directly concatenated with user-controlled input (`request.getParameter(\"BenchmarkTest00024\")`). Although a `PreparedStatement` is used, the vulnerable `param` is embedded into the SQL string *before* the statement is prepared, bypassing the `PreparedStatement`'s sanitization for that specific part of the query. An attacker can inject arbitrary SQL into the `PASSWORD` field by manipulating the `BenchmarkTest00024` request parameter, potentially leading to unauthorized data access, modification, or other database compromises.",
+      "lineNumbers": [
+        33,
+        36
+      ],
+      "recommendation": "Rewrite the SQL query to use `PreparedStatement` placeholders (`?`) for all user-supplied values. Then, bind the user input to these placeholders using `setString()` or appropriate `set` methods. For example:\n\n",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_511190c4d2f64882"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:19:31.886Z",
+      "durationMs": 8056,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa729-cadc-7ab9-80fd-78c9f988562f",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6337,
+        "outputTokens": 1224,
+        "cacheReadInputTokens": 4642,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:19:31.890Z"
+  }
+}

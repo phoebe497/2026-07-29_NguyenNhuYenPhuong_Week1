@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00045.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.826Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "e215c094252951e1655ee906cd95f227a53e3de9e3c5ae59070618ba3d0c0c97",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal in FileInputStream",
+      "description": "The application constructs a file path by concatenating a base directory (`org.owasp.benchmark.helpers.Utils.TESTFILES_DIR`) with user-controlled input (`param` from request parameter 'BenchmarkTest00045'). This unsanitized path is then used to create a `java.io.FileInputStream`. An attacker can provide path traversal sequences (e.g., `../`, `..\\`) in the `param` to read arbitrary files on the server's file system, leading to information disclosure. Although the code then attempts to create a `FileOutputStream` using the `FileDescriptor` of the `FileInputStream` (which is generally problematic and unlikely to succeed in writing), the `FileInputStream` operation itself constitutes a path traversal vulnerability.",
+      "lineNumbers": [
+        42,
+        49
+      ],
+      "recommendation": "All user-controlled input used in file paths must be strictly validated or sanitized. Implement measures such as:\n1.  **Input Validation:** Use a whitelist of allowed characters or patterns for file names/paths.\n2.  **Path Canonicalization:** Canonicalize the path using `java.io.File.getCanonicalPath()` and verify that the canonicalized path remains within the expected base directory before performing any file operations.\n3.  **Restricting Access:** Only allow access to specific, non-sensitive files or use a secure file storage mechanism that abstracts direct file system access.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_30b5668d1693e3c9"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:24:48.673Z",
+      "durationMs": 15372,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72e-81e2-750b-9c44-5d4fd6e31e62",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6270,
+        "outputTokens": 1718,
+        "cacheReadInputTokens": 4643,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:24:48.682Z"
+  }
+}

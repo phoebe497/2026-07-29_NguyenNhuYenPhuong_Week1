@@ -1,0 +1,95 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00066.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.774Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "da70f4c1b30833364eff51066b48735ea7a9437dc7caf582f2cc7f50f8bcb8a5",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak Cryptographic Randomness for Remember Me Key",
+      "description": "The 'rememberMeKey' is generated using `java.lang.Math.random()`, which is not a cryptographically secure pseudo-random number generator (CSPRNG). `Math.random()` uses a single, shared, and predictable seed, making its output unsuitable for security-sensitive operations like generating authentication tokens or 'remember me' keys. An attacker could potentially predict future `rememberMeKey` values if they can observe a few generated values, leading to authentication bypass or session hijacking.",
+      "lineNumbers": [
+        68,
+        69
+      ],
+      "recommendation": "Use a cryptographically secure random number generator (CSPRNG) such as `java.security.SecureRandom` to generate the `rememberMeKey`. This ensures that the generated keys are unpredictable and resistant to cryptographic attacks.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_5c10c16a65539390"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "secret-in-log",
+      "title": "Information Disclosure of Remember Me Key in HTTP Response",
+      "description": "When a new 'remember me' cookie is created (when `foundUser` is false), the application directly prints the generated `rememberMeKey` into the HTTP response body. Although the cookie itself is marked `HttpOnly`, disclosing its value in the response defeats this protection and makes the sensitive key easily accessible to a client or an attacker observing network traffic. This allows an attacker to obtain the key without needing to bypass the `HttpOnly` flag.",
+      "lineNumbers": [
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "recommendation": "Never print sensitive values, such as authentication tokens or 'remember me' keys, directly into the HTTP response body. These values should only be transmitted via secure channels (e.g., `HttpOnly` cookies over HTTPS) and never exposed in cleartext to the client.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a6c970ba5b17b4dd"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-dead-code",
+      "title": "Unreachable Code Block in doPost Method",
+      "description": "The `if` condition `(7 * 42) - num > 200` in the `doPost` method evaluates to `(294 - 86) > 200`, which simplifies to `208 > 200`, an always true condition. Consequently, the `else` block, which assigns the user-controlled `param` value to `bar`, is unreachable. This means the user-controlled cookie value (`param`) is never used in the `bar` variable, effectively rendering that part of the code dead. While this currently prevents a potential vulnerability if `bar` were used unsafely, it represents dead code and can be misleading during code review.",
+      "lineNumbers": [
+        57,
+        58,
+        59
+      ],
+      "recommendation": "Remove the unreachable `else` block and the associated `param` variable if its use in `bar` is not intended. If `param` was meant to be used, correct the `if` condition to allow the `else` branch to be executed under certain circumstances.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_6f190b9ef7fd947c"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:32:18.545Z",
+      "durationMs": 22608,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa735-4291-70b6-a4de-efd3ddded5f2",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6792,
+        "outputTokens": 3209,
+        "cacheReadInputTokens": 4708,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:32:18.554Z"
+  }
+}

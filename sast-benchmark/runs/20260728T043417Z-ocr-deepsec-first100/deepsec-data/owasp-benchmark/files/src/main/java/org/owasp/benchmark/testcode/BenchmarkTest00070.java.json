@@ -1,0 +1,89 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00070.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.930Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "188a38c3a5ef58d6d9f8cb9030a2a46877f5f8a9d141eb7b9ae62e6edd23976b",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-info-disclosure",
+      "title": "User-controlled cookie value echoed in response",
+      "description": "The application processes a user-controlled cookie value named 'BenchmarkTest00070' by hashing it and writing the hash to a file. Subsequently, the original, unhashed user-controlled cookie value is included in the HTTP response. While HTML encoded, this still constitutes an information disclosure vulnerability if the cookie value is intended to be sensitive (e.g., a session token, an identifier, or a password). An attacker could use this to confirm the processing of specific sensitive values or to leak sensitive information that should remain server-side.",
+      "lineNumbers": [
+        82
+      ],
+      "recommendation": "Avoid echoing sensitive user input back to the client, even if encoded. If confirmation of processing is required, use a non-sensitive identifier or a generic status message.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_cbce0f831273d688"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of cryptographically weak SHA1 hashing algorithm",
+      "description": "The `doPost` method uses SHA1 (`java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\")`) for hashing user-provided cookie values. SHA1 is considered cryptographically weak and has known vulnerabilities (e.g., collision attacks), making it unsuitable for security-sensitive applications, especially for storing or comparing passwords or other critical data. Although this specific test case hashes an arbitrary cookie value, its presence in a file named \"passwordFile.txt\" suggests a potential misuse for credentials, which would be a significant security risk.",
+      "lineNumbers": [
+        61
+      ],
+      "recommendation": "Migrate to stronger, modern hashing algorithms such as SHA-256 or SHA-512. For password storage, use dedicated password-hashing functions like bcrypt, scrypt, or Argon2.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_38ab73135132cb11"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "missing-auth",
+      "title": "Public endpoint allows unauthenticated users to trigger hashing and file write operations",
+      "description": "The `/hash-00/BenchmarkTest00070` endpoint is publicly accessible without any apparent authentication or authorization checks. Any unauthenticated user can send a POST request, providing a cookie value that will be hashed and appended to a file named `passwordFile.txt`. An attacker could exploit this by repeatedly sending requests with different cookie values, causing the `passwordFile.txt` file to grow continuously, potentially leading to disk space exhaustion and a denial of service for the application or system. This also enables the information disclosure described in the first finding without authentication.",
+      "lineNumbers": [
+        23,
+        27
+      ],
+      "recommendation": "Implement proper authentication and authorization for this endpoint to ensure only authorized users can perform this operation. Additionally, implement rate limiting or other abuse prevention mechanisms to prevent resource exhaustion attacks, even for authenticated users, if the operation affects shared resources.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_3eb51697018bb134"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:33:34.892Z",
+      "durationMs": 21248,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa736-7348-79f5-b3ad-2fe4c162dfc7",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6849,
+        "outputTokens": 3470,
+        "cacheReadInputTokens": 4713,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:33:34.905Z"
+  }
+}

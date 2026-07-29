@@ -1,0 +1,106 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00059.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.409Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "7d2dbe848e4fa9a017beed4e42ddf4e617876534f7a185af57cd966df3836e49",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Ephemeral Encryption Key Renders Ciphertext Undecipherable",
+      "description": "In the `doPost` method, a new `javax.crypto.SecretKey` is generated using `KeyGenerator.getInstance(\"AES\").generateKey()` for every request (line 82). This key is used once to encrypt user-controlled input (`bar`) and then immediately discarded. Since the encryption key is unique to each request and not stored or transmitted with the ciphertext, any data encrypted this way is irrecoverably undecipherable. This fundamental flaw defeats the purpose of encryption for confidentiality, as the ciphertext cannot be decrypted by anyone, including the legitimate application, making the operation functionally useless for securing data that needs to be retrieved.",
+      "lineNumbers": [
+        82
+      ],
+      "recommendation": "Implement a robust key management strategy. For symmetric encryption, keys must be securely generated, stored, and retrieved consistently for both encryption and decryption. This typically involves deriving keys from a master key, or storing keys in a secure key store and referencing them by identifier. If the intent is to prevent data recovery, hashing with a strong, salted hash function should be used instead of encryption.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a6415e06ef85fe58"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of AES in ECB Mode Without Initialization Vector",
+      "description": "The code defaults to \"AES/ECB/PKCS5Padding\" for its encryption algorithm (line 78). Electronic Codebook (ECB) mode is generally insecure for most applications because it encrypts identical plaintext blocks into identical ciphertext blocks. This property can leak information about patterns in the plaintext data, especially if the same values are encrypted multiple times or if an attacker can manipulate parts of the plaintext. Modern cryptographic practice strongly recommends against using ECB mode in favor of authenticated encryption modes like AES/GCM or AES/CBC with a randomly generated, unique Initialization Vector (IV) for each encryption operation.",
+      "lineNumbers": [
+        78
+      ],
+      "recommendation": "Migrate to a more secure and robust encryption mode such as AES/GCM. If AES/CBC is used, ensure a cryptographically secure, random, and unique Initialization Vector (IV) is generated for each encryption operation and transmitted alongside the ciphertext.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_fafc0bd98b7104f1"
+    },
+    {
+      "severity": "HIGH_BUG",
+      "vulnSlug": "other-resource-exhaustion",
+      "title": "Indefinite File Growth Due to Appending Data Without Limits",
+      "description": "In the `doPost` method, the `FileWriter` is initialized with `true` for append mode (`new java.io.FileWriter(fileTarget, true);`, line 97). This means that with each `POST` request, a new line containing 'secret_value=' and base64-encoded data is appended to `passwordFile.txt`. Over time, this file will grow indefinitely, consuming disk space and potentially leading to a Denial of Service (DoS) by exhausting the file system's storage capacity. This is a critical operational flaw, irrespective of the cryptographic issues.",
+      "lineNumbers": [
+        97
+      ],
+      "recommendation": "Implement a proper file management strategy. If the file is intended for logging, implement log rotation to manage its size. If it's for storing data, consider a database or a dedicated secure storage solution with appropriate data lifecycle management, including retention policies and size limits.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_063d3b5cc5197e06"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "information-disclosure",
+      "title": "User-Controlled Input Echoed in HTTP Response",
+      "description": "The `doPost` method retrieves a user-controlled cookie value (`param`), appends a string (`_SafeStuff`), and then echoes the resulting combined string (`new String(input)`) back to the client in the HTTP response (lines 102-107). While `ESAPI.encoder().encodeForHTML` is used to mitigate XSS, echoing user-controlled input can still pose an information disclosure risk. If `param` could contain sensitive information (e.g., PII, session IDs, or other secrets in different application contexts), its content is confirmed and reflected back to an attacker. This could aid in reconnaissance or exploitation when combined with other vulnerabilities.",
+      "lineNumbers": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "recommendation": "Avoid echoing user-controlled sensitive data directly back in responses. If feedback to the user is necessary, ensure only non-sensitive or generalized messages are provided. For debugging, use secure logging mechanisms that are not exposed to the client.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_02d390d1397ca21e"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:29:52.597Z",
+      "durationMs": 29552,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa732-ee93-7bda-818b-2090b07aab8f",
+      "findingCount": 4,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7057,
+        "outputTokens": 4359,
+        "cacheReadInputTokens": 4729,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:29:52.609Z"
+  }
+}

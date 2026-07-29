@@ -1,0 +1,78 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00020.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.798Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "d14c898500e39bf03a7f209b9619e2565efc4bc450c32b212e06767fad8e9e11",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of weak cryptographic algorithm (DES)",
+      "description": "The application uses Data Encryption Standard (DES) for encrypting sensitive data derived from a request parameter. DES is a symmetric-key algorithm that uses a 56-bit key, which is considered cryptographically weak and vulnerable to brute-force attacks due to modern computing power. The `Cipher` is initialized with 'DES/CBC/PKCS5Padding' and the key is generated using `KeyGenerator.getInstance('DES')`. Modern applications should use stronger algorithms like AES with a minimum key size of 128 bits.",
+      "lineNumbers": [
+        47,
+        50
+      ],
+      "recommendation": "Replace DES with a stronger, modern cryptographic algorithm such as AES (e.g., 'AES/CBC/PKCS5Padding' or 'AES/GCM/NoPadding') with a key size of at least 128 bits. Ensure proper key management is implemented if the data is intended to be recoverable.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_3cb027bff0bbaa62"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-resource-exhaustion",
+      "title": "Uncontrolled file growth leading to potential Denial of Service",
+      "description": "For each request to this servlet, encrypted data is appended to the file 'passwordFile.txt' using `java.io.FileWriter` in append mode (`true`). There is no mechanism to limit the size of this file or to control the rate at which data is written to it. An attacker (or even many legitimate users) could send numerous requests, causing the file to grow indefinitely, potentially consuming all available disk space. This could lead to a Denial of Service (DoS) for the application or the underlying system.",
+      "lineNumbers": [
+        72,
+        73,
+        74
+      ],
+      "recommendation": "Implement mechanisms to prevent uncontrolled file growth. This could include: 1. Implementing rate limiting on this endpoint to prevent abuse. 2. Storing sensitive information in a database with proper indexing and retention policies instead of a flat file. 3. If file storage is absolutely necessary, implement file rotation, size limits, or other lifecycle management policies to prevent disk exhaustion.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_f7f63adb788c0497"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:18:27.488Z",
+      "durationMs": 18975,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa728-a137-7a70-a630-017344baee90",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9045,
+        "outputTokens": 2562,
+        "cacheReadInputTokens": 2902,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:18:27.494Z"
+  }
+}

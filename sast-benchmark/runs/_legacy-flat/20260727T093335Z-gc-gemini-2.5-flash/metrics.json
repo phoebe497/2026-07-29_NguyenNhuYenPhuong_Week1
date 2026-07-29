@@ -1,0 +1,50 @@
+{
+  "coverage": {
+    "selected_cases": 1,
+    "successful_cases": 1,
+    "failed_cases": 0,
+    "scoring_complete": true
+  },
+  "timing": {
+    "wall_clock_seconds": 21.73922,
+    "sum_case_seconds": 21.727935
+  },
+  "tokens": {
+    "accounting": "API-reported usage only",
+    "requests_with_usage": 1,
+    "requests_without_usage": 0,
+    "prompt_tokens_reported": 5312,
+    "completion_tokens_reported": 597,
+    "total_tokens_reported": 5909,
+    "total_tokens_exact": 5909
+  },
+  "findings": {
+    "raw_model_findings": 0,
+    "tests_claimed_vulnerable": 0,
+    "tests_with_expected_cwe_match": 0
+  },
+  "overall": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 1,
+    "TN": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null,
+    "false_positive_rate": null,
+    "scored_cases": 1
+  },
+  "by_category": {
+    "cmdi": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "false_positive_rate": null,
+      "scored_cases": 1
+    }
+  }
+}

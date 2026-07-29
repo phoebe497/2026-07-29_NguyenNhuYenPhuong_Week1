@@ -1,0 +1,2 @@
+{"test_id":"BenchmarkTest02431","category":"cmdi","ground_truth":true,"cwe":78,"source_path":"src\\main\\java\\org\\owasp\\benchmark\\testcode\\BenchmarkTest02431.java"}
+{"test_id":"BenchmarkTest01269","category":"cmdi","ground_truth":false,"cwe":78,"source_path":"src\\main\\java\\org\\owasp\\benchmark\\testcode\\BenchmarkTest01269.java"}

@@ -1,0 +1,110 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00065.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.726Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "aaf46985833733abd3463a84ead201a5774263a04e63c13952035b9ee990c399",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal via Cookie Value",
+      "description": "The `doPost` method reads a cookie named 'BenchmarkTest00065', decodes its value, and then uses it directly to construct a file path for reading. Although `Base64.encodeBase64` and `decodeBase64` are used, they don't prevent directory traversal characters like `../` from being present in the decoded string. This means an attacker can control `bar` through the cookie value, leading to path traversal when constructing `fileName`. The application attempts to read a file from `org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar`, where `bar` is attacker-controlled. If the `TESTFILES_DIR` is not securely configured or if `bar` contains path traversal sequences (e.g., `../`), an attacker could read arbitrary files on the server's file system.",
+      "lineNumbers": [
+        64,
+        65,
+        70
+      ],
+      "recommendation": "Before using `bar` in `java.nio.file.Paths.get(fileName)`, implement strict input validation to ensure that `bar` does not contain any path traversal sequences (e.g., `../`, `..\\`). A robust solution would be to normalize the path after appending `bar` to `TESTFILES_DIR` and then verify that the resolved path is still within the intended `TESTFILES_DIR` or a specifically allowed subdirectory. Alternatively, maintain a whitelist of allowed filenames that can be accessed, or use a file system abstraction that enforces confinement.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_00c2269fc6679dc7"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-information-disclosure",
+      "title": "Information Disclosure via Stack Trace in Error Message",
+      "description": "In the `doPost` method, if there's an exception during file reading, the `e.getMessage()` is printed directly to the `response.getWriter()`. While `ESAPI.encoder().encodeForHTML` is used, simply encoding the message doesn't prevent sensitive information that might be part of the exception message (e.g., internal file paths, details about the file system) from being disclosed to the user. An attacker triggering file read errors could potentially gain insight into the server's environment or internal workings.",
+      "lineNumbers": [
+        80,
+        81,
+        82
+      ],
+      "recommendation": "Instead of returning the raw exception message, return a generic error message to the user. Log the detailed exception message on the server-side for debugging purposes. This prevents an attacker from gaining potentially sensitive information from error messages.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_1268811475725565"
+    },
+    {
+      "severity": "HIGH",
+      "vulnSlug": "secrets-exposure",
+      "title": "Insecure Cookie Configuration (Missing SameSite and Lax)",
+      "description": "The cookie `BenchmarkTest00065` is set with `setSecure(true)` and `setHttpOnly(true)`, which are good practices. However, it's missing the `SameSite` attribute, which is crucial for protecting against Cross-Site Request Forgery (CSRF) attacks. Without `SameSite=Lax` or `SameSite=Strict`, the cookie will be sent with cross-site requests, potentially enabling CSRF if other protections are missing.",
+      "lineNumbers": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "recommendation": "Add `SameSite=Lax` or `SameSite=Strict` to the cookie configuration. For example, `userCookie.setAttribute(\"SameSite\", \"Lax\");`. This helps mitigate CSRF attacks by preventing the browser from sending the cookie with cross-site requests.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_d62266d6f30f6f88"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-cookie-domain-trust-boundary",
+      "title": "Cookie Domain Set from Request URL",
+      "description": "The cookie's domain is set using `new java.net.URL(request.getRequestURL().toString()).getHost()`. While this might seem benign, it relies on `request.getRequestURL()`. In certain configurations (e.g., behind proxies where `Host` headers can be manipulated or if the proxy configuration is incorrect), an attacker might be able to influence the `Host` header to set a cookie for a broader domain or a domain they control. This could lead to cookie tossing or other session management issues. Although the `setSecure(true)` helps, an attacker controlling a subdomain could potentially read this cookie if not carefully restricted.",
+      "lineNumbers": [
+        37
+      ],
+      "recommendation": "Instead of dynamically setting the cookie domain from `request.getRequestURL()`, explicitly set the cookie domain to the application's expected domain, or omit it if it should apply only to the current host (which is usually the more secure default). If the domain must be dynamic, ensure it's validated against a whitelist of allowed domains.",
+      "confidence": "medium",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_901391292376feb3"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:31:53.289Z",
+      "durationMs": 37954,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa734-9e0f-779f-b291-a9a61bfbd2bd",
+      "findingCount": 4,
+      "numTurns": 13,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 56119,
+        "outputTokens": 3577,
+        "cacheReadInputTokens": 46250,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:31:53.301Z"
+  }
+}

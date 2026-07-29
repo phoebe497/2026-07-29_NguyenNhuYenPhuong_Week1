@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00023.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.896Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "4a1e99b60cfc26ba6fc2ee11d6e3aec95cbfb936800e7555fd9db065c673a595",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak Random Number Generator Used for Session-Bound Token",
+      "description": "The application uses `new java.util.Random().nextFloat()` to generate a `rememberMeKey`. This key is then used as a session attribute and set as a cookie value. `java.util.Random` is a cryptographically weak pseudo-random number generator (PRNG) and is not suitable for security-sensitive operations such as generating session tokens, 'remember me' keys, or any other value intended to be unpredictable or unguessable. An attacker could potentially predict the sequence of `java.util.Random` outputs, especially if the seeding (which is time-based by default) can be inferred or if multiple values are observed.\n\nWhile the current implementation stores this key as a session attribute and validates the incoming cookie against this attribute (`request.getSession().getAttribute(cookieName)`), which significantly mitigates direct session hijacking for *expired* sessions, it's still an insecure practice. If the validation logic were ever changed (e.g., to persist across sessions by storing and retrieving tokens from a database), this weak randomness would directly lead to session hijacking or authentication bypass. Even in its current form, exposing a predictable value in a cookie that is part of an authentication mechanism is a design flaw.",
+      "lineNumbers": [
+        35,
+        36
+      ],
+      "recommendation": "Replace `java.util.Random` with `java.security.SecureRandom` for all security-sensitive random number generation. `SecureRandom` provides cryptographically strong random numbers, making it suitable for generating session IDs, 'remember me' tokens, cryptographic keys, and other security-critical values.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_094160ef06ea6f43"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:19:21.775Z",
+      "durationMs": 19773,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa729-7512-7c94-b2c8-0e4fc7383b72",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6481,
+        "outputTokens": 2672,
+        "cacheReadInputTokens": 4674,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:19:21.782Z"
+  }
+}

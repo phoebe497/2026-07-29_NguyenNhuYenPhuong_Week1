@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00052.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.192Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "eaebe123b57b506dc834783c2567bc85f069d4e767b1ce5a003c16675da866ed",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection via unsanitized stored procedure call",
+      "description": "The application constructs a SQL `CallableStatement` by directly concatenating a user-controlled parameter `BenchmarkTest00052` into the SQL string. This allows an attacker to inject arbitrary SQL code, potentially leading to unauthorized data access, modification, or denial of service through arbitrary stored procedure execution or other SQL commands. The parameter `param` is retrieved via `scr.getTheValue(\"BenchmarkTest00052\")` and then directly used in `String sql = \"{call \" + param + \"}\"`. There are no apparent sanitization, validation, or parameterized query mechanisms in place to mitigate this vulnerability.",
+      "lineNumbers": [
+        32,
+        35,
+        36,
+        38
+      ],
+      "recommendation": "To remediate this SQL Injection vulnerability, ensure that all user-supplied input used in SQL queries is properly sanitized or, preferably, use parameterized queries (prepared statements) to prevent malicious input from being interpreted as executable SQL code. For `CallableStatement`s, bind parameters using `statement.setString()` or similar methods for each argument of the stored procedure call, rather than concatenating values directly into the procedure name.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_9c7b7499168a867b"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:26:39.931Z",
+      "durationMs": 8778,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa730-4f4f-70c6-9ffc-026a29e960d0",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8084,
+        "outputTokens": 896,
+        "cacheReadInputTokens": 2799,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:26:39.935Z"
+  }
+}

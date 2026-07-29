@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00047.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.018Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "9a308a4fba284024794f60b7a4030581e6606d995b4c7df58f18bd6c31a2e5ba",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "xss",
+      "title": "Reflected Cross-Site Scripting (XSS) via URL parameter and PrintWriter.format()",
+      "description": "The `BenchmarkTest00047` servlet directly extracts a parameter from the query string, URL-decodes it, and then uses it as the format string for `response.getWriter().format(param, obj)`. This allows an attacker to inject arbitrary HTML and JavaScript into the response. Since the input `param` is directly rendered into the HTML response without any HTML-specific escaping, any malicious script embedded in the `param` value will be executed in the victim's browser. Furthermore, the `X-XSS-Protection` header is explicitly set to `0`, which disables the browser's built-in XSS filter, making the vulnerability easier to exploit and more reliable.\n\n**Attack Scenario:** An attacker could craft a URL like `http://example.com/xss-00/BenchmarkTest00047?BenchmarkTest00047=<script>alert(document.cookie)</script>`. When a victim visits this URL, the injected `<script>` tag would be executed, allowing the attacker to steal cookies, session tokens, or perform other malicious actions on behalf of the victim.",
+      "lineNumbers": [
+        47,
+        57,
+        59
+      ],
+      "recommendation": "1. **HTML Encode Output:** Always HTML-encode all user-controlled data before it is rendered into an HTML page. Instead of using `PrintWriter.format()` with an unsanitized user string, use methods that explicitly HTML-encode the output or construct HTML safely.\n2. **Avoid using user input as format string:** Do not use user-controlled strings directly as format strings for `PrintWriter.format()` or similar methods, as this can lead to unexpected behavior or injection.\n3. **Content Security Policy (CSP):** Implement a robust Content Security Policy (CSP) header to mitigate XSS attacks by restricting the sources from which content can be loaded (e.g., scripts, stylesheets, images).\n4. **X-XSS-Protection Header:** Either remove the `response.setHeader(\"X-XSS-Protection\", \"0\");` line or set it to `1` (or preferably, rely on a strong CSP instead). Disabling browser XSS protection removes a valuable layer of defense.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_2ae876602576563b"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:25:26.089Z",
+      "durationMs": 16805,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72f-0cfe-79be-a11f-5587021c6451",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7280,
+        "outputTokens": 2052,
+        "cacheReadInputTokens": 3711,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:25:26.096Z"
+  }
+}

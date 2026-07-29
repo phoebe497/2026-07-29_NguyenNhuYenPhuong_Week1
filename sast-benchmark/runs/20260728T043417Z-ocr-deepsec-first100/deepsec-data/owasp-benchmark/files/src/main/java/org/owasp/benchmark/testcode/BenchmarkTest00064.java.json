@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00064.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.673Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "9fb11d0a89e1cea81382dc9150e8d938cc201b4c780e9dfc98433eb04f0196ac",
+  "findings": [
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-logic-bug",
+      "title": "Logic flaw prevents intended path traversal vulnerability",
+      "description": "The `doPost` method attempts to retrieve a file name from a cookie (`BenchmarkTest00064`) and use it in a `FileOutputStream`. However, a conditional expression `(7 * 18) + num > 200` always evaluates to `true` because `num` is fixed at `106` (126 + 106 = 232, which is greater than 200). This means the variable `bar` is always assigned the hardcoded string \"This_should_always_happen\" instead of the user-controlled `param` from the cookie. As a result, the `fileName` used to create the `FileOutputStream` is fixed and not influenced by user input, thereby mitigating the intended path traversal vulnerability for which this benchmark test was likely designed. While this prevents a security vulnerability, it represents a significant logic bug in the benchmark itself, failing to test the intended scenario.",
+      "lineNumbers": [
+        50,
+        52,
+        54
+      ],
+      "recommendation": "To properly test for path traversal, the condition `(7 * 18) + num > 200` should be modified or removed so that the `param` variable (derived from user-controlled cookie data) is actually used in the construction of `bar` and subsequently `fileName`. For example, change line 52 to `bar = param;` to ensure user input is used in the path.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_056ce9391235ea0f"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:31:11.185Z",
+      "durationMs": 13315,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa734-61a3-7930-ad36-44f4d234a351",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6513,
+        "outputTokens": 2085,
+        "cacheReadInputTokens": 4679,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:31:11.197Z"
+  }
+}

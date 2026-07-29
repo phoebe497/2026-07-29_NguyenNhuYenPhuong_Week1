@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00013.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.383Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "359a81ca3f56c8f11a1319c54ead9ee6f86a2d7c5a5413588cd9d4312b90f3a9",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "xss",
+      "title": "Reflective Cross-Site Scripting (XSS) via Referer Header",
+      "description": "The application retrieves the 'Referer' HTTP header, URL-decodes its value, and directly embeds it into the HTML response using `response.getWriter().format()` without any HTML entity encoding or sanitization. This allows an attacker to inject arbitrary HTML and JavaScript by manipulating the Referer header, leading to a Reflective Cross-Site Scripting vulnerability. The `X-XSS-Protection` header is explicitly set to '0', effectively disabling browser-level XSS protections.",
+      "lineNumbers": [
+        36,
+        40,
+        42,
+        45
+      ],
+      "recommendation": "All user-controlled input, especially from HTTP headers, must be properly output-encoded (e.g., HTML entity encoded) before being rendered in an HTML context. Remove `response.setHeader(\"X-XSS-Protection\", \"0\")` to allow browsers to provide XSS protection. Consider using a templating engine with auto-escaping features or a dedicated HTML sanitizer library.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_ae12b6e6b2378a6d"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:16:39.381Z",
+      "durationMs": 7671,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa727-2722-718b-8849-84b17cc1f275",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 7944,
+        "outputTokens": 1183,
+        "cacheReadInputTokens": 2783,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:16:39.388Z"
+  }
+}

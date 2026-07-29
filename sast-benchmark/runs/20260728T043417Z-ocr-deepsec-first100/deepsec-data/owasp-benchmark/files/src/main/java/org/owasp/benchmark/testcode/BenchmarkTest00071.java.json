@@ -1,0 +1,71 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00071.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.996Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "34ae17cd19822182072364ec8d8a9d04b2f84c23a6634b98fdc31c7178425167",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-resource-exhaustion",
+      "title": "Denial of Service via unbounded file write due to user-controlled cookie value",
+      "description": "The application reads a user-controlled cookie value (`BenchmarkTest00071`), hashes it using SHA1, and then appends the base64-encoded hash to a file named `passwordFile.txt` on the server. There is no rate limiting or size validation on the cookie value or the number of times data can be appended to the file. An attacker can repeatedly send requests with arbitrary cookie values, leading to continuous appending of data to `passwordFile.txt`, which can exhaust disk space and result in a Denial of Service (DoS) for the application or the server.",
+      "lineNumbers": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "recommendation": "Implement strict rate limiting on the `/hash-00/BenchmarkTest00071` POST endpoint to prevent abuse. Additionally, implement input validation for the `BenchmarkTest00071` cookie value, such as limiting its length. Consider if writing hashes of arbitrary user-supplied values to a persistent file is a necessary and secure operation. If this file is intended for logging, ensure proper log rotation and size limits are in place. If it's for sensitive data, ensure it's protected and not susceptible to user-controlled data. Finally, ensure that the file is not publicly accessible.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_8475b90e7b751a66"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:34:17.038Z",
+      "durationMs": 35685,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa736-cf67-7f7b-8442-3697441e7297",
+      "findingCount": 1,
+      "numTurns": 5,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 17486,
+        "outputTokens": 4121,
+        "cacheReadInputTokens": 13908,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [
+          {
+            "filePath": "src/main/java/org/owasp/benchmark/helpers/Utils.java",
+            "reason": "Could not locate or read `Utils.java` which defines `org.owasp.benchmark.helpers.Utils.TESTFILES_DIR`. This prevented a full contextual understanding of the target file path for the file write operation, though the core vulnerability of unbounded file write remains."
+          }
+        ],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": [\n    {\n      \"filePath\": \"src/main/java/org/owasp/benchmark/helpers/Utils.java\",\n      \"reason\": \"Could not locate or read `Utils.java` which defines `org.owasp.benchmark.helpers.Utils.TESTFILES_DIR`. This prevented a full contextual understanding of the target file path for the file write operation, though the core vulnerability of unbounded file write remains.\"\n    }\n  ]\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:34:17.050Z"
+  }
+}

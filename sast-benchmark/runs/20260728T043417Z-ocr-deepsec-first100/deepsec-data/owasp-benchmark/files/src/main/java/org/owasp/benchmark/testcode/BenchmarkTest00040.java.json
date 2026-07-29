@@ -1,0 +1,79 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00040.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.669Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "d0c0a5ae358ae44c612d959104e0ffe3440db7ef1c6da8cb1a59c855d18bfffe",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal in File Existence Check",
+      "description": "The application constructs a `java.io.File` object using user-controlled input from the request parameter 'BenchmarkTest00040' without proper validation or sanitization. This allows an attacker to specify arbitrary file paths, including those outside the intended directory using path traversal sequences (e.g., `../`) or absolute paths.\n\nThe `fileTarget.exists()` method is then called, which will reveal whether the file at the attacker-controlled path exists on the server's file system. This constitutes an information disclosure vulnerability, as an attacker can probe for the presence of sensitive files (e.g., configuration files, system files, password files like `/etc/passwd`).\n\nExample attack:\n`GET /pathtraver-00/BenchmarkTest00040?BenchmarkTest00040=../../../../etc/passwd`",
+      "lineNumbers": [
+        34,
+        38,
+        39,
+        43
+      ],
+      "recommendation": "Implement strict input validation for file paths. This should include disallowing path traversal sequences (e.g., `../`), absolute paths, and potentially non-alphanumeric characters or restricting file access to a specific, whitelisted directory. Use `java.nio.file.Path` with a base directory and resolve paths securely to prevent escaping the intended scope.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_06b63894fd305b2f"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "missing-auth",
+      "title": "Unauthenticated File Existence Check",
+      "description": "The servlet endpoint `/pathtraver-00/BenchmarkTest00040` does not implement any authentication or authorization checks. Any unauthenticated user can access this endpoint and utilize the path traversal vulnerability to check for the existence of arbitrary files on the server's file system.",
+      "lineNumbers": [
+        24,
+        28
+      ],
+      "recommendation": "Implement appropriate authentication and authorization mechanisms to ensure that only authorized users can access this functionality. File system operations, even existence checks, should be protected to prevent information disclosure.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_1f5f82a65f9a2293"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:23:26.371Z",
+      "durationMs": 23627,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72d-2088-765c-bf21-86a5d28cd43a",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 4373,
+        "outputTokens": 2219,
+        "cacheReadInputTokens": 6484,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:23:26.376Z"
+  }
+}

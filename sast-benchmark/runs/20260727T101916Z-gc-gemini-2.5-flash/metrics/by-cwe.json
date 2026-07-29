@@ -1,0 +1,13 @@
+{
+  "CWE-78": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 1,
+    "TN": 1,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null,
+    "false_positive_rate": 0.0,
+    "scored_cases": 2
+  }
+}

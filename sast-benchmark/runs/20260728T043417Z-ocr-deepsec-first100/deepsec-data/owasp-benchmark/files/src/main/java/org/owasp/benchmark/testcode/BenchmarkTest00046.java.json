@@ -1,0 +1,109 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00046.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.861Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "60b8d98911614f63a5ff61ac0f4ee0bcca4b69b879b23a297fba355c13043f48",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Use of Weak Cryptographic Hash (MD5)",
+      "description": "The application uses MD5 (java.security.MessageDigest.getInstance(\"MD5\")) for hashing user-controlled input. MD5 is cryptographically broken and is highly susceptible to collision attacks, making it unsuitable for security-sensitive operations like password storage or integrity checks. An attacker could exploit this weakness to create collisions or potentially reverse hashes if other parts of the system rely on its security.",
+      "lineNumbers": [
+        44
+      ],
+      "recommendation": "Replace MD5 with a strong, modern hashing algorithm such as SHA-256, SHA-512, bcrypt, scrypt, or Argon2. When hashing passwords, always use a salt and a key derivation function (KDF) to protect against rainbow table attacks and brute-force attempts.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_fe0f39ab490d63fb"
+    },
+    {
+      "severity": "HIGH",
+      "vulnSlug": "secrets-exposure",
+      "title": "Sensitive Data Written to File on Server",
+      "description": "The application takes user-controlled input ('param') and writes it directly, along with its (weak) hash, to a file named 'passwordFile.txt' on the server's file system. If users input sensitive data (e.g., actual passwords, PII) into the 'BenchmarkTest00046' parameter, this data will be stored on the server in plaintext (HTML-encoded) within 'passwordFile.txt'. An attacker who gains access to the server's file system could retrieve this sensitive information, leading to a significant data breach. Even if the input is not a password, storing arbitrary user input in a file named 'passwordFile.txt' alongside a hash suggests a potential critical data leak if actual passwords were ever input.",
+      "lineNumbers": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "recommendation": "Avoid storing user-controlled sensitive data directly on the file system, especially in plaintext or weakly hashed forms. If data must be stored, ensure it is properly encrypted at rest, and that strong, modern hashing algorithms (like bcrypt) are used for passwords, not just MD5. Re-evaluate the necessity of writing this data to a file.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_0c2eeab428504e3b"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "expensive-api-abuse",
+      "title": "Denial of Service (DoS) via Unlimited File Growth",
+      "description": "The application appends new content (hash and user input) to 'passwordFile.txt' on every request without any size limits or rotation. An attacker can repeatedly send requests to this endpoint, causing the 'passwordFile.txt' to grow indefinitely, potentially consuming all available disk space on the server. This can lead to a denial of service for the application and other services running on the same server.",
+      "lineNumbers": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "recommendation": "Implement strict limits on file size and/or implement log rotation policies for files that receive continuous writes based on user input. Additionally, implement rate limiting on this endpoint to prevent rapid accumulation of data and mitigate the risk of disk exhaustion.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_6114754a41d01873"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "rate-limit-bypass",
+      "title": "Missing Rate Limiting on File Writing Endpoint",
+      "description": "The '/hash-00/BenchmarkTest00046' endpoint does not implement any rate limiting. This allows an attacker to send an arbitrary number of requests in a short period. Combined with the vulnerability where user input is written to a file, this significantly increases the risk and impact of a denial of service attack by exhausting disk space.",
+      "lineNumbers": [
+        24
+      ],
+      "recommendation": "Implement robust rate limiting on this endpoint to restrict the number of requests a single user or IP address can make within a given timeframe. This helps mitigate DoS attacks and abuse of the file writing functionality.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_fce8723b82555cf6"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:25:06.388Z",
+      "durationMs": 14776,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72e-c7d3-7ef5-b74b-46cc65cd2f69",
+      "findingCount": 4,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6474,
+        "outputTokens": 2088,
+        "cacheReadInputTokens": 4673,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:25:06.393Z"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00003.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:56.871Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "13134297b4aa87c09b5ae6bb1e92eb0dafbfe25525d57fa1511896ec0f46b247",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-file-write-abuse",
+      "title": "User-controlled hashed data written to server filesystem",
+      "description": "The doPost method reads a cookie value named 'BenchmarkTest00003', decodes it, hashes it using a configurable algorithm, and then appends the base64-encoded hash to a file named 'passwordFile.txt'. An attacker can manipulate the value of the 'BenchmarkTest00003' cookie to provide arbitrary input. This allows an attacker to cause an arbitrary amount of hashed data to be written repeatedly to the server's filesystem. This could lead to a Denial of Service (DoS) by filling up available disk space. Additionally, if the 'passwordFile.txt' is located in a web-accessible directory or is readable by other processes, it could lead to information disclosure, potentially revealing sensitive information (if real-world data were being processed) or at least demonstrating the ability to write arbitrary data to the server's storage.",
+      "lineNumbers": [
+        57,
+        70,
+        84
+      ],
+      "recommendation": "Implement strict validation and length limits on user-provided data before it is processed and written to the filesystem. Ensure that any files written to the server based on user input are stored in secure, non-web-accessible locations. Review the necessity of writing user-controlled, hashed data to a persistent file. If logging, use a proper logging framework with rotation and size limits. If intended for sensitive storage, implement robust authentication, authorization, and secure database storage mechanisms instead of plain files.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_fa7d1a3b8e584ad6"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:14:09.876Z",
+      "durationMs": 23909,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa724-9b03-7832-8673-da496e1ff4b7",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9555,
+        "outputTokens": 3878,
+        "cacheReadInputTokens": 1910,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:14:09.881Z"
+  }
+}

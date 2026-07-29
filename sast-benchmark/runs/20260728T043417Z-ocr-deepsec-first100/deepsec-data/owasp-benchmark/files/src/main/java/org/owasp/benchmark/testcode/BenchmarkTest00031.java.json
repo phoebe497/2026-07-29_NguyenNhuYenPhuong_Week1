@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00031.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.325Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "41937a86e82d5871f5041135dfc6c85e97756357d29557545d759de51ea7bd7e",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "auth-bypass",
+      "title": "Unvalidated user-supplied 'userid' stored in session, leading to authentication bypass",
+      "description": "The `doPost` method retrieves the value of the `BenchmarkTest00031` parameter directly from the HTTP request and stores it into the user's session under the key `userid` without any prior validation, authentication, or authorization checks. This is a severe trust boundary violation. If the application uses this `userid` session attribute for authentication or authorization decisions (e.g., to identify the current user, grant access to resources, or retrieve user-specific data), an attacker can easily manipulate this value to impersonate other users, bypass authentication, or escalate privileges by simply setting the `BenchmarkTest00031` request parameter to any desired user ID. Although the output to the response is HTML encoded, the value stored in the session is not sanitized, potentially leading to other vulnerabilities if used unsafely downstream.",
+      "lineNumbers": [
+        34,
+        38
+      ],
+      "recommendation": "Never directly assign user-controlled input to security-sensitive session attributes like `userid`. The `userid` must always be derived from a secure, authenticated source (e.g., an identity provider after successful login) and not from arbitrary request parameters. Implement proper authentication before handling any user-specific data. If this parameter is intended for non-security-critical display purposes, it should be stored in a distinct, non-security-sensitive session attribute and still undergo appropriate validation and sanitization for its intended use case.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_392fa6d3cb839619"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:21:02.447Z",
+      "durationMs": 10119,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72b-24ce-7d1a-836a-533da22263e2",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8900,
+        "outputTokens": 1346,
+        "cacheReadInputTokens": 1837,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:21:02.451Z"
+  }
+}

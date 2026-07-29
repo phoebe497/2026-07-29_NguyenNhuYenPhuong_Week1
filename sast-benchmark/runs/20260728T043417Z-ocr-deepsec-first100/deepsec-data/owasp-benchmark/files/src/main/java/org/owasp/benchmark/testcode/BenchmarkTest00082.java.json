@@ -1,0 +1,96 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00082.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.488Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "89f1b6db38f6ca2e119dcc50c70b1bc3eb3dcce8be4700f96e90253bdd8baccc",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak cryptographic random number generator used for 'remember me' token",
+      "description": "The application uses `java.util.Random().nextInt(99)` to generate a `rememberMeKey` which is then used as the value for a 'remember me' cookie. `java.util.Random` is cryptographically weak and its output is predictable, especially when used within a very small range (0-98). An attacker could predict or brute-force this key, potentially leading to session hijacking or impersonation.",
+      "lineNumbers": [
+        60
+      ],
+      "recommendation": "Replace `java.util.Random` with `java.security.SecureRandom` for generating security-sensitive tokens or keys. Ensure the generated key has sufficient entropy and length to prevent brute-force attacks.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_6c94d8e1906990ff"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-logic-bug",
+      "title": "Flawed 'remember me' cookie validation logic prevents functionality",
+      "description": "The logic intended to validate a 'remember me' cookie is flawed. The `rememberMeKey` is generated anew on every `doPost` request, and this newly generated key is stored in the session. Consequently, the comparison `cookie.getValue().equals(request.getSession().getAttribute(cookieName))` will almost always fail, as the incoming cookie value (from a previous request) will not match the freshly generated key stored in the current session. This prevents the 'remember me' functionality from working as intended, requiring users to be re-authenticated or re-issued a new 'remember me' cookie on every relevant request.",
+      "lineNumbers": [
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "recommendation": "The `rememberMeKey` should be persistent for a user, usually by storing it in a database or a more persistent session store. The validation should check the incoming cookie against the stored, persistent key associated with the user, rather than against a newly generated key for the current request.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a44a5e89540d40e0"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-info-disclosure",
+      "title": "'Remember me' cookie value disclosed in HTTP response",
+      "description": "The value of the `rememberMeKey` (which is used for the 'remember me' cookie) is directly printed in the HTTP response body when a new cookie is issued. This information disclosure makes it trivial for an attacker to observe the weak random token, further facilitating prediction or brute-force attempts to hijack sessions. Even for weak tokens, their values should never be exposed directly in client-facing responses.",
+      "lineNumbers": [
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "recommendation": "Remove the sensitive `rememberMeKey` value from the HTTP response. If debugging is required, log this information on the server side only, ensuring it's not exposed to clients.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_92c6741006d8a5bf"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:38:27.609Z",
+      "durationMs": 23032,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73a-e50c-7d05-a789-5b7982e73e70",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6734,
+        "outputTokens": 3470,
+        "cacheReadInputTokens": 4701,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:38:27.617Z"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00089.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.779Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "b59348ab5bb969c370f351c960c7d42cae3ff9f514f32d2be905fa254c6a77fa",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-arbitrary-cookie-value",
+      "title": "User-controlled cookie value directly reflected into new cookie",
+      "description": "In the `doPost` method, the application retrieves the value of a cookie named 'BenchmarkTest00089' from the incoming `HttpServletRequest`. This cookie's value is entirely user-controlled, as an attacker can send an arbitrary 'BenchmarkTest00089' cookie in their request. The application then URL-decodes this value and uses it directly as the value for a *new* cookie named 'SomeCookie', which is added to the `HttpServletResponse`. Although 'SomeCookie' is set with `Secure` and `HttpOnly` flags, the application performs no validation or sanitization on the user-provided cookie value before re-issuing it. This allows an attacker to dictate the content of 'SomeCookie'. This could lead to:\n\n1.  **Denial of Service (DoS)**: An attacker could provide an extremely large value for 'BenchmarkTest00089'. When this large value is reflected into 'SomeCookie', it could cause client-side cookie overflow issues (browsers have limits on cookie size and quantity per domain) or lead to excessively large HTTP request headers in subsequent requests, potentially consuming server resources or triggering HTTP header size limits, resulting in a denial of service for the client or server.\n2.  **Logic Errors**: If any downstream application components (either server-side or client-side, if there are mechanisms to access `SomeCookie` despite `HttpOnly`) expect 'SomeCookie' to adhere to a specific format, structure, or data type, injecting arbitrary data could lead to parsing errors, unexpected application behavior, or other logic flaws.",
+      "lineNumbers": [
+        49,
+        77,
+        82
+      ],
+      "recommendation": "Before setting a new cookie with a value derived from user input, thoroughly validate and sanitize the input. Implement specific checks for the expected format, type, and length of the cookie value. For instance, if the cookie is intended to store a specific identifier, ensure the input matches the expected pattern (e.g., UUID, integer). Implement strict size limits for cookie values to prevent Denial of Service attacks.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_5681bbb0f86421c0"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:40:54.731Z",
+      "durationMs": 23523,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73d-1f22-7c7e-acb6-5b718080dc0c",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6600,
+        "outputTokens": 3434,
+        "cacheReadInputTokens": 4685,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:40:54.758Z"
+  }
+}

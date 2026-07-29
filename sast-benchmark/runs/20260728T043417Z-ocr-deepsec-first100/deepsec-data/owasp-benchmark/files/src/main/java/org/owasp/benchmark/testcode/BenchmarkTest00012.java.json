@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00012.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.337Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "fede10eae38d579c376ccaaea92491c73028aa0feca0f7cdbcac6d98cbbc2da0",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "ldap-injection",
+      "title": "LDAP Injection via HTTP Header",
+      "description": "The application constructs an LDAP search filter by directly concatenating user-controlled input from the 'BenchmarkTest00012' HTTP header into the LDAP filter string. The `param` variable, derived from `request.getHeaders(\"BenchmarkTest00012\")`, is directly embedded into the `filter` string (`String filter = \"(&(objectclass=person))(|(uid=\" + param + \")(street={0}))\";`). While `DirContext.search()` supports parameterized queries with `{n}` placeholders, the user-controlled `param` is not used as a parameter but is concatenated, making the application vulnerable to LDAP injection. An attacker can manipulate the `BenchmarkTest00012` header to inject arbitrary LDAP filter syntax, potentially leading to unauthorized data disclosure, bypass of authentication/authorization checks, or denial of service.",
+      "lineNumbers": [
+        50,
+        56
+      ],
+      "recommendation": "To prevent LDAP injection, user-controlled input must not be directly concatenated into the LDAP filter string. Instead, all user-supplied values should be passed as parameters to the `DirContext.search()` method. For example, modify the filter string to use a placeholder for the `uid` attribute (e.g., `uid={1}`) and include the `param` variable in the `filters` array.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_6eee0d104a5f4c09"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:16:28.765Z",
+      "durationMs": 11099,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa726-f22e-7e2a-9add-1e21be244c97",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9503,
+        "outputTokens": 1403,
+        "cacheReadInputTokens": 1837,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:16:28.788Z"
+  }
+}

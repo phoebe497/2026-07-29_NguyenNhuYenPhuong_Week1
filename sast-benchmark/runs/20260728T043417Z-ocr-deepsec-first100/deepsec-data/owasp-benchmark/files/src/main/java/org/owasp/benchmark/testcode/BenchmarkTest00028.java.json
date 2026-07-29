@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00028.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.132Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "7836abb28902a9676f62550d407eb652ed7128772e67a1f2093c2b42b85fbc71",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "path-traversal",
+      "title": "Path Traversal and Arbitrary File Overwrite via User-Controlled Filename",
+      "description": "The application constructs a file path by directly concatenating user-controlled input (`param`) with a base directory (`org.owasp.benchmark.helpers.Utils.TESTFILES_DIR`). The resulting `fileName` is then used in a `java.io.FileOutputStream` call. An attacker can manipulate the `param` value (e.g., using `../../` sequences) to write to arbitrary locations on the file system, outside the intended `TESTFILES_DIR`. Since `FileOutputStream` is initialized with `false` for the append parameter, existing files can be overwritten. This could lead to denial of service, data corruption, or even remote code execution if sensitive application files or web server configuration files can be overwritten with malicious content.",
+      "lineNumbers": [
+        38,
+        40,
+        42
+      ],
+      "recommendation": "Implement strict input validation for the `BenchmarkTest00028` parameter to prevent path traversal sequences (e.g., `../`, `..\\`). A robust solution involves canonicalizing the constructed path and then verifying that the canonicalized path starts with the expected base directory. Example: `File file = new File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR, param); if (!file.getCanonicalPath().startsWith(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR.getCanonicalPath())) { /* reject */ }` Additionally, consider using a whitelist approach for allowed filenames or file types, and ensure that the user does not have control over file extensions if arbitrary file uploads are not intended.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_1392089226098e5a"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:20:12.777Z",
+      "durationMs": 10785,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72a-5f0b-73e0-bff8-75b81d48741c",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6235,
+        "outputTokens": 1281,
+        "cacheReadInputTokens": 4644,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:20:12.783Z"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00096.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:01.042Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "ea29b61690df55d2baa8978a4bb92d4ea135911e0769447093aed951e9f21ca5",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak 'remember me' token generation and disclosure",
+      "description": "The application generates a 'remember me' cookie (e.g., `rememberMeBenchmarkTest00096`) using a cryptographically weak random number. The `java.security.SecureRandom.nextInt(99)` method limits the possible token values to a very small range (0-98), making them easily guessable or brute-forceable. An attacker could potentially predict or guess these `rememberMeKey` values to bypass the 'remember me' functionality and impersonate users, even though the current implementation only prints a welcome message.\n\nFurthermore, the generated `rememberMeKey` is explicitly disclosed in the HTTP response (`\"whose value is: \" + rememberMe.getValue()`) when the cookie is initially set. This allows an attacker to directly obtain the 'secret' token, eliminating the need for brute-forcing and making the weak randomness trivial to exploit. This disclosure makes the 'remember me' feature completely insecure.",
+      "lineNumbers": [
+        78,
+        79,
+        104,
+        105,
+        106,
+        107
+      ],
+      "recommendation": "Use a cryptographically strong random number generator with a sufficiently large output space for session tokens or 'remember me' keys. A good practice involves generating a long, unpredictable token (e.g., 128-bit or more) and hashing it before storing it. Do not disclose sensitive token values, even in debug or informational messages, as this defeats the purpose of having a secret token.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_0aa5f499c2590744"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:43:34.987Z",
+      "durationMs": 16084,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73f-b0d5-71cd-b71f-270a18c0a359",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6821,
+        "outputTokens": 2068,
+        "cacheReadInputTokens": 4712,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:43:34.996Z"
+  }
+}

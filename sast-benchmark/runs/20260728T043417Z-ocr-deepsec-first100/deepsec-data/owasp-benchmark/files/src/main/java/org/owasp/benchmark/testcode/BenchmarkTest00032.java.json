@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00032.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.358Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "383ad610219092ba458f69520c12031b80e095a90d43fecefe961b2ad73cdbac",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection in User Authentication Query",
+      "description": "The `doPost` method constructs an SQL query by directly concatenating user-controlled input from the request parameter 'BenchmarkTest00032' into the `PASSWORD` field of a `SELECT` statement. This allows an attacker to inject arbitrary SQL code, potentially bypassing authentication, extracting sensitive data, or manipulating the database. There is no input sanitization or use of prepared statements.",
+      "lineNumbers": [
+        44,
+        46
+      ],
+      "recommendation": "Use parameterized queries (e.g., Prepared Statements) to separate SQL code from user-controlled data. Frameworks like Spring's `JdbcTemplate` provide methods for safe query execution with parameters, such as `update(String sql, Object... args)` or `query(String sql, RowMapper<T> rowMapper, Object... args)`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_044fcc17cfaf1f08"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:21:12.097Z",
+      "durationMs": 7588,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72b-5413-7ae6-9758-47b7806318c2",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 10839,
+        "outputTokens": 825,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:21:12.102Z"
+  }
+}

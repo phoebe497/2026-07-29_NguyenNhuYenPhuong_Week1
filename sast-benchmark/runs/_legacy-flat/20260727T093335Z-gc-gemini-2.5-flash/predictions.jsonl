@@ -1,0 +1,1 @@
+{"test_id":"BenchmarkTest02431","category":"cmdi","expected_cwe":78,"ground_truth":true,"status":"success","predicted_positive":false,"vulnerable_claim":false,"findings":[],"prompt_tokens":5312,"completion_tokens":597,"total_tokens":5909,"requests_with_usage":1,"requests_without_usage":0,"elapsed_seconds":21.727935,"attempts":1,"error":null}

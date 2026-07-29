@@ -1,0 +1,67 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00006.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.005Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "8671e8cd2686594b31abba5a17021472e25c5e3d074362a164dae2a5a4e8deda",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via HttpServletRequest Header",
+      "description": "The application constructs a system command using user-controlled input from the 'BenchmarkTest00006' HTTP header without proper sanitization or escaping. The `param` variable, derived directly from the header and then URL-decoded, is directly concatenated into the command string `echo ` + param`. This command string is then executed using `java.lang.ProcessBuilder`. An attacker can inject arbitrary shell commands by crafting the `BenchmarkTest00006` header with shell metacharacters (e.g., `&&`, `||`, `;`, `|`, `` ` ``). This allows for remote code execution on the server.",
+      "lineNumbers": [
+        50,
+        52,
+        54,
+        56,
+        59,
+        61
+      ],
+      "recommendation": "Input from untrusted sources, such as HTTP headers, must be rigorously validated and sanitized before being used in system commands. Instead of concatenating the user input directly into the command string, pass it as a separate argument to the `ProcessBuilder`. For example, change `argList.add(\"echo \" + param);` to `argList.add(\"echo\"); argList.add(param);`. This way, the `param` will be treated as a literal argument to the `echo` command and not as part of the command itself, preventing shell interpretation of metacharacters.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_f1f90d210f0d86fe"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:15:00.592Z",
+      "durationMs": 11591,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa725-98d8-7552-b603-159e9d99b77a",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6256,
+        "outputTokens": 1216,
+        "cacheReadInputTokens": 4647,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:15:00.596Z"
+  }
+}

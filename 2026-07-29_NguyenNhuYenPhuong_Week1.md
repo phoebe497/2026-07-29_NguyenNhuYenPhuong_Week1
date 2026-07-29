@@ -58,12 +58,28 @@ Quá trình quét 100 file đã hoàn thành với độ bao phủ **100/100 fil
 
 ---
 
-### 4. Đang thực hiện (Ablation Study & Next Steps)
+### 4. Bổ sung baseline và kế hoạch ablation
 
 1. **Ablation Study trên OpenCodeReview:**
    - **Biến thể A0:** Cấu hình đầy đủ hiện tại (Baseline nội bộ).
    - **Biến thể A1:** Bỏ bớt custom security rules/prompts.
    - **Biến thể A2:** Giảm lượng ngữ cảnh (context) gửi kèm trong prompt.
    - **Biến thể A3:** Thay đổi cơ chế gom nhóm (batching/chunking) và deduplicate findings.
-2. **Bổ sung Non-LLM Baseline:**
-   - Tích hợp thêm công cụ SAST truyền thống (Semgrep hoặc CodeQL) để so sánh hiệu năng giữa mô hình LLM-based với công cụ phân tích tĩnh thuần túy.
+   - Các biến thể này chưa được chạy trong run hiện tại; cần chạy độc lập trên cùng manifest trước khi kết luận nguyên nhân.
+2. **Non-LLM Baseline bằng Semgrep:**
+   - Semgrep 1.172.0 được chạy trực tiếp trên cùng 100 file Java, không dùng 9Router và không có token LLM.
+   - Ground truth vẫn lấy từ `expectedresults-1.2.csv` sau khi scanner kết thúc.
+
+| Biến thể | Ruleset | Findings | TP | FP | FN | TN | Precision | Recall | F1 | Thời gian |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S0 | `p/java` | 75 | 43 | 4 | 32 | 21 | 91.49% | 57.33% | 70.49% | 17.04 s |
+| S1 | `p/security-audit` | 89 | 57 | 4 | 18 | 21 | 93.44% | 76.00% | 83.82% | 18.01 s |
+| S2 | `p/java` + `p/security-audit` | 89 | 57 | 4 | 18 | 21 | 93.44% | 76.00% | 83.82% | 17.93 s |
+| S3 | `p/java`, chỉ `ERROR` | 23 | 15 | 4 | 60 | 21 | 78.95% | 20.00% | 31.91% | 12.13 s |
+
+Semgrep A0 là baseline non-LLM chính. A1/A2 cho thấy ruleset `security-audit` bắt được nhiều CWE hơn mà không tăng FP trên tập 100 file. A3 giảm thời gian và số finding nhưng bỏ sót nhiều lỗi; đây là một trade-off về ngưỡng severity, không phải thay đổi thuật toán phân tích.
+
+Kết quả được lưu tại:
+`sast-benchmark/runs/20260729T040126Z-semgrep-first100/`.
+
+Mỗi biến thể có `raw.json`, `terminal.log`, `findings.jsonl`, `predictions.jsonl` và `metrics.json`. Bảng tổng hợp nằm trong `results.json` và `comparison.md`.

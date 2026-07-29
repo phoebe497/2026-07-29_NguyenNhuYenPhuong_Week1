@@ -1,0 +1,62 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00087.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.697Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "2196f7f3fa9b99552ef19bbc3dae65371f34dda8479cc8db833b708751906b1f",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "insecure-cookie",
+      "title": "Cookie created with 'Secure' flag set to false",
+      "description": "In the doPost method, a new cookie named 'SomeCookie' is created and its 'Secure' flag is explicitly set to `false`. The value of this cookie (`str`) is derived directly from user-controlled input (the 'BenchmarkTest00087' cookie). This allows the cookie to be transmitted over unencrypted HTTP connections, even if the initial request was HTTPS, making it vulnerable to passive eavesdropping and interception by an attacker performing a Man-in-the-Middle (MITM) attack. Although the value of 'str' is HTML-encoded when printed to the response, the cookie itself remains insecure.",
+      "lineNumbers": [
+        76
+      ],
+      "recommendation": "Always set the 'Secure' flag to `true` for cookies that contain any sensitive information or are intended to be used only over secure connections. In this case, `cookie.setSecure(true);` should be used instead of `cookie.setSecure(false);`.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_82bfbdfa66ad5abc"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:40:10.477Z",
+      "durationMs": 12142,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73c-9b1e-73a0-b34a-56914f8256cc",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6619,
+        "outputTokens": 1589,
+        "cacheReadInputTokens": 4686,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:40:10.482Z"
+  }
+}

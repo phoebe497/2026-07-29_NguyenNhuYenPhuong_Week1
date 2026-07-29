@@ -1,0 +1,48 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00043.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T09:16:16.196Z",
+  "lastScannedRunId": "20260728091616-495458a5f98b2b3b",
+  "fileHash": "123ac2e8b3afd417ace1b1c79316a9af60bfbdbd2660f37cba294f62bcb25fba",
+  "findings": [],
+  "analysisHistory": [
+    {
+      "runId": "20260728091616-30e7a6974a89273d",
+      "investigatedAt": "2026-07-28T09:16:25.630Z",
+      "durationMs": 4259,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa802-b38a-73d2-829f-d702f11c7e07",
+      "findingCount": 0,
+      "numTurns": 1,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5037,
+        "outputTokens": 222,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T09:16:25.646Z"
+  }
+}

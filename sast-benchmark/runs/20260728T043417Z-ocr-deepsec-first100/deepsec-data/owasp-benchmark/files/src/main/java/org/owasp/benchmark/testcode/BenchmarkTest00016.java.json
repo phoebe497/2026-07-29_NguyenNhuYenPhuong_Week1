@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00016.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:57.574Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "2e68508f28e3a584fa626c232ed4da685a5a9a5d598bc0d756afb51a4c37752c",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-arbitrary-cookie-setting",
+      "title": "Unvalidated HTTP Header used to set Arbitrary Cookie Value",
+      "description": "The application reads an arbitrary string from the 'BenchmarkTest00016' HTTP header, URL-decodes it, and then sets this value directly into a secure and HttpOnly cookie named 'SomeCookie'. There is no input validation (e.g., length limits, content sanitization, character set checks) performed on the header value before it is placed into the cookie. An unauthenticated attacker can control the content and potentially the size of this cookie on a victim's browser.\n\nWhile the cookie is marked 'HttpOnly' and 'Secure', which mitigate client-side script access and ensure transmission over HTTPS, respectively, allowing arbitrary, unvalidated data into a cookie can still lead to issues:\n1.  **Denial of Service (DoS):** An attacker could send extremely long values in the 'BenchmarkTest00016' header. This could result in very large cookies being set, potentially exceeding browser or server-side cookie size limits, leading to application errors, increased resource consumption, or filling up server logs.\n2.  **Logic Bypass/Abuse:** If other parts of the application later rely on the 'SomeCookie' value for logic (even implicitly for preferences or client-side state not directly exposed via JavaScript), an attacker could inject values that subvert application behavior or lead to unexpected states. The absence of content validation means any string can be injected.\n3.  **Excessive Resource Usage:** Storing large, unvalidated strings in cookies can increase bandwidth usage and server-side processing if cookies are parsed on each request, impacting performance.",
+      "lineNumbers": [
+        38,
+        41,
+        56
+      ],
+      "recommendation": "Implement robust input validation for the 'BenchmarkTest00016' HTTP header value before using it to set the cookie. This should include:\n1.  **Length limits:** Restrict the maximum allowed length of the header value to prevent DoS via excessively large cookies.\n2.  **Content validation/Sanitization:** If the cookie is expected to contain data of a specific format or type, validate its content to prevent injection of malicious or malformed data. For example, use a whitelist of allowed characters or specific data formats.\n3.  **Authentication/Authorization:** Evaluate whether setting this cookie should be an unauthenticated operation. If 'SomeCookie' is intended for authenticated users or specific roles, ensure appropriate authentication and authorization checks are in place before setting it.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_186aca12bb9e3b57"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:17:31.403Z",
+      "durationMs": 23652,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa727-b5aa-7571-89f8-3219b08fe99b",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6373,
+        "outputTokens": 3097,
+        "cacheReadInputTokens": 4658,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:17:31.425Z"
+  }
+}

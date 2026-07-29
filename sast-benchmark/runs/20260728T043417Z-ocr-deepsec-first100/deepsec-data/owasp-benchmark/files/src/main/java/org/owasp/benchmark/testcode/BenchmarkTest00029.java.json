@@ -1,0 +1,87 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00029.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.184Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "244162e74f999b0b201d83363ce45a302e40070376fb6152e0f4dedabda67f13",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "rate-limit-bypass",
+      "title": "Denial of Service via Unlimited File Growth",
+      "description": "The application appends a new hash of user-controlled input to the `passwordFile.txt` with every request to this endpoint. There is no apparent rate limiting or file size management. An attacker can repeatedly send requests to this endpoint, causing the `passwordFile.txt` to grow indefinitely. This can lead to disk space exhaustion on the server, resulting in a Denial of Service (DoS) for the application and potentially other services on the same system.",
+      "lineNumbers": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "recommendation": "Implement robust rate limiting on the `/hash-00/BenchmarkTest00029` endpoint to prevent an attacker from making an excessive number of requests. Additionally, consider alternatives to indefinitely appending to a plain text file for storing hashes. If such data must be stored, implement file rotation, size limits, or use a more suitable storage mechanism like a database with proper indexing and capacity planning. If the intent is to store user passwords, employ a dedicated password management system using strong, salted, and adaptive hashing algorithms (e.g., bcrypt, scrypt, Argon2) and store them in a secure database, not a flat file.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_b6aa7f17f3a2fc49"
+    },
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-info-disclosure",
+      "title": "Potential Information Disclosure from 'passwordFile.txt'",
+      "description": "The application stores hashed 'sensitive values' (derived from user input) in a file named `passwordFile.txt`. While the values are hashed using SHA512 (a strong algorithm), storing potentially sensitive data in a continuously growing flat file poses a risk. If this file were to become accessible due to misconfiguration (e.g., web server directory listing) or another vulnerability (e.g., path traversal), it would disclose a collection of hashed values. Depending on the nature of the 'sensitive value' (e.g., short passwords, predictable strings) and the attacker's resources, these hashes could potentially be brute-forced or used in other attacks, even if SHA512 is generally robust against direct inversion.",
+      "lineNumbers": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "recommendation": "Re-evaluate the need to store hashed user input in a flat file. If data needs to be logged, use a proper logging framework that handles file rotation, access controls, and secure storage. If user credentials or other truly sensitive information must be stored, use a dedicated, secure database system with appropriate access controls and encryption. Ensure that files containing sensitive data are protected by strict file system permissions and are not accessible via web servers or other unintended channels.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_b6060b0745208d84"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:20:36.520Z",
+      "durationMs": 20723,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72a-9387-744d-af86-f5bbfcd55bd7",
+      "findingCount": 2,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6549,
+        "outputTokens": 3377,
+        "cacheReadInputTokens": 4681,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:20:36.524Z"
+  }
+}

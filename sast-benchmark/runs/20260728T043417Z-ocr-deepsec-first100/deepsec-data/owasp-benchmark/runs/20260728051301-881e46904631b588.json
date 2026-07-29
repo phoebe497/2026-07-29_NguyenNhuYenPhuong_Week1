@@ -1,0 +1,34 @@
+{
+  "runId": "20260728051301-881e46904631b588",
+  "projectId": "owasp-benchmark",
+  "rootPath": "/benchmark",
+  "createdAt": "2026-07-28T05:13:01.224Z",
+  "type": "process",
+  "phase": "done",
+  "pid": 29,
+  "hostname": "abafe3fd61d1",
+  "processorConfig": {
+    "agentType": "pi",
+    "model": "openai/gc/gemini-2.5-flash",
+    "modelConfig": {
+      "model": "openai/gc/gemini-2.5-flash",
+      "maxTurns": 80,
+      "thinkingLevel": "medium",
+      "reasoningEffort": "medium",
+      "aiProvider": "openai",
+      "aiBaseUrl": "http://host.docker.internal:20128/v1",
+      "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+    },
+    "invocationMode": "direct",
+    "source": "files-from:/run/raw/selected-files.txt"
+  },
+  "stats": {
+    "filesProcessed": 99,
+    "findingsCount": 152,
+    "totalCostUsd": 0,
+    "totalInputTokens": 772492,
+    "totalOutputTokens": 223091,
+    "totalDurationMs": 1642609
+  },
+  "completedAt": "2026-07-28T05:44:41.141Z"
+}

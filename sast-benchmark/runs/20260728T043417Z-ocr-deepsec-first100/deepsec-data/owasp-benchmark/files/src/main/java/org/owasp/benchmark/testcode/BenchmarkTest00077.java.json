@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00077.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.299Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "0f668996d07db069f0a0c1ad0dbfe7ea09e5042a32502d52651bf4d955200d25",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Command Injection via Cookie Value in doPost",
+      "description": "The `doPost` method retrieves the value of the 'BenchmarkTest00077' cookie, URL-decodes it, and assigns it to the `param` variable. Due to a hardcoded `switchTarget` value ('C'), this `param` is always assigned to the `bar` variable. Subsequently, `bar` is directly concatenated into a command string (`argList.add(\"echo \" + bar);`) which is then executed using `java.lang.ProcessBuilder`. This allows an attacker to inject arbitrary shell commands by crafting a malicious cookie value (e.g., `BenchmarkTest00077=a;%20ls%20-la;` on Unix-like systems or `BenchmarkTest00077=a%20%26%20dir` on Windows) leading to Remote Code Execution (RCE).",
+      "lineNumbers": [
+        57,
+        74,
+        78,
+        95
+      ],
+      "recommendation": "Never directly concatenate user-controlled input into commands executed by `ProcessBuilder` or similar methods. Instead, if the intention is to pass arguments to a fixed command, ensure each argument is a separate element in the list provided to `ProcessBuilder`. For instance, to echo user input, the command should be `new ProcessBuilder(\"echo\", bar)`. If a more complex operation is required, consider using a fixed, known command and passing only necessary, validated parameters, or re-architect the functionality to avoid executing arbitrary commands based on user input.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_9f6607da5ec5bd79"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:36:45.790Z",
+      "durationMs": 11372,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa739-8179-70ed-b3a4-35e9a4fa36ba",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6618,
+        "outputTokens": 1568,
+        "cacheReadInputTokens": 4691,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:36:45.798Z"
+  }
+}

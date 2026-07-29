@@ -1,0 +1,64 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00080.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.416Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "53bf2217ccb1107242fa8d0c793621d98e66fae06b01e7a41bac94df2ba8c74e",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Predictable 'Remember Me' Token due to Weak Random Number Generator",
+      "description": "The application uses `java.util.Random().nextFloat()` to generate a `rememberMeKey` for a 'remember me' cookie and session attribute. `java.util.Random` is a pseudo-random number generator (PRNG) that is not cryptographically secure. Its output is predictable if the seed is known or if a sufficient number of outputs are observed.\n\nAn attacker could potentially predict these `rememberMeKey` values. If successful, they could forge a valid 'remember me' cookie, which is then used to extend a session or bypass authentication by matching the predicted key against the value stored in the user's session. This leads to an authentication bypass, allowing an attacker to impersonate a legitimate user.",
+      "lineNumbers": [
+        59,
+        60,
+        94
+      ],
+      "recommendation": "Replace `java.util.Random` with `java.security.SecureRandom` for all security-sensitive random number generation. `SecureRandom` provides cryptographically strong random numbers suitable for generating session tokens, 'remember me' keys, or other security-critical values.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_3e8f3a566008fbb5"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:37:39.168Z",
+      "durationMs": 15855,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73a-40fa-7671-b25e-7e91383171ad",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6752,
+        "outputTokens": 2475,
+        "cacheReadInputTokens": 4702,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:37:39.179Z"
+  }
+}

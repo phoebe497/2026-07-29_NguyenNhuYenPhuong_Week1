@@ -1,0 +1,62 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00033.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.396Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "f9513ba4b715043778361587b70ad56a583865cfad62956711b144ca7c3c25c8",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection in password parameter",
+      "description": "The `param` variable, which is extracted directly from the user-controlled request parameter 'BenchmarkTest00033' without any sanitization or validation, is directly concatenated into an SQL query string. This allows an attacker to inject arbitrary SQL code, leading to SQL injection. An attacker could bypass authentication by injecting `' OR '1'='1` or extract sensitive data from the database.",
+      "lineNumbers": [
+        40
+      ],
+      "recommendation": "Use parameterized queries (PreparedStatement) or an ORM that supports parameterized queries to safely construct SQL statements. Never concatenate user input directly into SQL queries. For example, use `JDBCtemplate.queryForRowSet(\"SELECT * from USERS where USERNAME='foo' and PASSWORD=?\", param);`",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_93f489d58a3a36c2"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:21:23.686Z",
+      "durationMs": 9318,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72b-79cc-797a-99f7-fd64e156fc78",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 8131,
+        "outputTokens": 1452,
+        "cacheReadInputTokens": 2810,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:21:23.693Z"
+  }
+}

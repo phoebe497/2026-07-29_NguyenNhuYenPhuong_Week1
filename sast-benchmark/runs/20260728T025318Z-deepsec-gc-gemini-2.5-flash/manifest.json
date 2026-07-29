@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": "20260728T025318Z-deepsec-gc-gemini-2.5-flash",
+  "status": "running",
+  "started_at": "2026-07-28T02:53:18.344016Z",
+  "benchmark": {
+    "commit": "79b9bd6177e07991a9c11dc19e457c840e229931",
+    "expected_results_sha256": "f0311c850dea7f15125113f7cfdbd7ad612d7f5951c7331584f6981b6ae2d630",
+    "total_cases": 2740,
+    "selected_cases": 2
+  },
+  "scanner": {
+    "name": "Vercel DeepSec",
+    "commit": "f75a16803ec5250938bacfe41571d929e8564f45",
+    "mode": "direct process --files-from"
+  },
+  "router": {
+    "base_url": "http://127.0.0.1:20128/v1",
+    "model": "gc/gemini-2.5-flash",
+    "api_key_env": "NINE_ROUTER_API_KEY",
+    "api_key_persisted": false
+  },
+  "selection": {
+    "limit": 2,
+    "seed": 20260727,
+    "categories": [
+      "cmdi"
+    ],
+    "positive": 1,
+    "negative": 1
+  },
+  "leakage_controls": {
+    "ground_truth_sent_to_deepsec": false,
+    "expected_results_mounted_in_container": false,
+    "metadata_xml_sent_to_deepsec": false
+  }
+}

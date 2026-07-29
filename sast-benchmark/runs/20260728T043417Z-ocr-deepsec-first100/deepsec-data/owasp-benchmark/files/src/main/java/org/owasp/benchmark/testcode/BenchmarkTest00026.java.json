@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00026.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:58.031Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "a89db0c923b404cb60c2716f5fd5c947e4455d27d015cbfc54b9aedd85b9986d",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "sql-injection",
+      "title": "SQL Injection in User Authentication",
+      "description": "The application constructs a SQL query for user authentication by directly concatenating an unsanitized user-controlled parameter `BenchmarkTest00026` into the `PASSWORD` field. This allows an attacker to inject arbitrary SQL code, bypass authentication checks, and potentially access sensitive data or perform other malicious database operations. The `ESAPI.encoder().encodeForHTML` call only mitigates XSS in the output, not the SQL injection itself.",
+      "lineNumbers": [
+        32,
+        35
+      ],
+      "recommendation": "Use parameterized queries or prepared statements to safely incorporate user input into SQL queries. Do not concatenate user input directly into SQL strings. For example, use `PreparedStatement` with `setString()` for all user-provided values.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_827fb088ef467878"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:19:51.825Z",
+      "durationMs": 7842,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72a-1df4-7c76-89f3-93e72bb13443",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6290,
+        "outputTokens": 820,
+        "cacheReadInputTokens": 4644,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:19:51.829Z"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00091.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.854Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "1b84f3456d141ef8fcddc392ba0da397b2fea24912f6b304bc99f761d2868d97",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "vulnSlug": "rce",
+      "title": "Remote Code Execution via Command Injection (Cookie)",
+      "description": "The application retrieves a cookie named 'BenchmarkTest00091', URL-decodes its value, and then uses this decoded value directly as an environment variable in the `Runtime.exec()` call in the `doPost` method. This allows an attacker to inject arbitrary commands into the environment variables, leading to Remote Code Execution (RCE). The `doGet` method sets an example cookie value `FOO%3Decho+Injection`, which further indicates that the `getInsecureOSCommandString` likely uses environment variables and is susceptible to this type of injection. An attacker can set the `BenchmarkTest00091` cookie to a URL-encoded string like `FOO%3D$(attacker_command)` to execute arbitrary commands on the server.",
+      "lineNumbers": [
+        58,
+        59,
+        69,
+        70
+      ],
+      "recommendation": "Never execute external commands with unsanitized user-supplied input, especially when it directly impacts the command or its environment variables. If command execution is absolutely necessary, ensure that all user input is strictly validated against an allowlist of safe characters and values. Consider using `ProcessBuilder` with arguments passed as a list to prevent shell interpretation of arguments and environment variables. For environment variables, define a strict allowlist of variable names and their permissible values, and never allow user-controlled values to directly become environment variables.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_f8bec6be8788a845"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:41:23.098Z",
+      "durationMs": 13584,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73d-b5f3-7370-ba25-bf4c75e0594c",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 9248,
+        "outputTokens": 2128,
+        "cacheReadInputTokens": 1837,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:41:23.105Z"
+  }
+}

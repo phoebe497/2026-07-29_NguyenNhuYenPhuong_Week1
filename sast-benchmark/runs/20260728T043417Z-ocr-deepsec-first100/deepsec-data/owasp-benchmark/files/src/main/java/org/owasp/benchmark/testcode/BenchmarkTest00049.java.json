@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00049.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:12:59.098Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "cfdebe3f0abdaa62959b66725ff2c9b1c49ad44ea3b36ebb552ec10ea4191203",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "xss",
+      "title": "Reflected Cross-Site Scripting (XSS)",
+      "description": "The application directly echoes a URL-decoded user-controlled query parameter ('BenchmarkTest00049') into the HTTP response without any HTML encoding or sanitization. An attacker can inject malicious client-side scripts by crafting a URL with JavaScript code in the 'BenchmarkTest00049' parameter. When a victim opens this URL, the script will execute in their browser, potentially leading to session hijacking, defacement, or other client-side attacks. The `X-XSS-Protection: 0` header explicitly disables browser-level XSS protections, making the vulnerability easier to exploit.",
+      "lineNumbers": [
+        60,
+        61
+      ],
+      "recommendation": "All user-controlled input echoed into an HTML response must be properly HTML-encoded to prevent XSS. For Java Servlets, consider using libraries like Apache Commons Text's `StringEscapeUtils.escapeHtml4()` or a secure templating engine that performs automatic escaping. Also, remove or change the `response.setHeader(\"X-XSS-Protection\", \"0\")` line to enable browser XSS protection (e.g., `\"1; mode=block\"`).",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_3a497d848f83fed6"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:25:53.576Z",
+      "durationMs": 10121,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa72f-92cd-75fa-994c-c839af56843e",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5417,
+        "outputTokens": 1077,
+        "cacheReadInputTokens": 5566,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:25:53.581Z"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00098.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:01.114Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "b7ab6c3b40a8bf4fc58313d8bd743b896cccf4f1446ecf9c43741f35da3c0192",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "cross-tenant-id",
+      "title": "Session 'userid' derived from unvalidated client-controlled cookie",
+      "description": "The application's `doPost` method retrieves a cookie named 'BenchmarkTest00098', URL-decodes its value, and then stores this value in the user's session under the attribute 'userid'. Although the value is HTML-escaped before storage and output, there is no validation that this cookie value legitimately represents the authenticated user's ID. An attacker can manipulate their 'BenchmarkTest00098' cookie to an arbitrary value. If the application later uses this 'userid' session attribute for authorization checks (e.g., to fetch user-specific data from a database or grant access to resources), it could lead to an authorization bypass, cross-tenant data access, or impersonation of other users by simply modifying the cookie value. The `doGet` method sets a hardcoded `my_user_id` initially, but this does not prevent an attacker from sending a different cookie value in subsequent requests.",
+      "lineNumbers": [
+        50,
+        56
+      ],
+      "recommendation": "Session attributes intended to identify the current user (like 'userid') should never be directly derived from client-controlled input (like cookies, query parameters, or headers) without strong server-side validation against a securely established authenticated identity. The user ID should be populated from a trusted source, such as the authentication system, after successful login, and stored in a server-side session variable that cannot be manipulated by the client.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_2ac76d07f13b17f1"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:44:07.259Z",
+      "durationMs": 18566,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa740-24a3-7b34-8424-a52fae3164cc",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 5418,
+        "outputTokens": 2673,
+        "cacheReadInputTokens": 5590,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:44:07.275Z"
+  }
+}

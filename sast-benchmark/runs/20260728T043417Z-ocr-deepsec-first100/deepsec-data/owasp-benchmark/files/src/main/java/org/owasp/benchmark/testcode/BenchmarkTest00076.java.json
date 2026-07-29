@@ -1,0 +1,67 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00076.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.258Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "6107d249fcd119be6dc91241925ecafe158b23d031ba31bc5ace33146d0ad966",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "vulnSlug": "other-arbitrary-file-append",
+      "title": "Arbitrary Hashed Data Appended to Server-Side File",
+      "description": "The `doPost` method retrieves a user-controlled cookie value named 'BenchmarkTest00076'. This value is URL-decoded and directly used as input for a cryptographic hash function. The resulting hash, along with the prefix 'hash_value=', is then appended to a file named 'passwordFile.txt' located in a fixed server-side directory (`org.owasp.benchmark.helpers.Utils.TESTFILES_DIR`).\n\nThe `switch` statement intended to conditionally assign the `param` (user input) to `bar` is effectively bypassed, as `switchTarget` is fixed to 'C' (`guess.charAt(2)` where `guess` is 'ABC'), leading to `bar = param;` always being executed.\n\nThis vulnerability allows an attacker to send arbitrary data via the 'BenchmarkTest00076' cookie, which will then be hashed and continuously appended to `passwordFile.txt` on the server. While the file path itself is not attacker-controlled, and the data is hashed, the ability to write arbitrary (even if hashed) content to a server-side file can lead to:\n1.  **Denial of Service (DoS):** An attacker can fill the server's disk space by repeatedly sending requests with large cookie values.\n2.  **Information Disclosure:** The existence of `passwordFile.txt` and its content format is exposed. While the appended data is hashed, an attacker could potentially use this as a side channel or an indicator of specific events or states if the application's logic is designed around this file in an unexpected way.\n3.  **Logic Bug / Data Poisoning:** Appending arbitrary hashed data to a file named 'passwordFile.txt' suggests a potential misuse or misunderstanding of cryptographic storage, possibly intended for password storage. An attacker could flood this file with junk, making it unusable for its intended purpose, or potentially influencing subsequent processes that read this file.",
+      "lineNumbers": [
+        38,
+        64,
+        66,
+        85,
+        94,
+        95
+      ],
+      "recommendation": "The application should not append user-controlled data (even hashed) to server-side files without strict validation and clear purpose. If the intention is to log or store specific events, the input should be properly sanitized, limited in size, and stored in a designated logging or temporary directory that is properly managed.\n\nSpecifically:\n1.  Remove the functionality to append user-controlled cookie values to server-side files if there is no legitimate security-critical reason for it.\n2.  Implement robust input validation and authorization checks before writing any data to server-side files.\n3.  Ensure that the `switch` statement logic correctly reflects the intended conditional assignment if different values of `bar` are desired based on `switchTarget`.\n4.  If cryptographic hashes of user-supplied data need to be stored, ensure that the storage mechanism is secure, rate-limited, and not susceptible to DoS.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_034e90977f987b8a"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:36:31.569Z",
+      "durationMs": 20314,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa739-2a42-7cba-8722-1471c6e52f71",
+      "findingCount": 1,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6898,
+        "outputTokens": 2609,
+        "cacheReadInputTokens": 4722,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:36:31.575Z"
+  }
+}

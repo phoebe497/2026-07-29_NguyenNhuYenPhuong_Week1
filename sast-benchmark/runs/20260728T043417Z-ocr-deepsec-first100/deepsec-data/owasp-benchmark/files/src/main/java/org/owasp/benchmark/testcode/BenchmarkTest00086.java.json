@@ -1,0 +1,99 @@
+{
+  "filePath": "src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00086.java",
+  "projectId": "owasp-benchmark",
+  "candidates": [],
+  "lastScannedAt": "2026-07-28T05:13:00.657Z",
+  "lastScannedRunId": "20260728051256-11f9dd21f24fdd26",
+  "fileHash": "74b6ab677f6c8481b5b1dee4c759cef89357df5f9ea4fcdd0ba2bd58fd259393",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "vulnSlug": "insecure-crypto",
+      "title": "Weak Random Number Generation for Remember Me Token",
+      "description": "The application uses `java.util.Random().nextLong()` to generate the `rememberMeKey`. `java.util.Random` is a cryptographically weak pseudo-random number generator (PRNG) and should not be used for security-sensitive purposes like generating authentication tokens or session identifiers. An attacker could potentially predict the `rememberMeKey` values, leading to session prediction and impersonation.",
+      "lineNumbers": [
+        84,
+        85,
+        107,
+        108
+      ],
+      "recommendation": "Replace `java.util.Random` with `java.security.SecureRandom` for all security-sensitive random number generation, such as session IDs, CSRF tokens, or 'remember me' tokens.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a7482252111a809a"
+    },
+    {
+      "severity": "HIGH",
+      "vulnSlug": "secrets-exposure",
+      "title": "Sensitive Token Disclosure in Response Body",
+      "description": "The `rememberMeKey`, which serves as a 'remember me' token, is directly printed into the HTTP response body when a new 'remember me' cookie is set. This means an attacker who can observe the network traffic or gain access to the client's browser (e.g., via XSS, although not present in this file) can easily obtain the `rememberMeKey`. This significantly aids in session prediction and impersonation, especially when combined with the weak randomness issue.",
+      "lineNumbers": [
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "recommendation": "Never disclose sensitive tokens or credentials directly in the response body. Ensure that tokens are only transmitted via secure channels (e.g., `HttpOnly` and `Secure` cookies) and are not outputted to the user interface or logs.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_071bba957d109bf9"
+    },
+    {
+      "severity": "BUG",
+      "vulnSlug": "other-logic-bug",
+      "title": "Dead code in `bar` variable assignment",
+      "description": "The conditional statement `if ((7 * 42) - num > 200)` will always evaluate to true (`294 - 86 = 208`, and `208 > 200` is true). As a result, the `bar` variable will always be assigned the constant string 'This_should_always_happen'. The `else` branch, which assigns the user-controlled `param` to `bar`, is unreachable code. While this particular instance prevents a potential vulnerability that might arise from using `param`, it indicates dead code or a logical error that should be reviewed.",
+      "lineNumbers": [
+        76,
+        77,
+        78
+      ],
+      "recommendation": "Remove unreachable code or correct the conditional logic if the `else` branch was intended to be executed under certain conditions.",
+      "confidence": "high",
+      "producedByRunId": "20260728051301-881e46904631b588",
+      "findingId": "finding_a9c92aca78089a33"
+    }
+  ],
+  "analysisHistory": [
+    {
+      "runId": "20260728051301-881e46904631b588",
+      "investigatedAt": "2026-07-28T05:39:54.703Z",
+      "durationMs": 14346,
+      "agentType": "pi",
+      "model": "openai/gc/gemini-2.5-flash",
+      "modelConfig": {
+        "model": "openai/gc/gemini-2.5-flash",
+        "maxTurns": 80,
+        "thinkingLevel": "medium",
+        "reasoningEffort": "medium",
+        "aiProvider": "openai",
+        "aiBaseUrl": "http://host.docker.internal:20128/v1",
+        "aiApiKeyEnv": "NINE_ROUTER_API_KEY"
+      },
+      "agentSessionId": "019fa73c-59f9-7a89-83e6-01d4c78091cf",
+      "findingCount": 3,
+      "numTurns": 2,
+      "phase": "process",
+      "costUsd": 0,
+      "usage": {
+        "inputTokens": 6758,
+        "outputTokens": 2373,
+        "cacheReadInputTokens": 4707,
+        "cacheCreationInputTokens": 0
+      },
+      "refusal": {
+        "refused": false,
+        "skipped": [],
+        "raw": "```json\n{\n  \"refused\": false,\n  \"reason\": null,\n  \"skipped\": []\n}\n```"
+      }
+    }
+  ],
+  "status": "analyzed",
+  "gitInfo": {
+    "recentCommitters": [],
+    "enrichedAt": "2026-07-28T05:39:54.716Z"
+  }
+}
