@@ -4,8 +4,8 @@ Tất cả các công cụ bên dưới đều được chấm điểm độc l�
 Hai công cụ quét dùng LLM (OpenCodeReview và DeepSec) đều chạy qua 9Router với mô hình **`gc/gemini-2.5-flash`**. Semgrep là công cụ SAST truyền thống (Non-LLM), do đó không tiêu tốn Token.
 
 **Phân định vai trò:**
-- **Candidate (Công cụ cần đánh giá chính):** Alibaba OpenCodeReview.
-- **External LLM Baseline (Đối chiếu LLM):** Vercel DeepSec / Pi backend.
+- **Candidate (Công cụ cần đánh giá chính):** Vercel DeepSec / Pi backend.
+- **LLM Comparator (Đối chiếu LLM):** Alibaba OpenCodeReview.
 - **Non-LLM Baseline (Đối chiếu truyền thống):** Semgrep S0 (`p/java`).
 - *(Script `dual_scan.py` chỉ đóng vai trò bộ điều phối thử nghiệm harness, không phải công cụ quét hay baseline).*
 
@@ -13,8 +13,8 @@ Hai công cụ quét dùng LLM (OpenCodeReview và DeepSec) đều chạy qua 9R
 
 | Công cụ / Biến thể | Số cảnh báo | Tổng Tokens | Thời gian | TP | FP | FN | TN | Precision | Recall | F1-Score |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Alibaba OpenCodeReview** *(Candidate)* | 131 | 1,216,883 | 2,408.00s (~40m) | 60 | 6 | 15 | 19 | **90.91%** | 80.00% | 85.11% |
-| **Vercel DeepSec/Pi** *(LLM Baseline)* | 152 | 1,000,842 | 1,909.34s (~31m) | 64 | 10 | 11 | 15 | 86.49% | **85.33%** | **85.91%** |
+| **Alibaba OpenCodeReview** *(LLM Comparator)* | 131 | 1,216,883 | 2,408.00s (~40m) | 60 | 6 | 15 | 19 | **90.91%** | 80.00% | 85.11% |
+| **Vercel DeepSec/Pi** *(Candidate, D0)* | 152 | 1,000,842 | 1,909.34s (~31m) | 64 | 10 | 11 | 15 | 86.49% | **85.33%** | **85.91%** |
 | **Semgrep S0** (`p/java` - Non-LLM Baseline) | 75 | N/A | **17.04s** | 43 | 4 | 32 | 21 | 91.49% | 57.33% | 70.49% |
 | **Semgrep S1** (`p/security-audit`) | 89 | N/A | 18.01s | 57 | 4 | 18 | 21 | **93.44%** | 76.00% | 83.82% |
 | **Semgrep S2** (`p/java` + `p/security-audit`) | 89 | N/A | 17.93s | 57 | 4 | 18 | 21 | **93.44%** | 76.00% | 83.82% |
