@@ -1,128 +1,96 @@
-# SAST Benchmark workspace
+# Project Sentinel — Week 1 & Week 2
 
-Thư mục này nằm ngang hàng với `webgoat-src`. Nó dùng OWASP BenchmarkJava
-làm tập đánh giá có ground truth và so sánh:
+Project Sentinel là pipeline thử nghiệm hỗ trợ chuẩn hóa và tra cứu kết quả security scan để làm đầu vào cho Security Analysis Agent.
 
-- Candidate LLM: Vercel DeepSec/Pi qua 9Router.
-- LLM comparator: Alibaba OpenCodeReview qua cùng model.
-- Non-LLM baseline: Semgrep S0 (`p/java`).
+[![Open Week 2 Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://search-feature-kb-w2.streamlit.app/)
 
-Mặc định, benchmark chỉ chạy 100 file đầu
-(`BenchmarkTest00001.java`–`BenchmarkTest00100.java`) để phù hợp thời gian
-Week 1.
+**Live demo Week 2:** https://search-feature-kb-w2.streamlit.app/
 
-## Cấu trúc thư mục
+## Trạng thái hiện tại
+
+| Giai đoạn | Nội dung | Trạng thái |
+|---|---|---|
+| Week 1 | Chạy và đánh giá SAST trên WebGoat/OWASP Benchmark | Hoàn thành |
+| Week 2 | Chuẩn hóa findings, knowledge base, SQLite FTS5 search và Streamlit UI | Hoàn thành |
+
+## Week 1 — SAST Benchmark
+
+Week 1 thiết lập harness và chạy so sánh:
+
+- Vercel DeepSec/Pi;
+- Alibaba OpenCodeReview;
+- Semgrep non-LLM baseline;
+- 100 test case đầu của OWASP BenchmarkJava có ground truth;
+- WebGoat findings thuộc SQL Injection, JWT và XSS.
+
+Tài liệu chính:
+
+- [Báo cáo Week 1](2026-07-29_NguyenNhuYenPhuong_Week1.md)
+- [SAST benchmark workspace](sast-benchmark/README.md)
+- [Harness và hướng dẫn scanner](sast-benchmark/harness/README.md)
+
+## Week 2 — Normalization và Knowledge Search
+
+Week 2 chuyển các artifact scan thành common schema và search index:
+
+- 121 normalized WebGoat findings;
+- 493 scanner observations từ WebGoat và OWASP Benchmark;
+- 395 deterministic canonical groups;
+- 12 knowledge documents về OWASP/CWE;
+- SQLite FTS5/BM25 retrieval;
+- filter theo dataset và severity;
+- Streamlit UI hiển thị evidence, recommendation và provenance;
+- export kết quả dưới dạng JSON.
+
+Tài liệu và sản phẩm:
+
+- [Week 2 README](week2/README.md)
+- [Báo cáo Week 2](week2/2026-08-01_NguyenNhuYenPhuong_Week2.md)
+- [Manual test cases](week2/TEST_CASES.md)
+- [Streamlit application](week2/app.py)
+- [Live Streamlit demo](https://search-feature-kb-w2.streamlit.app/)
+
+## Chạy Week 2 ở local
+
+```powershell
+python -m pip install -r week2/requirements.txt
+python week2/indexer.py
+python -m pytest week2/test_week2.py -q
+streamlit run week2/app.py
+```
+
+Sau khi mở UI, thử các query:
 
 ```text
-sast-benchmark/
-├── benchmark-src/                  # Full clone BenchmarkJava, pinned commit
-├── scanner-src/                    # Full clone scanner upstream
-│   ├── open-code-review/
-│   └── deepsec/
-├── harness/
-│   ├── dual_scan.py                # Điều phối OpenCodeReview + DeepSec
-│   ├── resume_dual_scan.py         # Retry/recovery cho DeepSec
-│   ├── semgrep_baseline.py         # Semgrep S0–S3
-│   ├── deepsec_benchmark.py        # Adapter/runner DeepSec
-│   ├── score.py                    # Runner model trực tiếp qua 9Router
-│   ├── configs/                    # Docker, 9Router và scanner configs
-│   ├── benchmark-lock.json         # Commit/checksum khóa benchmark
-│   └── SEMgrep.md                  # Hướng dẫn Semgrep baseline
-├── _bmad-output/implementation-artifacts/
-│   └── spec-benchmark-first100-dual-scan.md
-└── runs/<run-id>/
-    ├── results.json                # Metrics tổng hợp
-    ├── manifest.json               # Scope, commit và cấu hình
-    ├── raw/                        # Output gốc và selected files
-    ├── normalized/                 # Predictions đã chuẩn hóa
-    ├── metrics/                    # Metrics theo scanner/CWE
-    ├── variants/                   # Semgrep raw output và terminal logs
-    └── logs/                       # Log build/process của LLM scanners
+SQL Injection
+SQLi
+XSS
+CWE-89
+CWE-79
+Path Traversal
+SSRF
 ```
 
-## Cấu hình chung
-
-Hai scanner LLM dùng endpoint 9Router:
+## Cấu trúc chính
 
 ```text
-http://127.0.0.1:20128/v1
-model: gc/gemini-2.5-flash
+.
+├── 2026-07-29_NguyenNhuYenPhuong_Week1.md
+├── sast-benchmark/             # Week 1 harness, runs và metrics
+└── week2/
+    ├── normalizer.py           # Common-schema normalization
+    ├── indexer.py              # Multi-source ingest + SQLite FTS5
+    ├── search.py               # Retrieval
+    ├── app.py                  # Streamlit UI
+    ├── config/sources.json     # Input manifest
+    ├── data/                   # Normalized data và knowledge base
+    ├── TEST_CASES.md
+    └── 2026-08-01_NguyenNhuYenPhuong_Week2.md
 ```
 
-Ground truth từ `expectedresults-1.2.csv` chỉ được join sau khi scanner chạy
-xong. File CSV/XML không được mount vào scanner container.
+## Lưu ý
 
-## Chạy pipeline LLM
-
-Lệnh này chạy OpenCodeReview và DeepSec độc lập, tuần tự, in tiến trình ra
-terminal và lưu log trong `runs/<run-id>/logs/`:
-
-```powershell
-cd ..\sentinel-week1\sast-benchmark
-rtk python -u -B .\harness\dual_scan.py --count 100
-```
-
-Nếu DeepSec có file lỗi, chạy recovery trên run tương ứng:
-
-```powershell
-rtk python -u -B .\harness\resume_dual_scan.py `
-  .\runs\<run-id>
-```
-
-## Chạy non-LLM baseline và A/B configuration study
-
-Semgrep chạy bốn biến thể trên cùng 100 file:
-
-- S0: `p/java` — baseline chính.
-- S1: `p/security-audit`.
-- S2: `p/java` + `p/security-audit`.
-- S3: `p/java` nhưng chỉ severity `ERROR`.
-
-Chạy toàn bộ và in log ra terminal:
-
-```powershell
-rtk python -u -B .\harness\semgrep_baseline.py --count 100
-```
-
-Chạy một biến thể:
-
-```powershell
-rtk python -u -B .\harness\semgrep_baseline.py `
-  --count 100 --variant java
-```
-
-Log Semgrep nằm tại:
-`runs/<run-id>/variants/<variant>/terminal.log`.
-
-## Đọc kết quả
-
-Mỗi run thành công có:
-
-- `results.json`: tokens, runtime, findings và TP/FP/FN/TN;
-- `metrics/*.json`: metrics chi tiết theo scanner/CWE;
-- `normalized/`: dự đoán đã chuẩn hóa;
-- `comparison.md`: bảng của run;
-- `comparison-all-scanners.md`: so sánh DeepSec, OpenCodeReview và Semgrep.
-
-Precision/recall được tính từ ground truth của BenchmarkJava, không dùng LLM
-judge.
-
-## Phần source upstream được ẩn khỏi deliverable
-
-`benchmark-src/` và `scanner-src/` là source checkout từ các repository công
-khai. `gitignore` đã
-loại `benchmark-src/`; khi đóng gói deliverable nên loại thêm `scanner-src/`,
-`runs/*/raw/targets/` và các dữ liệu build/cache lớn.
-
-Các file nên giữ lại khi nộp kết quả:
-
-- `harness/`;
-- `README.md`, `SEMgrep.md`;
-- `runs/<run-id>/manifest.json`;
-- `runs/<run-id>/results.json`;
-- `runs/<run-id>/metrics/`;
-- `runs/<run-id>/comparison*.md`;
-- các log cần thiết để kiểm chứng.
-
-Không commit API key hoặc file cấu hình 9Router chứa secret thật. Chỉ giữ
-endpoint/model và dùng biến môi trường cho credential.
+- Scanner observation không mặc định là lỗ hổng đã được xác minh.
+- Canonical group hiện dùng deterministic key, chưa phải semantic correlation.
+- SQLite index được build lại khi cần và không được commit.
+- Không commit API key, token hoặc secret vào repository.

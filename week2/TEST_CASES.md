@@ -1,5 +1,7 @@
 # Manual test cases — Project Sentinel Week 2
 
+**Live test:** https://search-feature-kb-w2.streamlit.app/
+
 Chạy trước:
 
 ```powershell
@@ -32,4 +34,4 @@ python -m pytest week2/test_week2.py -q
 
 ## Kiểm tra bản deploy
 
-Sau khi có URL Streamlit Community Cloud, chạy lại TC-01, TC-04, TC-09 và TC-13 trên URL public. Lần mở đầu có thể chậm hơn vì ứng dụng tự build SQLite FTS5 index; các lần sau dùng cache của app.
+Mở https://search-feature-kb-w2.streamlit.app/ và chạy lại TC-01, TC-04, TC-09 và TC-13. Lần mở đầu có thể chậm hơn vì ứng dụng tự build SQLite FTS5 index; các lần sau dùng cache của app.

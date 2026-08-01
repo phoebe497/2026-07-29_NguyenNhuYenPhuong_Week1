@@ -1,5 +1,9 @@
 # Project Sentinel - Week 2
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://search-feature-kb-w2.streamlit.app/)
+
+**Live demo:** https://search-feature-kb-w2.streamlit.app/
+
 Week 2 chuyển kết quả security scan thành dữ liệu thống nhất để AI Agent có thể sử dụng, đồng thời xây knowledge base và chức năng retrieval. Bản hiện tại chạy hoàn toàn local, không gọi LLM và không cần vector database.
 
 ## Kết quả bàn giao
@@ -158,14 +162,18 @@ Danh sách kiểm thử đầy đủ nằm trong `TEST_CASES.md`.
 
 ## Deploy nhanh bằng Streamlit Community Cloud
 
-Ứng dụng có thể deploy trực tiếp từ GitHub và không cần secret. `sentinel.db` không được commit; app tự build SQLite FTS5 index từ các JSON/JSONL đã track ở lần khởi động đầu tiên.
+Ứng dụng đã được deploy tại:
+
+**https://search-feature-kb-w2.streamlit.app/**
+
+Ứng dụng không cần secret. `sentinel.db` không được commit; app tự build SQLite FTS5 index từ các JSON/JSONL đã track ở lần khởi động đầu tiên.
 
 1. Truy cập `https://share.streamlit.io` và đăng nhập bằng GitHub.
 2. Chọn **Create app** hoặc nút **Deploy** trong Streamlit.
 3. Cấu hình:
 
 ```text
-Repository: phoebe497/2026-07-29_NguyenNhuYenPhuong_Week1
+Repository: phoebe497/project-senitnel-F
 Branch: master
 Main file path: week2/app.py
 ```
@@ -173,7 +181,7 @@ Main file path: week2/app.py
 4. Có thể chọn custom subdomain dễ nhớ, ví dụ `project-sentinel-week2`, nếu tên còn trống.
 5. Nhấn **Deploy** và đợi build hoàn tất.
 
-Community Cloud sẽ đọc `week2/requirements.txt`. Sau mỗi lần push lên GitHub, ứng dụng sẽ tự cập nhật. Khi có URL chính thức dạng `https://<subdomain>.streamlit.app`, thêm URL đó vào đầu README và report để mentor mở trực tiếp.
+Community Cloud đọc `week2/requirements.txt`. Sau mỗi lần push lên GitHub, ứng dụng sẽ tự cập nhật từ branch `master`.
 
 ## Thêm nguồn scan mới
 
