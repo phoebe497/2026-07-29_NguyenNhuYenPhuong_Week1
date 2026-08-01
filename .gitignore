@@ -4,10 +4,16 @@ sast-benchmark/benchmark-src/
 sast-benchmark/scanner-src/
 sast-benchmark/_bmad-output/
 
+# BMad/session artifacts (generated locally)
+_bmad-output/
+**/_bmad-output/
+**/.bmad-output/
+
 # Python & Environment
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 .env
 .env.local
 
@@ -16,3 +22,7 @@ __pycache__/
 .vscode/
 .DS_Store
 *.tmp
+
+# Rebuildable Week 2 index; keep JSON/JSONL source data under version control
+week2/data/sentinel.db
+week2/data/.test-sentinel.db

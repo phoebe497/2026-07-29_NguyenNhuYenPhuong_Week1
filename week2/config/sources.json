@@ -1,0 +1,6 @@
+[
+  {"id":"webgoat-correlated","dataset":"webgoat","tool":"WebGoat correlated SAST","path":"week2/data/normalized_findings.json","run_id":"webgoat-deliverables"},
+  {"id":"owasp-ocr","dataset":"owasp-benchmark","tool":"Alibaba OpenCodeReview","path":"sast-benchmark/runs/20260728T043417Z-ocr-deepsec-first100/raw/open-code-review-findings.jsonl","run_id":"20260728T043417Z-ocr-deepsec-first100"},
+  {"id":"owasp-deepsec","dataset":"owasp-benchmark","tool":"Vercel DeepSec","path":"sast-benchmark/runs/20260728T043417Z-ocr-deepsec-first100/raw/deepsec-findings.jsonl","run_id":"20260728T043417Z-ocr-deepsec-first100"},
+  {"id":"owasp-semgrep","dataset":"owasp-benchmark","tool":"Semgrep","path":"sast-benchmark/runs/20260729T040126Z-semgrep-first100/variants/security-audit/raw.json","run_id":"20260729T040126Z-semgrep-first100"}
+]
