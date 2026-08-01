@@ -6,10 +6,17 @@ from pathlib import Path
 
 import streamlit as st
 
-from search import search_index
+try:
+    from week2.search import search_index
+    from week2.indexer import build
+except ModuleNotFoundError:  # runner adds `week2/` instead of repository root
+    from search import search_index
+    from indexer import build
 
 ROOT = Path(__file__).parent
 DB = ROOT / "data" / "sentinel.db"
+MANIFEST = ROOT / "config" / "sources.json"
+KNOWLEDGE = ROOT / "data" / "knowledge_base.jsonl"
 
 st.set_page_config(page_title="Project Sentinel — Week 2", page_icon="🛡️", layout="wide")
 
@@ -30,6 +37,16 @@ def db_stats(db_path: str) -> dict:
         conn.close()
 
 
+@st.cache_resource
+def ensure_index(db_path: str) -> dict[str, int]:
+    """Build the ignored/rebuildable SQLite index on first local or cloud startup."""
+    path = Path(db_path)
+    if path.exists():
+        return {"findings": -1, "knowledge": -1}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return build(MANIFEST, path, KNOWLEDGE)
+
+
 def decode_tags(value) -> list[str]:
     if isinstance(value, list):
         return value
@@ -43,8 +60,12 @@ def decode_tags(value) -> list[str]:
 st.title("🛡️ Project Sentinel — Week 2")
 st.caption("Multi-source normalization · SQLite FTS5 retrieval · WebGoat + OWASP Benchmark")
 
-if not DB.exists():
-    st.error("Chưa có search index. Chạy `python week2/indexer.py` từ root repository rồi tải lại trang.")
+try:
+    with st.spinner("Đang chuẩn bị search index..."):
+        ensure_index(str(DB))
+except Exception as exc:
+    st.error("Không thể build search index. Vui lòng xem deployment logs hoặc chạy `python week2/indexer.py` ở local.")
+    st.exception(exc)
     st.stop()
 
 stats = db_stats(str(DB))
@@ -64,7 +85,7 @@ with search_tab:
         dataset = c1.selectbox("Dataset", ["all", "webgoat", "owasp-benchmark"])
         severity = c2.selectbox("Severity", ["all", "critical", "high", "medium", "low", "info"])
         limit = c3.selectbox("Top K", [5, 10, 20], index=1)
-        submitted = st.form_submit_button("Tìm kiếm", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Tìm kiếm", type="primary", width="stretch")
 
     if submitted and not query.strip():
         st.warning("Hãy nhập ít nhất một tên lỗ hổng, CWE hoặc từ khóa.")
@@ -110,9 +131,9 @@ with search_tab:
 with overview_tab:
     st.markdown("#### Thành phần của index")
     a, b, c = st.columns(3)
-    a.dataframe([{"dataset": k, "observations": v} for k, v in stats["datasets"]], hide_index=True, use_container_width=True)
-    b.dataframe([{"tool": k, "observations": v} for k, v in stats["tools"]], hide_index=True, use_container_width=True)
-    c.dataframe([{"severity": k, "observations": v} for k, v in stats["severities"]], hide_index=True, use_container_width=True)
+    a.dataframe([{"dataset": k, "observations": v} for k, v in stats["datasets"]], hide_index=True, width="stretch")
+    b.dataframe([{"tool": k, "observations": v} for k, v in stats["tools"]], hide_index=True, width="stretch")
+    c.dataframe([{"severity": k, "observations": v} for k, v in stats["severities"]], hide_index=True, width="stretch")
     st.info("Observation là output của một scanner. Nhiều observations có thể mô tả cùng một lỗ hổng; canonical group là phép gom deterministic ban đầu, chưa thay thế human validation.")
 
 with guide_tab:

@@ -29,3 +29,7 @@ Kiểm thử tự động:
 ```powershell
 python -m pytest week2/test_week2.py -q
 ```
+
+## Kiểm tra bản deploy
+
+Sau khi có URL Streamlit Community Cloud, chạy lại TC-01, TC-04, TC-09 và TC-13 trên URL public. Lần mở đầu có thể chậm hơn vì ứng dụng tự build SQLite FTS5 index; các lần sau dùng cache của app.

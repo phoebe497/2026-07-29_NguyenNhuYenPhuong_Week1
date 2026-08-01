@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from normalizer import normalize_file
-from search import load_jsonl, search
-from indexer import build
+from week2.normalizer import normalize_file
+from week2.search import load_jsonl, search
+from week2.indexer import build
 
 
 ROOT = Path(__file__).parent
@@ -32,7 +32,7 @@ def test_multi_source_fts_index():
     try:
         result = build(ROOT / "config" / "sources.json", db, ROOT / "data" / "knowledge_base.jsonl")
         assert result["findings"] >= 400
-        import search as search_module
+        from week2 import search as search_module
         assert search_module.search_index(db, "SQL Injection", "knowledge")
         benchmark_hits = search_module.search_index(db, "CWE-89", "findings", dataset="owasp-benchmark")
         assert benchmark_hits

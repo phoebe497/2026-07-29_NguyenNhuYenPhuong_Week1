@@ -3,7 +3,10 @@ from __future__ import annotations
 import argparse, hashlib, json, sqlite3
 from pathlib import Path
 from typing import Any
-from normalizer import normalize_file
+try:
+    from .normalizer import normalize_file
+except ImportError:  # `python week2/indexer.py`
+    from normalizer import normalize_file
 
 ROOT = Path(__file__).parent.parent
 DB_SCHEMA = """
